@@ -115,6 +115,8 @@ APARTE = {"title", "subtitle", "infobox", "image", "layout", "tags",
           # La bandera y el blasón van arriba de la ficha, en su hueco (ver
           # emblemas_de_la_ficha), no como una fila más.
           "bandera", "blasón", "blason", "escudo"}
+# Las claves que el generador busca por su nombre exacto, en minúsculas.
+CON_NOMBRE_FIJO = APARTE | {"región", "region", "subraza de", "palabras", "aliases"}
 
 
 def slug(texto):
@@ -631,6 +633,12 @@ def convertir_todo(paginas, imagenes, mapas, avisos_por_pagina, eventos=None):
         crudo, _ = leer_texto(ficha["archivo"])
         fm, cuerpo = partir(crudo)
         datos = leer_frontmatter(fm, avisos)
+        # Los campos que dicen cómo es la página (bandera, blasón, image…)
+        # valen también escritos con mayúscula («Bandera»): si no, la
+        # bandera sale como una fila de texto con el nombre del archivo.
+        for clave in list(datos):
+            if clave != clave.lower() and clave.lower() in CON_NOMBRE_FIJO and clave.lower() not in datos:
+                datos[clave.lower()] = datos.pop(clave)
 
         # Las inserciones se resuelven en la segunda vuelta, cuando ya
         # están convertidas todas: una página puede insertar a otra que
@@ -2079,7 +2087,9 @@ def limpiar_lo_que_sobra(paginas, mapas, probar):
     el buscador. Y las carpetas que se queden vacías, también."""
     buenos = ({f["slug"] + ".html" for f in paginas.values()}
               | {m["slug"] + ".html" for m in mapas.values()}
-              | {"index.html"})
+              | {"index.html"}
+              # (las direcciones viejas: las vuelve a escribir escribir_redirecciones)
+              | direcciones_viejas())
     sobran = []
     if SALIDA.is_dir():
         for p in sorted(SALIDA.rglob("*.html")):
@@ -2143,6 +2153,81 @@ def escribir_datos_de_las_piezas(paginas, probar):
         texto = json.dumps(datos, ensure_ascii=False, indent=4) + "\n"
         if not archivo.is_file() or leer_texto(archivo)[0] != texto:
             escribir_texto(archivo, texto)
+
+
+# LAS REDIRECCIONES. Al mover o renombrar una página o un mapa, la app de
+# worldbuilding apunta su dirección vieja y la nueva en
+# web/wiki/datos/redirecciones.json:
+#
+#     {"redirecciones": [{"de": "/wiki/calendario/x.html", "a": "/wiki/utilidades/x.html"}]}
+#
+# Aquí, por cada dirección vieja que ya no es una página de verdad, se
+# escribe una página pequeña que lleva a la nueva (sola, o con su enlace si
+# el navegador no salta). Así no se rompen los enlaces de fuera, los
+# marcadores ni el menú de una web a medio generar. Se siguen las cadenas
+# (a → b → c lleva directamente a c) y se saltan las que no llevan a nada.
+REDIRECCIONES = SALIDA / "datos" / "redirecciones.json"
+PLANTILLA_REDIRECCION = """<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Esta página se ha movido</title>
+    <link rel="canonical" href="{a}">
+    <meta http-equiv="refresh" content="0; url={a}">
+</head>
+<body>
+    <p>Esta página se ha movido a <a href="{a}">{a}</a>.</p>
+</body>
+</html>
+"""
+
+
+def direcciones_viejas():
+    """Las direcciones viejas de redirecciones.json, como rutas de web/wiki/."""
+    try:
+        datos = json.loads(REDIRECCIONES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {str(r.get("de") or "")[len("/wiki/"):] for r in (datos.get("redirecciones") or [])
+            if isinstance(r, dict) and str(r.get("de") or "").startswith("/wiki/")}
+
+
+def escribir_redirecciones(paginas, mapas, probar):
+    if not REDIRECCIONES.is_file():
+        return 0, []
+    try:
+        datos = json.loads(REDIRECCIONES.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return 0, ["no puedo leer %s: %s" % (REDIRECCIONES.name, e)]
+    lista = [r for r in (datos.get("redirecciones") or []) if isinstance(r, dict)]
+    buenas = ({"/wiki/" + f["slug"] + ".html" for f in paginas.values()}
+              | {"/wiki/" + m["slug"] + ".html" for m in mapas.values()})
+    adonde = {}
+    for r in lista:
+        de, a = str(r.get("de") or "").strip(), str(r.get("a") or "").strip()
+        if de.startswith("/wiki/") and a.startswith("/wiki/") and de != a:
+            adonde[de] = a
+    escritas, avisos = 0, []
+    for de in sorted(adonde):
+        if de in buenas:
+            continue  # vuelve a haber una página ahí: manda ella
+        a, vistas = adonde[de], {de}
+        while a not in buenas and a in adonde and a not in vistas:
+            vistas.add(a)
+            a = adonde[a]
+        if a not in buenas:
+            avisos.append("%s lleva a %s, que no existe" % (de, a))
+            continue
+        destino = SALIDA / de[len("/wiki/"):]
+        if not destino.resolve().is_relative_to(SALIDA.resolve()) or destino.suffix != ".html":
+            continue
+        if not probar:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(PLANTILLA_REDIRECCION.format(a=html.escape(a, quote=True)), encoding="utf-8")
+        escritas += 1
+    return escritas, avisos
 
 
 def main():
@@ -2233,6 +2318,7 @@ def main():
     copiadas, pesadas, repetidas = copiar_imagenes(imagenes, usadas, args.probar)
     hechas, saltadas, enteras, gordas = preparar_capas(capas, args.probar)
     sobran = limpiar_lo_que_sobra(paginas, mapas, args.probar)
+    redirigidas, avisos_red = escribir_redirecciones(paginas, mapas, args.probar)
 
     print(f"\n  {len(paginas)} página(s) en la bóveda"
           + (f" y {len(mapas)} mapa(s)." if mapas else "."))
@@ -2247,6 +2333,10 @@ def main():
             print(f"  {escritos} mapa(s) escrito(s) o cambiado(s)"
                   + (f", {hechas} imagen(es) de fondo preparada(s)" if hechas else "")
                   + (f", {saltadas} que ya estaba(n)" if saltadas else "") + ".")
+    if redirigidas:
+        print(f"  {redirigidas} dirección(es) vieja(s) que llevan a la nueva (redirecciones.json).")
+    for aviso in avisos_red:
+        print(f"  ⚠ Redirección: {aviso}.")
     if sobran:
         print(f"  {len(sobran)} página(s) que ya no están en la bóveda"
               f"{' (quitadas)' if not args.probar else ''}: {', '.join(sobran[:6])}")

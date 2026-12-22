@@ -10,3 +10,6 @@ herramientas/programas/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Las copias de seguridad que hace la app: ya se guardan solas, no van al repositorio.
+copias-de-seguridad/

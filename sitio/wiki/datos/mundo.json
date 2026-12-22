@@ -2786,8 +2786,8 @@
     },
     {
         "titulo": "El Ciclo de los Heraldos",
-        "url": "/wiki/calendario/el_ciclo_de_los_heraldos.html",
-        "carpeta": "Calendario",
+        "url": "/wiki/utilidades/calendario/el_ciclo_de_los_heraldos.html",
+        "carpeta": "Utilidades/Calendario",
         "etiquetas": [
             "Cosmología",
             "Calendario"
@@ -2801,6 +2801,31 @@
         "region": "",
         "filtros": {
             "qué es": "Calendario"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ségrange",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/segrange.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Capital",
+        "resumen": "Ségrange es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Capital"
         },
         "subraza_de": "",
         "relleno": false,
@@ -3328,8 +3353,8 @@
     },
     {
         "titulo": "Conversor de fechas",
-        "url": "/wiki/utilidades/conversor_de_fechas.html",
-        "carpeta": "Utilidades",
+        "url": "/wiki/utilidades/calendario/conversor_de_fechas.html",
+        "carpeta": "Utilidades/Calendario",
         "etiquetas": [
             "Herramientas"
         ],

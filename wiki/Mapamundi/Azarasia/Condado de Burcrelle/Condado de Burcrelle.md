@@ -4,32 +4,24 @@ tags: [Mapamundi, Azarasia]
 región: "[[Azarasia]]"
 bandera: condado_burcrelle.webp
 infobox: "País"
-nombre oficial: "*por decidir*"
-gentilicio: "*por decidir*"
-capital: "*por decidir*"
-forma de gobierno: "*por decidir*"
-gobernante: "*por decidir*"
-heredero: "*por decidir*"
-casa reinante: "*por decidir*"
-población: "*por decidir*"
-pueblos: "*por decidir*"
-lenguas: "*por decidir*"
-religión: "*por decidir*"
-moneda: "*por decidir*"
-fundación: "*por decidir*"
-lema: "*por decidir*"
-aliados: "*por decidir*"
-enemigos: "*por decidir*"
+nombre oficial: "Condado de Burcrelle"
+gentilicio: "Burcres/esa"
+capital: "[[Ségrange]]"
+forma de gobierno: "Monarquía Condal Aristocrática"
+gobernante: "Conde Reinante Alons II"
+heredero: "Princesa heredera Petronille"
+casa reinante: "LeBlech"
+religión: "Doctrina de los Heraldos"
+moneda: "Plegaria"
+aliados: "[[Reino de Neclaverna]], [[Orden de Clodia]]"
+enemigos: "[[Reino de Prunia]], [[Imperio de Nueva Valindra]]"
 layout:
   - type: header
     text: Gobierno
     above: capital
   - type: header
     text: Gentes
-    above: población
-  - type: header
-    text: Historia
-    above: fundación
+    above: religión
   - type: header
     text: Relaciones
     above: aliados

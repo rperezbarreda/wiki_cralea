@@ -6,40 +6,40 @@
     },
     "cambios": [
         {
-            "titulo": "Relaciones",
-            "url": "/wiki/utilidades/relaciones.html",
-            "fecha": "2026-11-13"
+            "titulo": "Reino de Telzaria",
+            "url": "/wiki/mapamundi/azarasia/reino_de_telzaria/reino_de_telzaria.html",
+            "fecha": "2026-12-22"
         },
         {
-            "titulo": "Generador de nombres",
-            "url": "/wiki/utilidades/generador_de_nombres.html",
-            "fecha": "2026-11-13"
+            "titulo": "Reino de Zaustilla",
+            "url": "/wiki/mapamundi/archipielagos/reino_de_zaustilla/reino_de_zaustilla.html",
+            "fecha": "2026-12-22"
         },
         {
-            "titulo": "Diccionario",
-            "url": "/wiki/utilidades/diccionario.html",
-            "fecha": "2026-11-13"
+            "titulo": "Reino de Neclaverna",
+            "url": "/wiki/mapamundi/azarasia/reino_de_neclaverna/reino_de_neclaverna.html",
+            "fecha": "2026-12-22"
+        },
+        {
+            "titulo": "Condado de Burcrelle",
+            "url": "/wiki/mapamundi/azarasia/condado_de_burcrelle/condado_de_burcrelle.html",
+            "fecha": "2026-12-22"
+        },
+        {
+            "titulo": "Ségrange",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/segrange.html",
+            "fecha": "2026-12-21"
         },
         {
             "titulo": "Conversor de fechas",
-            "url": "/wiki/utilidades/conversor_de_fechas.html",
-            "fecha": "2026-11-13"
-        },
-        {
-            "titulo": "Verdos",
-            "url": "/wiki/religiones/panteon/verdos.html",
-            "fecha": "2026-11-13"
-        },
-        {
-            "titulo": "Sedril",
-            "url": "/wiki/religiones/panteon/sedril.html",
-            "fecha": "2026-11-13"
+            "url": "/wiki/utilidades/calendario/conversor_de_fechas.html",
+            "fecha": "2026-12-02"
         }
     ],
     "progreso": {
         "paginas": 146,
         "escritas": 39,
-        "campos": 2174,
-        "decididos": 462
+        "campos": 2166,
+        "decididos": 470
     }
 }

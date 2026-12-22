@@ -16,16 +16,6 @@
   ],
   "pins": [
     {
-      "id": "6f9ce6aa5f41e232",
-      "x": 1319.7,
-      "y": 1844.4,
-      "label": "Medinazara",
-      "kind": "capital",
-      "shape": "escudo",
-      "size": "grande",
-      "image": "reino_telzaria.webp"
-    },
-    {
       "id": "93a6dfc48cf571ab",
       "x": 1588.1,
       "y": 2024.5,
@@ -136,6 +126,16 @@
       "y": 1243.8,
       "kind": "ciudad",
       "label": "Uzcalebla"
+    },
+    {
+      "id": "0e843762c30ecf7a",
+      "x": 1319.7,
+      "y": 1844.4,
+      "label": "Medinazara",
+      "kind": "capital",
+      "shape": "escudo",
+      "size": "mediano",
+      "image": "reino_telzaria.webp"
     }
   ],
   "shapes": [
@@ -3960,8 +3960,8 @@
           "y": 859.6
         },
         {
-          "x": 1855.4,
-          "y": 863.9
+          "x": 1864.7,
+          "y": 865.9
         }
       ]
     },

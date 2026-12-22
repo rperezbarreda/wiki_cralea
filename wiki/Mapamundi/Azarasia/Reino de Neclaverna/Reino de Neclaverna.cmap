@@ -21,7 +21,7 @@
       "y": 1489.5,
       "kind": "capital",
       "shape": "escudo",
-      "size": "grande",
+      "size": "mediano",
       "image": "reino_neclaverna.webp",
       "label": "Caldemera"
     },
@@ -2419,8 +2419,8 @@
           "y": 1207.4
         },
         {
-          "x": 854.2,
-          "y": 1240.2
+          "x": 853.9,
+          "y": 1251
         }
       ]
     },
@@ -3223,8 +3223,8 @@
           "y": 1001.6
         },
         {
-          "x": 1758,
-          "y": 1001.6
+          "x": 1754.1,
+          "y": 1007.5
         }
       ]
     },

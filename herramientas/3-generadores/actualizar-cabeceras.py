@@ -932,7 +932,7 @@ TEMA_PUESTO = re.compile(
 # La línea del cargador, con o sin su ?v=: hay que reconocer las dos
 # para no dejar de encontrar el bloque justo cuando ya está bien.
 LINEA_CARGADOR = (
-    r'[ \t]*<script src="/wiki(?:/ligero)?/wiki/scripts/cargador-scripts\.js(?:\?v=[^"]*)?"></script>'
+    r'[ \t]*<script src="/wiki(?:/ligero)?/scripts/cargador-scripts\.js(?:\?v=[^"]*)?"></script>'
 )
 
 # Lo que había antes de pasar esta herramienta por primera vez: el

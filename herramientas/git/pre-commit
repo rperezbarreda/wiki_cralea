@@ -1,0 +1,44 @@
+#!/bin/sh
+# =========================================
+# ANTES DE CADA COMMIT — que no se guarde nada roto
+# =========================================
+# Git lo pasa solo al hacer un commit, si el repositorio lo tiene puesto:
+#
+#     git config core.hooksPath herramientas/git
+#
+# (una vez por cada copia del repositorio). Mira las fuentes que van en el
+# commit (fuentes-sanas.py), que no se pisen los nombres
+# (nombres-repetidos.py) y la web (enlaces-rotos.py). Si algo de lo que
+# guardas está roto, no deja hacer el commit y dice qué es. Para hacerlo
+# igualmente:
+#
+#     git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+PY=""
+for c in python3 python py; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys" >/dev/null 2>&1; then
+        PY="$c"
+        break
+    fi
+done
+if [ -z "$PY" ]; then
+    echo "(No encuentro Python: el commit se hace sin revisar la wiki.)"
+    exit 0
+fi
+
+mal=0
+"$PY" herramientas/4-comprobar/fuentes-sanas.py --git || mal=1
+"$PY" herramientas/4-comprobar/nombres-repetidos.py >/dev/null 2>&1 || { "$PY" herramientas/4-comprobar/nombres-repetidos.py; mal=1; }
+"$PY" herramientas/4-comprobar/enlaces-rotos.py >/tmp/wiki-enlaces-rotos.txt 2>&1 || { cat /tmp/wiki-enlaces-rotos.txt; mal=1; }
+
+if [ "$mal" = 1 ]; then
+    echo ""
+    echo "  NO SE HA HECHO EL COMMIT: hay algo roto (arriba). Arréglalo (en la app,"
+    echo "  «Revisar la wiki») o, si lo quieres guardar igual:"
+    echo "      git commit --no-verify"
+    echo ""
+    exit 1
+fi
+exit 0

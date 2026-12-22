@@ -185,7 +185,8 @@ def montar():
     # EL TIEMPO
     tiempo = []
     for trozos, texto in ((("linea_de_tiempo.html",), "línea de tiempo"),
-                          (("/calendario/",), "calendario"),
+                          # (por el nombre de su página, esté en la carpeta que esté)
+                          (("/el_ciclo_de_los_heraldos.html",), "calendario"),
                           (("conversor_de_fechas",), "conversor de fechas")):
         f = busca(*trozos)
         if f:

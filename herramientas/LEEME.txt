@@ -86,12 +86,20 @@
                             PÁSALO SIEMPRE QUE TOQUES CSS O JS.
   4-comprobar/ ........ MIRAN, NO TOCAN (pásalas antes de subir)
       enlaces-rotos.py, css-sano.py, temas-completos.py,
-      nombres-repetidos.py, inyecciones.py
+      nombres-repetidos.py, inyecciones.py, fuentes-sanas.py (las
+      páginas y los mapas de wiki/: imágenes que no están, «Bandera:»
+      con mayúscula, banderas distintas en la página y en su mapa)
+  git/pre-commit ...... el gancho de git: antes de cada commit pasa
+                        fuentes-sanas.py, nombres-repetidos.py y
+                        enlaces-rotos.py, y no deja guardar nada roto
+                        (git commit --no-verify para saltárselo).
+                        Se pone una vez en cada copia del repositorio:
+                            git config core.hooksPath herramientas/git
   5-consulta/
       pendientes-wiki.py    lo que falta por escribir
 
   Al terminar cualquier cambio: generar-mundo.py (o, si solo has
-  tocado CSS o JS, actualizar-cabeceras.py) y las cinco de 4-comprobar.
+  tocado CSS o JS, actualizar-cabeceras.py) y las seis de 4-comprobar.
 
 
 ---------------------------------------------------------------

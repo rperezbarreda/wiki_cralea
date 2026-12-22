@@ -1,0 +1,18 @@
+# Los saltos de línea, siempre como en el repositorio (LF), también en
+# Windows. Si no, git en Windows cambia cada archivo a CRLF al sacarlo, y
+# parece que se han tocado cientos de páginas sin tocarlas: entre tanto
+# ruido es fácil descartar o restaurar sin querer un cambio de verdad (así
+# se perdió una vez la ficha del Condado de Burcrelle).
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.avif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.zip binary
+*.7z binary
