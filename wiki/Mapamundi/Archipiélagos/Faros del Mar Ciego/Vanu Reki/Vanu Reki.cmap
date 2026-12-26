@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Vanu Reki",
+  "page": "Vanu Reki",
+  "width": 1072,
+  "height": 1814,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "vanu-reki_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 965.2,
+    "y": 780.1,
+    "w": 33.5,
+    "h": 56.7
+  }
+}

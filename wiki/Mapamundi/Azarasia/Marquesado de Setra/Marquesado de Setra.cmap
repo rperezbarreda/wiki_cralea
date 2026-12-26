@@ -23,133 +23,152 @@
       "kind": "capital",
       "shape": "escudo",
       "size": "mediano",
-      "image": "marquesado_setra.webp"
+      "image": "marquesado_setra.webp",
+      "targetPage": "Sarcola"
     },
     {
       "id": "bf19784cd6beb9d1",
       "x": 1148.3,
       "y": 216.5,
       "kind": "ciudad",
-      "label": "Ceranello"
+      "label": "Ceranello",
+      "targetPage": "Ceranello"
     },
     {
       "id": "d2742b38447f8bc1",
       "x": 465.4,
       "y": 307.5,
       "label": "Pomarino",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Pomarino"
     },
     {
       "id": "62a25b7aaf4d8230",
       "x": 390,
       "y": 530.2,
       "label": "Vestaccio",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Vestaccio"
     },
     {
       "id": "ae18d92dacdc27e7",
       "x": 111.1,
       "y": 204.3,
       "label": "Sirovello",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Sirovello"
     },
     {
       "id": "31a00e2d82526244",
       "x": 808.3,
       "y": 329.7,
       "kind": "ciudad",
-      "label": "Elazzo"
+      "label": "Elazzo",
+      "targetPage": "Elazzo"
     },
     {
       "id": "3bd27169e49baad1",
       "x": 1199.2,
       "y": 94,
       "label": "Lispina",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Lispina"
     },
     {
       "id": "a9097df3b0d7c50c",
       "x": 1152.7,
       "y": 750.9,
       "kind": "ciudad",
-      "label": "Bargelina"
+      "label": "Bargelina",
+      "targetPage": "Bargelina"
     },
     {
       "id": "c77e4148b96ef178",
       "x": 1067.9,
       "y": 617.3,
       "kind": "ciudad",
-      "label": "Sotto"
+      "label": "Sotto",
+      "targetPage": "Sotto"
     },
     {
       "id": "f32b5c7ddf30b247",
       "x": 875.5,
       "y": 825.3,
       "label": "Tenfositi",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Tenfositi"
     },
     {
       "id": "94c49af99b151748",
       "x": 1301.1,
       "y": 814.2,
       "kind": "fortaleza",
-      "label": "Carpatti"
+      "label": "Carpatti",
+      "targetPage": "Carpatti"
     },
     {
       "id": "6cf19bfd19487ad9",
       "x": 666.8,
       "y": 782.3,
       "kind": "fortaleza",
-      "label": "Docelobro"
+      "label": "Docelobro",
+      "targetPage": "Docelobro"
     },
     {
       "id": "48857a659cfc8bb6",
       "x": 1193.7,
       "y": 584.9,
       "kind": "pueblo",
-      "label": "Ritordano"
+      "label": "Ritordano",
+      "targetPage": "Ritordano"
     },
     {
       "id": "d642ccadf9dd78e7",
       "x": 1061.1,
       "y": 445.3,
       "label": "Mascavento",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Mascavento"
     },
     {
       "id": "27a89b8b991d886d",
       "x": 1002.1,
       "y": 689.5,
       "label": "Bezzaro",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Bezzaro"
     },
     {
       "id": "256d3d765280434d",
       "x": 1261.4,
       "y": 683.2,
       "kind": "pueblo",
-      "label": "Tuvacieri"
+      "label": "Tuvacieri",
+      "targetPage": "Tuvacieri"
     },
     {
       "id": "d8f1e10019a70c37",
       "x": 951.7,
       "y": 341.4,
       "label": "Valsenna",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Valsenna"
     },
     {
       "id": "d0002135f05eb2f0",
       "x": 751.7,
       "y": 378.3,
       "label": "Paspana",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Paspana"
     },
     {
       "id": "4cde933791a56fc3",
       "x": 1061.8,
       "y": 887.7,
       "label": "Nescalupo",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Nescalupo"
     }
   ],
   "shapes": [
@@ -1721,7 +1740,8 @@
       "color": "#1abc9c",
       "layerId": "base",
       "kind": "bosque",
-      "label": "Campo de Ánimas"
+      "label": "Campo de Ánimas",
+      "targetPage": "Campo de Ánimas"
     },
     {
       "id": "9ec953923bc7c1b2",
@@ -1835,7 +1855,8 @@
       "color": "#e74c3c",
       "layerId": "base",
       "label": "Valle Mergano",
-      "kind": "montana"
+      "kind": "montana",
+      "targetPage": "Valle Mergano"
     }
   ],
   "lines": [
@@ -1948,7 +1969,8 @@
           "y": 111
         }
       ],
-      "label": "Río Melo"
+      "label": "Río Melo",
+      "targetPage": "Río Melo"
     },
     {
       "id": "6a549360ff277fe9",
@@ -2071,7 +2093,8 @@
           "y": 329.7
         }
       ],
-      "label": "Río Acarno"
+      "label": "Río Acarno",
+      "targetPage": "Río Acarno"
     },
     {
       "id": "e5cf15dcc1c89e6d",
@@ -2178,7 +2201,8 @@
           "y": 407.4
         }
       ],
-      "label": "Río Zieri"
+      "label": "Río Zieri",
+      "targetPage": "Río Zieri"
     },
     {
       "id": "9bb869a81031ced8",
@@ -2377,7 +2401,8 @@
           "y": 761
         }
       ],
-      "label": "Río Brucerbo"
+      "label": "Río Brucerbo",
+      "targetPage": "Río Brucerbo"
     },
     {
       "id": "3da4f7ada8000b6a",
@@ -2529,7 +2554,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Crota"
+      "label": "Río Crota",
+      "targetPage": "Río Crota"
     },
     {
       "id": "1575570fad52f37e",
@@ -4516,7 +4542,8 @@
           "y": 429.4
         }
       ],
-      "label": "Río Leta"
+      "label": "Río Leta",
+      "targetPage": "Río Leta"
     }
   ],
   "world": {

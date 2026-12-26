@@ -23,21 +23,24 @@
       "kind": "capital",
       "shape": "escudo",
       "size": "mediano",
-      "image": "orden_clodia.webp"
+      "image": "orden_clodia.webp",
+      "targetPage": "Castillo Clodia"
     },
     {
       "id": "bb14f90a34bbedf8",
       "x": 404.1,
       "y": 329.5,
       "label": "Fuerte Ceniza",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Fuerte Ceniza"
     },
     {
       "id": "9697b96d2e0d6645",
       "x": 227.7,
       "y": 298.6,
       "label": "Fuerte Aullido",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Fuerte Aullido"
     }
   ],
   "shapes": [
@@ -540,7 +543,8 @@
       ],
       "layerId": "base",
       "kind": "lago",
-      "label": "Lago Clodia"
+      "label": "Lago Clodia",
+      "targetPage": "Lago Clodia"
     },
     {
       "id": "07326c66bb68ed3c",
@@ -2044,7 +2048,8 @@
           "y": 246.9
         }
       ],
-      "label": "Río Eldera"
+      "label": "Río Eldera",
+      "targetPage": "Río Eldera"
     }
   ],
   "world": {

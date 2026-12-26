@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa del Dominio de Drul",
+  "page": "Dominio de Drul",
+  "width": 1424,
+  "height": 1462,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "dominio-de-drul_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1376.0,
+    "y": 8.9,
+    "w": 44.5,
+    "h": 45.7
+  }
+}

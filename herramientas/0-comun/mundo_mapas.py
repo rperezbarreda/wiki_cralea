@@ -71,7 +71,7 @@ abres el mapa allí y lo guardas, puede perderlo):
                                         o un medallón) con una imagen dentro
                                         (la bandera o el blasón), como un
                                         pin grande
-    shapes[].kind: "vecino" | "provincia" | "lago" | "mar" | "bosque" |
+    shapes[].kind: "vecino" | "provincia" | "lago" | "mar" | "bahia" | "estrecho" | "bosque" |
                    "montana" | "desierto" | "pantano" | "valle"
                                         qué clase de zona es: cada una
                                         lleva su trama (olas, árboles,
@@ -83,7 +83,20 @@ abres el mapa allí y lo guardas, puede perderlo):
                                         de esos puntos, suavizados
     "compass": "arriba-derecha"         la rosa de los vientos, en esa
                                         esquina ("arriba-izquierda",
-                                        "abajo-derecha"…)
+                                        "abajo-derecha"…), o donde se
+                                        quiera: {"x": 812, "y": 240} (su
+                                        centro; desde el 25-12-2026)
+    labels[].replacesName: "Golfo de X" el nombre automático al que
+                                        sustituye ese texto (lo pone el
+                                        editor al «colocarlo a mano»):
+                                        mientras esté, ese no sale solo,
+                                        diga el texto lo que diga
+    "hiddenNames": ["Golfo de X", …]    nombres de zonas o ríos que NO se
+                                        escriben solos en este mapa (los
+                                        de fuera: del mapamundi o de un
+                                        mapa vecino, que no tienen forma
+                                        aquí donde poner "hideName").
+                                        Desde el 25-12-2026
     "scale": { "pixels": 412.5, "distance": 50, "unit": "leguas",
                "travel": { "a pie": 8, "a caballo": 12 } }
                                         la escala: tantos píxeles del
@@ -197,8 +210,8 @@ def leer_cmap(texto, avisar=None):
                 avisar("color de un pin que no entiendo", _quien(uno, n))
         pines.append(hecho)
     for n, uno in enumerate(crudo.get("shapes") or []):
-        hecho = _forma(uno)
-        if hecho is None:
+        hecho = _formas(uno)
+        if not hecho:
             if avisar:
                 avisar("una región del mapa que no sé dibujar (no llega a"
                        " tres puntos)", _quien(uno, n))
@@ -206,7 +219,7 @@ def leer_cmap(texto, avisar=None):
         if _perdio_el_color(uno):
             if avisar:
                 avisar("color de una región que no entiendo", _quien(uno, n))
-        formas.append(hecho)
+        formas.extend(hecho)
 
     textos = [hecho for hecho in (_texto(uno) for uno in crudo.get("labels") or []) if hecho]
     # Los emblemas sueltos de antes ("emblems") son sitios con forma de
@@ -242,6 +255,10 @@ def leer_cmap(texto, avisar=None):
         "escala": _escala(crudo.get("scale")),
         "pagina": str(crudo.get("page") or "").strip(),
         "rosa": _rosa_valida(crudo.get("compass")),
+        # Los nombres que no se escriben solos aquí (los de fuera, quitados
+        # desde el editor).
+        "nombres_ocultos": [str(x) for x in crudo.get("hiddenNames") or [] if isinstance(x, str) and x.strip()]
+        if isinstance(crudo.get("hiddenNames"), list) else [],
         # Dónde cae en el mapamundi (si es un mapa regional situado; lo
         # pone el editor de mapas, ver herramientas/0-comun/mapas_mundo.py).
         "mundo": _mundo(crudo.get("world")),
@@ -274,7 +291,7 @@ RAYAS_QUE_NO_PASAN = ("frontera",)
 # Las zonas que sí pasan: las de la naturaleza. Los países vecinos, las
 # provincias y las regiones sin clase son divisiones políticas (el
 # mapamundi tiene las suyas).
-ZONAS_QUE_PASAN = ("lago", "mar", "bosque", "montana", "desierto", "pantano", "valle")
+ZONAS_QUE_PASAN = ("lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle")
 # Con tantos sitios, los pines del mapamundi, más pequeños (en píxeles de
 # pantalla; los demás mapas, PIN_EN_PANTALLA de mundo-mapa.js: 15). Sus
 # nombres no encogen con ellos: se leen igual.
@@ -310,7 +327,7 @@ def juntar_regionales(mundo, regionales, avisar=None):
             nuevo["regional"] = True
             mundo["pines"].append(nuevo)
         for forma in reg.get("formas") or []:
-            if forma.get("tipo") not in ZONAS_QUE_PASAN:
+            if forma.get("tipo") not in ZONAS_QUE_PASAN or forma.get("copia"):
                 continue
             nueva = dict(forma)
             nueva["puntos"] = [a_mundo(x, y) for x, y in forma["puntos"]]
@@ -411,6 +428,10 @@ def poner_vecinos(regionales):
     antes de añadir nada: lo de un vecino no se le pasa a un tercero.
     Devuelve cuántas cosas ha añadido en total."""
     situados = [r for r in regionales if r.get("mundo") and r.get("ancho") and r.get("alto")]
+    # Los países con mapa: una zona del vecino que se llame como uno de
+    # ellos es ese país mal marcado (una «montaña» que es un condado), y
+    # no se pasa.
+    paises = {_sin_tildes(r.get(k) or "").lower() for r in regionales for k in ("pagina", "titulo") if r.get(k)}
     nuevos = []
     for yo in situados:
         w = yo["mundo"]
@@ -418,7 +439,9 @@ def poner_vecinos(regionales):
         mis_rayas = {(l["tipo"], l["etiqueta"].lower()) for l in yo.get("lineas") or [] if l.get("etiqueta") and not l.get("copia")}
         traidas = {l.get("de_linea") for l in yo.get("lineas") or [] if l.get("copia") and l.get("de_linea")}
         mis_sitios = {(p.get("etiqueta") or "").lower() for p in yo.get("pines") or [] if p.get("etiqueta")}
-        pines, lineas = [], []
+        mis_zonas = {_sin_tildes(f.get("etiqueta") or f.get("pagina") or "").lower()
+                     for f in yo.get("formas") or [] if f.get("etiqueta") or f.get("pagina")}
+        pines, lineas, formas = [], [], []
         for otro in situados:
             if otro is yo:
                 continue
@@ -451,13 +474,117 @@ def poner_vecinos(regionales):
                     nueva = dict(linea, puntos=trozo, capa="", copia=True, vecino=otro.get("titulo") or "")
                     nueva["detalle"] = (linea.get("detalle") or detalle_de(otro)) * gx / fx
                     lineas.append(nueva)
-        nuevos.append((yo, pines, lineas))
+            # LAS ZONAS DE LA NATURALEZA DEL VECINO (un lago, un bosque, una
+            # cordillera) que asoman por esta imagen: el trozo de dentro, con
+            # su nombre y su enlace, para que se puedan pulsar aquí también
+            # (el lago Clodia al sur de Burcrelle). Las políticas, no: cada
+            # mapa tiene las suyas.
+            for forma in otro.get("formas") or []:
+                nombre = forma.get("etiqueta") or forma.get("pagina") or ""
+                if forma.get("tipo") not in ZONAS_QUE_PASAN or not nombre or forma.get("copia"):
+                    continue
+                if _sin_tildes(nombre).lower() in mis_zonas or _sin_tildes(nombre).lower() in paises:
+                    continue
+                dentro = _recortar_zona([aqui(x, y) for x, y in forma["puntos"]], yo["ancho"], yo["alto"])
+                # Un pico que apenas asoma por el borde no es una zona.
+                if len(dentro) < 3 or _area(dentro) < yo["ancho"] * yo["alto"] * 0.0004:
+                    continue
+                formas.append(dict(forma, puntos=dentro, capa="", copia=True, vecino=otro.get("titulo") or ""))
+        nuevos.append((yo, pines, lineas, formas))
     total = 0
-    for yo, pines, lineas in nuevos:
+    for yo, pines, lineas, formas in nuevos:
         yo.setdefault("pines", []).extend(pines)
         yo.setdefault("lineas", []).extend(lineas)
-        total += len(pines) + len(lineas)
+        yo.setdefault("formas", []).extend(formas)
+        total += len(pines) + len(lineas) + len(formas)
     return total
+
+
+def zonas_del_mundo(mundo, regionales):
+    """LAS ZONAS DEL MAPAMUNDI EN CADA MAPA REGIONAL: un mar, una bahía, una
+    cordillera o un desierto con nombre dibujados en el mapamundi salen
+    también en los mapas regionales situados en él por los que pasan,
+    recortados a su imagen, con su nombre y su enlace (se pulsan), un poco
+    más suaves que las suyas (es-del-mundo: el dibujo del mapamundi es más
+    basto). No si el mapa ya tiene una zona con ese nombre. Llevan "copia"
+    (no vuelven al mapamundi ni pasan a los vecinos) y "del_mundo".
+    Devuelve cuántas ha puesto."""
+    suyas = [f for f in mundo.get("formas") or []
+             if f.get("tipo") in ZONAS_QUE_PASAN and (f.get("etiqueta") or f.get("pagina")) and not f.get("copia")]
+    if not suyas:
+        return 0
+    total = 0
+    for reg in regionales:
+        w = reg.get("mundo")
+        if not w or not reg.get("ancho") or not reg.get("alto"):
+            continue
+        fx, fy = reg["ancho"] / w["w"], reg["alto"] / w["h"]
+        mias = {_sin_tildes(f.get("etiqueta") or f.get("pagina") or "").lower()
+                for f in reg.get("formas") or [] if f.get("etiqueta") or f.get("pagina")}
+        for forma in suyas:
+            nombre = forma.get("etiqueta") or forma.get("pagina")
+            if _sin_tildes(nombre).lower() in mias:
+                continue
+            caja = _caja(forma["puntos"])
+            if caja[2] < w["x"] or caja[0] > w["x"] + w["w"] or caja[3] < w["y"] or caja[1] > w["y"] + w["h"]:
+                continue
+            dentro = _recortar_zona([((x - w["x"]) * fx, (y - w["y"]) * fy) for x, y in forma["puntos"]],
+                                    reg["ancho"], reg["alto"])
+            if len(dentro) < 3 or _area(dentro) < reg["ancho"] * reg["alto"] * 0.0004:
+                continue
+            reg.setdefault("formas", []).append(dict(forma, puntos=dentro, capa="", copia=True, del_mundo=True))
+            total += 1
+    return total
+
+
+def escalas_de_los_vecinos(situados):
+    """LA ESCALA DE LOS MAPAS QUE NO LA TIENEN: si un mapa situado en el
+    mapamundi tiene escala, los demás situados la sacan de él (todos están
+    en las mismas medidas del mapamundi). Así se miden distancias y días de
+    viaje en todos con haber puesto la escala en uno. Devuelve cuántos."""
+    con = next((r for r in situados if r.get("escala") and r.get("mundo") and r["mundo"].get("w") and r.get("ancho")), None)
+    if not con:
+        return 0
+    e = con["escala"]
+    # Unidades por píxel del mapamundi.
+    por_mundo = e["distancia"] / e["pixeles"] * con["ancho"] / con["mundo"]["w"]
+    cuantos = 0
+    for r in situados:
+        if r.get("escala") or not r.get("mundo") or not r["mundo"].get("w") or not r.get("ancho"):
+            continue
+        por_pixel = por_mundo * r["mundo"]["w"] / r["ancho"]
+        pixeles = r["ancho"] / 10
+        r["escala"] = {"pixeles": pixeles, "distancia": pixeles * por_pixel, "unidad": e["unidad"],
+                       "viaje": dict(e["viaje"]), "de": con.get("titulo") or ""}
+        cuantos += 1
+    return cuantos
+
+
+def _recortar_zona(puntos, ancho, alto):
+    """Lo de una zona (un polígono cerrado) que cae dentro del rectángulo
+    (0, 0, ancho, alto), con Sutherland-Hodgman: borde a borde, se queda
+    con lo de dentro y pone un punto donde la orilla cruza el borde."""
+    bordes = (
+        (lambda p: p[0] >= 0, lambda a, b: (0.0, a[1] + (b[1] - a[1]) * (0 - a[0]) / (b[0] - a[0]))),
+        (lambda p: p[0] <= ancho, lambda a, b: (float(ancho), a[1] + (b[1] - a[1]) * (ancho - a[0]) / (b[0] - a[0]))),
+        (lambda p: p[1] >= 0, lambda a, b: (a[0] + (b[0] - a[0]) * (0 - a[1]) / (b[1] - a[1]), 0.0)),
+        (lambda p: p[1] <= alto, lambda a, b: (a[0] + (b[0] - a[0]) * (alto - a[1]) / (b[1] - a[1]), float(alto))),
+    )
+    salida = list(puntos)
+    for dentro, corte in bordes:
+        if not salida:
+            break
+        entrada, salida = salida, []
+        anterior = entrada[-1]
+        for punto in entrada:
+            if dentro(punto):
+                if not dentro(anterior):
+                    salida.append(corte(anterior, punto))
+                salida.append(punto)
+            elif dentro(anterior):
+                salida.append(corte(anterior, punto))
+            anterior = punto
+    return salida
 
 
 def _juntar_rios_que_siguen(mundo):
@@ -633,6 +760,9 @@ def _pin(crudo):
 # dibujo de cada uno está en _simbolo_de_pin.
 TIPOS_DE_PIN = {
     "capital": ("★", "capital"),
+    # La capital de una provincia (una zona «provincia» del mapa de un
+    # país): la que cae dentro de ella.
+    "capital-provincial": ("✦", "capital de provincia"),
     "ciudad": ("◉", "ciudad"),
     "pueblo": ("●", "pueblo"),
     "fortaleza": ("♜", "fortaleza"),
@@ -651,7 +781,7 @@ TIPOS_DE_PIN = {
 }
 # Los de nombre siempre a la vista; los demás, solo al acercarse (al 200%
 # o más): con todos los pueblos escritos, el mapa entero era una sopa.
-SIEMPRE_CON_NOMBRE = {"", "capital", "ciudad"}
+SIEMPRE_CON_NOMBRE = {"", "capital", "capital-provincial", "ciudad"}
 TIPOS_DE_LINEA = {"camino": "camino principal", "sendero": "sendero", "rio": "río", "frontera": "frontera",
                   "maritima": "ruta marítima", "muralla": "muralla", "ruta": "ruta de viaje"}
 # Tamaños de antes (el lado largo del mapa entre esto); ahora el editor
@@ -674,7 +804,7 @@ TAMANOS_DE_EMBLEMA = {"pequeno": 0.8, "mediano": 1.2, "grande": 1.7}
 # uno, y su trama (_trama). Se distinguen por la trama, no solo por el
 # color: olas el agua, arbolitos el bosque, montes la montaña…
 TIPOS_DE_ZONA = {"vecino": ("país vecino", "#9a8fb0"), "provincia": ("provincia o comarca", "#f5ce6c"),
-                 "lago": ("lago", "#3f8fd2"), "mar": ("mar", "#2f6fb0"), "bosque": ("bosque", "#2e7d32"),
+                 "lago": ("lago", "#3f8fd2"), "mar": ("mar", "#2f6fb0"), "bahia": ("bahía o golfo", "#3a7fc2"), "estrecho": ("estrecho o canal", "#3577b8"), "bosque": ("bosque", "#2e7d32"),
                  "montana": ("montaña", "#8d6e63"), "desierto": ("desierto", "#e0c27a"),
                  "pantano": ("pantano o ciénaga", "#6b7d3a"), "valle": ("valle o llanura", "#9ccc65")}
 # Dónde va la rosa de los vientos.
@@ -682,10 +812,22 @@ RINCONES_DE_ROSA = ("arriba-izquierda", "arriba-derecha", "abajo-izquierda", "ab
 # Las rayas por las que se viaja (las que forman la red de caminos para
 # calcular rutas): caminos, senderos y rutas, de tierra y de mar.
 RAYAS_DE_VIAJE = ("camino", "sendero", "ruta", "maritima")
+# De más rápida a más lenta (cuando dos comparten un tramo, manda la rápida).
+LO_RAPIDA = {"camino": 0, "ruta": 1, "maritima": 2, "sendero": 3}
+# LO QUE CUESTA CRUZAR CADA CLASE DE ZONA campo a través, en veces lo de ir
+# por un camino principal (campo abierto, sin zona: 2). -1 es que no se
+# puede cruzar a pie (un lago, el mar). Cada zona puede llevar el suyo
+# ("travelFactor" en el .cmap, «Viajar por aquí» en el editor); si no, el
+# de su clase. Los mismos números que DIFICULTAD_DE_ZONA en mapas.js.
+CAMPO_ABIERTO = 2
+DIFICULTAD_DE_ZONA = {"bosque": 3, "montana": 4, "pantano": 4, "desierto": 3, "valle": 2, "lago": -1, "mar": -1, "bahia": -1, "estrecho": -1}
 
 
 def _rosa_valida(valor):
     if isinstance(valor, dict):
+        x, y = _numero(valor.get("x"), None), _numero(valor.get("y"), None)
+        if x is not None and y is not None:
+            return {"x": x, "y": y}
         valor = valor.get("corner")
     valor = str(valor or "").strip().lower()
     return valor if valor in RINCONES_DE_ROSA else ""
@@ -732,6 +874,8 @@ def _linea(crudo):
         "mapa": str(crudo.get("targetMap") or "").strip(),
         "color": _color(crudo.get("color")),
         "ensancha": crudo.get("taper") is not False,
+        # Su nombre a lo largo del río no sale (lo ha quitado el editor).
+        "sin_nombre": crudo.get("hideName") is True,
         # Traída de un mapa vecino (en el editor: «Los caminos y ríos de los
         # vecinos»): en el mapamundi no pasa, que allí va la de su mapa.
         "copia": bool(crudo.get("fromMap")),
@@ -803,13 +947,17 @@ def _texto(crudo):
     pixeles = _numero(crudo.get("fontSize"), 0) or 0
     curva = _puntos(crudo.get("points") if isinstance(crudo.get("points"), list) else [])
     return {"x": x, "y": y, "texto": texto,
+            "sustituye": str(crudo.get("replacesName") or "").strip(),
             "curva": curva if len(curva) >= 2 else [],
             "tamano": tamano if tamano in TAMANOS_DE_TEXTO else "mediano",
             "pixeles": pixeles if 0 < pixeles <= 5000 else 0,
             "letra": letra if letra in LETRAS_DE_TEXTO else "antigua",
             "cursiva": crudo.get("italic") is not False,
             "giro": max(-180.0, min(180.0, _numero(crudo.get("angle"), 0.0) or 0.0)),
-            "color": _color(crudo.get("color"))}
+            "color": _color(crudo.get("color")),
+            # La separación de las letras, en píxeles del mapa (la de los
+            # nombres de las zonas colocados a mano: ver el editor).
+            "separacion": max(0.0, min(2000.0, _numero(crudo.get("letterSpacing"), 0.0) or 0.0))}
 
 
 def _emblema(crudo):
@@ -835,7 +983,7 @@ def _emblema(crudo):
 # la que toma como emblema con «según su tipo» ("shape": "tipo"). Así un
 # pueblo, una ciudad y una ruina se distinguen por la forma y no solo por
 # el color: círculo, hexágono, rombo…
-FORMA_POR_TIPO = {"capital": "escudo", "ciudad": "hexagono", "pueblo": "redondo", "fortaleza": "cuadrado",
+FORMA_POR_TIPO = {"capital": "escudo", "capital-provincial": "escudo", "ciudad": "hexagono", "pueblo": "redondo", "fortaleza": "cuadrado",
                   "ruina": "rombo", "puerto": "octogono", "templo": "casa", "torre": "torre",
                   "cueva": "cupula", "mina": "triangulo-abajo", "puente": "pildora", "batalla": "estrella",
                   "mazmorra": "cruz", "campamento": "triangulo"}
@@ -1160,6 +1308,8 @@ def puentes(lineas):
             ultimos.append(x)
         for x in ultimos:
             salida.append({"x": x["p"][0], "y": x["p"][1], "giro": x["giro"], "sendero": camino["tipo"] == "sendero",
+                           # El de un camino de un mapa vecino, apagado como él.
+                           "vecino": bool(camino.get("vecino")),
                            "color": camino["color"] or COLOR_DE_CAMINO[camino["tipo"]],
                            "rio": _ancho_del_rio(x["rio"], x["en_el_rio"])})
     return salida
@@ -1184,10 +1334,10 @@ def _puentes_svg(lineas, radio):
                                          _cifra(largo), _cifra(ancho), _cifra(largo + abre), _cifra(ancho + abre)),
         ))
         sitio = "%s,%s" % (_cifra(puente["x"]), _cifra(puente["y"]))
-        salida.append('<g class="mapa-puente" transform="translate(%s) rotate(%s)" data-mapa-xy="%s"'
+        salida.append('<g class="mapa-puente%s" transform="translate(%s) rotate(%s)" data-mapa-xy="%s"'
                       ' data-mapa-giro="%s"><rect x="%s" y="%s" width="%s" height="%s" fill="%s"></rect>'
                       '<path class="mapa-puente-pretil" d="%s"></path></g>'
-                      % (sitio, _cifra(puente["giro"]), sitio, _cifra(puente["giro"]), _cifra(-largo),
+                      % (" es-del-vecino" if puente.get("vecino") else "", sitio, _cifra(puente["giro"]), sitio, _cifra(puente["giro"]), _cifra(-largo),
                          _cifra(-ancho), _cifra(2 * largo), _cifra(2 * ancho), puente["color"], pretiles))
     return "".join(salida)
 
@@ -1209,7 +1359,7 @@ def _trama(tipo, s, ident):
         d = "M0 %s L%s 0 M%s %s L%s %s M%s %s L%s %s" % (c(s), c(s), c(-s / 4), c(s / 4), c(s / 4), c(-s / 4),
                                                        c(s * 3 / 4), c(s * 5 / 4), c(s * 5 / 4), c(s * 3 / 4))
         dentro = '<path d="%s"%s></path>' % (d, oscura)
-    elif tipo in ("lago", "mar"):
+    elif tipo in ("lago", "mar", "bahia", "estrecho"):
         # Olas: dos filas de ondas, en claro.
         def ola(x, y):
             return "M%s %s q%s %s %s 0 t%s 0" % (c(x), c(y), c(s * 0.12), c(-s * 0.12), c(s * 0.24), c(s * 0.24))
@@ -1266,6 +1416,266 @@ def _muestra_de_zona(tipo, color, n):
 # que pasa por todos ellos sin picos). Si van de derecha a izquierda se
 # les da la vuelta, que si no el texto sale cabeza abajo.
 
+# =========================================
+# LOS NOMBRES DE LOS RÍOS Y DE LAS ZONAS, COMO EN LOS MAPAS DE FANTASÍA
+# =========================================
+# El nombre de un río va escrito a lo largo del río, por encima de su
+# raya; el de una montaña, un bosque, un lago… a lo largo de la zona, por
+# su eje (su «espina»: curvada si la zona lo es), del tamaño de la zona y
+# con las letras separadas para llenarla. Se apagan con la casilla
+# «nombres de ríos, montes y lagos» de los mandos. Los mismos cálculos en
+# el editor (nombresNaturales en mapas.js).
+
+# Las zonas que llevan nombre escrito (un país vecino, no: ya se ve el suyo).
+ZONAS_CON_NOMBRE = ("provincia", "lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle")
+# Ancho medio de una letra, en tamaños de letra (mayúsculas de las zonas y
+# la cursiva de los ríos).
+ANCHO_DE_MAYUSCULA = 0.74
+ANCHO_DE_CURSIVA = 0.6
+
+
+def _a_pasos(puntos, paso):
+    """La raya con un punto cada «paso» (para que los tramos largos de un
+    contorno pesen lo que miden)."""
+    largos = _largos(puntos)
+    total = largos[-1]
+    if total <= 0:
+        return list(puntos)
+    n = max(2, int(total / paso) + 1)
+    return [_punto_a(puntos, largos, total * i / (n - 1))[0] for i in range(n)]
+
+
+def _arco(a, m, b, combado=0.22):
+    """Una curva suave (una cuadrática) de a a b que pasa por m, combada
+    como mucho «combado» veces lo que mide: un arco, como los nombres de
+    los mapas dibujados a mano. Devuelve (d, lo que mide, a, b, control)."""
+    if b[0] < a[0]:
+        a, b = b, a
+    cuerda = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+    medio = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    fx, fy = m[0] - medio[0], m[1] - medio[1]
+    flecha = math.hypot(fx, fy)
+    if flecha > cuerda * combado:
+        fx, fy = fx * cuerda * combado / flecha, fy * cuerda * combado / flecha
+        flecha = cuerda * combado
+    control = (medio[0] + 2 * fx, medio[1] + 2 * fy)
+    largo = cuerda * (1 + 8 / 3 * (flecha / cuerda) ** 2)
+    d = "M%s %s Q%s %s %s %s" % tuple(_cifra(v) for v in (a[0], a[1], control[0], control[1], b[0], b[1]))
+    return d, largo, a, b, control
+
+
+def _nombre_de_rio(puntos, nombre, base):
+    """(camino, tamaño) para el nombre de un río: el trozo más derecho del
+    río (cerca del medio, mejor) del largo que pide el nombre, como un arco
+    suave."""
+    largos = _largos(puntos)
+    total = largos[-1]
+    letras = max(1, len(nombre or ""))
+    if total <= 0 or not nombre:
+        return None
+    tam = min(base / 70, total * 0.8 / (letras * ANCHO_DE_CURSIVA * 1.15))
+    if tam < base / 220:
+        return None
+    largo = min(total, letras * tam * ANCHO_DE_CURSIVA * 1.25)
+    mejor = None
+    for k in range(21):
+        desde = (total - largo) * k / 20
+        a = _punto_a(puntos, largos, desde)[0]
+        m = _punto_a(puntos, largos, desde + largo / 2)[0]
+        b = _punto_a(puntos, largos, desde + largo)[0]
+        derecho = math.hypot(b[0] - a[0], b[1] - a[1]) / (largo or 1)
+        nota = derecho - abs(k - 10) / 10 * 0.25
+        if mejor is None or nota > mejor[0]:
+            mejor = (nota, a, m, b)
+    d, mide, _, _, _ = _arco(mejor[1], mejor[2], mejor[3])
+    # Que quepa en lo que mide el arco (en un río muy revuelto, la cuerda es corta).
+    tam = min(tam, mide * 0.92 / (letras * ANCHO_DE_CURSIVA))
+    if tam < base / 220:
+        return None
+    return d, tam
+
+
+def _nombre_de_zona(puntos, nombre, base, minimo=240):
+    """{d, tam, separacion, a, b, control, normal} para el nombre de una
+    zona: un arco por su eje largo (el de más reparto de los puntos) y por
+    el medio de la zona, del tamaño de lo gorda que es, con las letras
+    separadas para llenarla."""
+    if len(puntos) < 3 or not nombre:
+        return None
+    cerrado = list(puntos) + [puntos[0]]
+    contorno = _a_pasos(cerrado, max(1.0, _largos(cerrado)[-1] / 300))
+    n = len(contorno)
+    cx = sum(p[0] for p in contorno) / n
+    cy = sum(p[1] for p in contorno) / n
+    xx = sum((p[0] - cx) ** 2 for p in contorno) / n
+    yy = sum((p[1] - cy) ** 2 for p in contorno) / n
+    xy = sum((p[0] - cx) * (p[1] - cy) for p in contorno) / n
+    angulo = 0.5 * math.atan2(2 * xy, xx - yy)
+    ux, uy = math.cos(angulo), math.sin(angulo)
+    if ux < 0:
+        ux, uy = -ux, -uy
+    vx, vy = -uy, ux
+    s = [(p[0] - cx) * ux + (p[1] - cy) * uy for p in contorno]
+    tt = [(p[0] - cx) * vx + (p[1] - cy) * vy for p in contorno]
+    smin, smax = min(s), max(s)
+    largo = smax - smin
+    if largo <= 0:
+        return None
+    espina, gruesos = [], []
+    for f in (0.12, 0.5, 0.88):
+        sb = smin + largo * f
+        dentro = [tt[j] for j in range(n) if abs(s[j] - sb) <= largo * 0.06]
+        if len(dentro) < 2:
+            dentro = [tt[j] for j in range(n) if abs(s[j] - sb) <= largo * 0.15]
+        if len(dentro) < 2:
+            return None
+        medio = (min(dentro) + max(dentro)) / 2
+        gruesos.append(max(dentro) - min(dentro))
+        espina.append((cx + sb * ux + medio * vx, cy + sb * uy + medio * vy))
+    d, mide, a, b, control = _arco(espina[0], espina[1], espina[2], 0.18)
+    letras = max(1, len(nombre))
+    grueso = sorted(gruesos)[1]
+    tam = min(grueso * 0.42, mide * 0.92 / (letras * ANCHO_DE_MAYUSCULA), base / 22)
+    # EN DOS LÍNEAS (desde el 25-12-2026), si la zona es más gorda que
+    # larga para su nombre («Estrecho de» / «Nahuatzal»): por el corte que
+    # deja más corta la línea más larga, si así sale bastante más grande
+    # (igual en el editor: nombreDeZonaMapa).
+    lineas = None
+    palabras = nombre.split()
+    if len(palabras) >= 2:
+        partes = min(([" ".join(palabras[:k]), " ".join(palabras[k:])] for k in range(1, len(palabras))),
+                     key=lambda pp: max(len(pp[0]), len(pp[1])))
+        largo2 = max(len(partes[0]), len(partes[1]))
+        tam2 = min(grueso * 0.36, mide * 0.92 / (largo2 * ANCHO_DE_MAYUSCULA), base / 22)
+        if tam2 > tam * 1.3:
+            tam, letras, lineas = tam2, largo2, partes
+    if tam < base / minimo:
+        return None
+    natural = letras * tam * ANCHO_DE_MAYUSCULA
+    quiere = min(mide * 0.88, natural * 2.4)
+    return {"d": d, "tam": tam, "separacion": max(0.0, (quiere - natural) / letras), "lineas": lineas,
+            "a": a, "b": b, "control": control, "normal": (vx, vy), "puntos": puntos}
+
+
+# LOS TEXTOS EN VARIAS LÍNEAS (desde el 25-12-2026): cada línea, a tantas
+# veces su tamaño de la anterior, y el bloque centrado en su sitio (igual
+# en el editor: INTERLINEA_DE_TEXTO en mapas.js).
+INTERLINEA_DE_TEXTO = 1.15
+
+
+def _lineas_de_texto(texto):
+    lineas = [x.strip() for x in str(texto or "").splitlines()]
+    lineas = [x for x in lineas if x]
+    return lineas or [str(texto or "")]
+
+
+def _corrimiento(k, n):
+    """Cuánto se corre la línea k de n, en veces el tamaño de la letra."""
+    return (k - (n - 1) / 2) * INTERLINEA_DE_TEXTO
+
+
+def _texto_de_nombre(z, clase, ident, nombre, d=None):
+    lineas = z.get("lineas") or [nombre]
+    textos = "".join(
+        '<text class="mapa-nombre-natural %s" font-size="%s" stroke-width="%s"'
+        ' letter-spacing="%s" dominant-baseline="central"%s>'
+        '<textPath href="#%s" startOffset="50%%" text-anchor="middle">%s</textPath></text>'
+        % (clase, _cifra(z["tam"]), _cifra(z["tam"] * 0.16), _cifra(z["separacion"]),
+           (' dy="%s"' % _cifra(_corrimiento(k, len(lineas)) * z["tam"])) if len(lineas) > 1 else "",
+           ident, html.escape(linea))
+        for k, linea in enumerate(lineas))
+    return '<path id="%s" d="%s" fill="none"></path>%s' % (ident, d or z["d"], textos)
+
+
+def _grupo_de_nombres_de_paises(textos):
+    """Los nombres de los países (o de las regiones) dentro de su grupo de
+    formas, encima de ellas: se apagan con su nivel y con la casilla
+    «nombres de los países»."""
+    return '<g class="mapa-nombres-paises">%s</g>' % "".join(textos) if textos else ""
+
+
+def _corrido(z, cuanto):
+    """El arco de una zona, corrido «cuanto» a un lado (por su normal)."""
+    nx, ny = z["normal"]
+    a, b, c = [(p[0] + nx * cuanto, p[1] + ny * cuanto) for p in (z["a"], z["b"], z["control"])]
+    return "M%s %s Q%s %s %s %s" % tuple(_cifra(v) for v in (a[0], a[1], c[0], c[1], b[0], b[1])), \
+        ((a[0] + b[0]) / 4 + c[0] / 2, (a[1] + b[1]) / 4 + c[1] / 2)
+
+
+# Lo más que se separan las letras del nombre de una zona de fuera (del
+# mapamundi o de un mapa vecino), en veces su tamaño.
+SEPARACION_DE_FUERA = 0.15
+
+
+def _nombres_naturales(mapa, base, letreros_escritos):
+    """El <g> de los nombres de ríos y zonas, o "" si no hay ninguno."""
+    # Un texto a mano que lleva el nombre (aunque diga algo más o vaya en
+    # varias líneas) lo sustituye.
+    escritos = [_sin_tildes(" ".join(str(x).split())).lower() for x in letreros_escritos]
+
+    class _Escritos:
+        def __contains__(self, nombre):
+            return any(nombre in x for x in escritos)
+
+    ya = _Escritos()
+    trozos = []
+    # LAS ZONAS, de la más grande a la más pequeña. Una zona con otra con
+    # nombre dentro (un lago en una ciénaga) corre el suyo a un lado, para
+    # que no se pisen.
+    zonas = []
+    for i, forma in enumerate(mapa.get("formas") or []):
+        nombre = forma["etiqueta"] or forma["pagina"]
+        if forma["tipo"] not in ZONAS_CON_NOMBRE or not nombre or forma.get("sin_nombre") or _sin_tildes(nombre).lower() in ya:
+            continue
+        hecho = _nombre_de_zona(forma["puntos"], nombre, base)
+        if hecho:
+            # Los de fuera (del mapamundi o de un vecino) asoman a medias: con
+            # las letras muy separadas no se leían («M  A  R  E»).
+            if forma.get("del_mundo") or forma.get("vecino"):
+                hecho["separacion"] = min(hecho["separacion"], hecho["tam"] * SEPARACION_DE_FUERA)
+            hecho.update(i=i, nombre=nombre, tipo=forma["tipo"], area=_area(forma["puntos"]), vecino=bool(forma.get("vecino")))
+            zonas.append(hecho)
+    zonas.sort(key=lambda z: -z["area"])
+    for k, z in enumerate(zonas):
+        d = z["d"]
+        mitad = (z["a"][0] / 4 + z["b"][0] / 4 + z["control"][0] / 2, z["a"][1] / 4 + z["b"][1] / 4 + z["control"][1] / 2)
+        for otra in zonas[k + 1:]:
+            suya = (otra["a"][0] / 4 + otra["b"][0] / 4 + otra["control"][0] / 2,
+                    otra["a"][1] / 4 + otra["b"][1] / 4 + otra["control"][1] / 2)
+            if not _dentro(suya, z["puntos"]):
+                continue
+            if math.hypot(suya[0] - mitad[0], suya[1] - mitad[1]) > (z["tam"] + otra["tam"]) * 2.5:
+                continue
+            cuanto = z["tam"] + otra["tam"] * 1.2 + math.hypot(*(otra["b"][q] - otra["a"][q] for q in (0, 1))) * 0.1
+            for signo in (1, -1):
+                nuevo, centro_nuevo = _corrido(z, cuanto * signo)
+                if _dentro(centro_nuevo, z["puntos"]):
+                    d, mitad = nuevo, centro_nuevo
+                    break
+            break
+        # (Los de un mapa vecino, apagados como lo demás suyo.)
+        trozos.append(_texto_de_nombre(z, "es-zona-" + z["tipo"] + (" es-del-vecino" if z["vecino"] else ""),
+                                       "mapa-nombre-zona-%d" % z["i"], z["nombre"], d))
+    # LOS RÍOS, encima.
+    for i, linea in enumerate(mapa.get("lineas") or []):
+        nombre = linea["etiqueta"] or linea["pagina"]
+        if linea["tipo"] != "rio" or not nombre or linea.get("regional") or linea.get("sin_nombre") or _sin_tildes(nombre).lower() in ya:
+            continue
+        hecho = _nombre_de_rio(linea["puntos"], nombre, base)
+        if not hecho:
+            continue
+        d, tam = hecho
+        ident = "mapa-nombre-rio-%d" % i
+        trozos.append('<path id="%s" d="%s" fill="none"></path>'
+                      '<text class="mapa-nombre-natural es-rio%s" font-size="%s" stroke-width="%s" dy="%s">'
+                      '<textPath href="#%s" startOffset="50%%" text-anchor="middle">%s</textPath></text>'
+                      % (ident, d, " es-del-vecino" if linea.get("vecino") else "", _cifra(tam), _cifra(tam * 0.16), _cifra(-tam * 0.55),
+                         ident, html.escape(nombre)))
+    if not trozos:
+        return ""
+    return '<g class="mapa-nombres-naturales">%s</g>' % "".join(trozos)
+
+
 def _curva_suave(puntos):
     if puntos[-1][0] < puntos[0][0]:
         puntos = list(reversed(puntos))
@@ -1295,8 +1705,11 @@ def _rosa(rincon, ancho, alto):
     base = max(ancho, alto)
     r = base / 18
     margen = r * 1.45
-    x = margen if rincon.endswith("izquierda") else ancho - margen
-    y = margen if rincon.startswith("arriba") else alto - margen
+    if isinstance(rincon, dict):
+        x, y = rincon["x"], rincon["y"]
+    else:
+        x = margen if rincon.endswith("izquierda") else ancho - margen
+        y = margen if rincon.startswith("arriba") else alto - margen
     c = _cifra
     trozos = ['<g class="mapa-rosa" transform="translate(%s %s)">' % (c(x), c(y)),
               '<circle class="mapa-rosa-fondo" r="%s"></circle>' % c(r * 0.8),
@@ -1359,6 +1772,16 @@ def _red_de_caminos(lineas, sitios, ancho, alto, radio, detalle=0):
         return len(nodos) - 1
 
     tramos = set()
+    # De qué clase es cada tramo (para lo que se tarda: por un sendero se
+    # va más despacio que por un camino). Si dos rayas comparten tramo,
+    # manda la más rápida. Y la de cada punto, para los enganches.
+    tipo_de, tipo_del_punto = {}, {}
+
+    def poner_tipo(clave, tipo):
+        viejo = tipo_de.get(clave)
+        if viejo is None or LO_RAPIDA[tipo] < LO_RAPIDA[viejo]:
+            tipo_de[clave] = tipo
+
     extremos = []
     for linea in lineas:
         if linea["tipo"] not in RAYAS_DE_VIAJE:
@@ -1367,6 +1790,9 @@ def _red_de_caminos(lineas, sitios, ancho, alto, radio, detalle=0):
         for a, b in zip(cuales, cuales[1:]):
             if a != b:
                 tramos.add((min(a, b), max(a, b)))
+                poner_tipo((min(a, b), max(a, b)), linea["tipo"])
+        for n in cuales:
+            tipo_del_punto.setdefault(n, linea["tipo"])
         extremos += [cuales[0], cuales[-1]]
     if not tramos:
         return None
@@ -1398,8 +1824,12 @@ def _red_de_caminos(lineas, sitios, ancho, alto, radio, detalle=0):
         nodos.append((px, py))
         n = len(nodos) - 1
         tramos.discard((a, b))
+        tipo = tipo_de.pop((a, b), "camino")
         tramos.add((min(a, n), max(a, n)))
         tramos.add((min(b, n), max(b, n)))
+        poner_tipo((min(a, n), max(a, n)), tipo)
+        poner_tipo((min(b, n), max(b, n)), tipo)
+        tipo_del_punto.setdefault(n, tipo)
         return n
 
     # Los caminos que acaban encima de otro (o casi), enganchados a él. Sin
@@ -1427,6 +1857,7 @@ def _red_de_caminos(lineas, sitios, ancho, alto, radio, detalle=0):
         n = partir(nodos[e][0], nodos[e][1], tol, salvo=suyos(e, tol * 3))
         if n is not None and n != e:
             tramos.add((min(e, n), max(e, n)))
+            poner_tipo((min(e, n), max(e, n)), tipo_del_punto.get(e, "camino"))
     # Y los sitios, cada uno al camino más cercano.
     en_la_red = []
     for sitio in sitios:
@@ -1452,11 +1883,14 @@ def _red_de_caminos(lineas, sitios, ancho, alto, radio, detalle=0):
     plano = []
     for n in usados:
         plano += [round(nodos[n][0], 1), round(nodos[n][1], 1)]
-    aristas = []
+    aristas, clases = [], []
     for a, b in sorted(tramos):
         aristas += [nuevo[a], nuevo[b]]
+        # (La clase, por su número en RAYAS_DE_VIAJE: camino, sendero,
+        # ruta, marítima.)
+        clases.append(RAYAS_DE_VIAJE.index(tipo_de.get((a, b), "camino")))
     en_la_red.sort(key=lambda s: _sin_tildes(s[1]))
-    return {"p": plano, "a": aristas, "s": [[nuevo[n], nombre, cual] for n, nombre, cual in en_la_red]}
+    return {"p": plano, "a": aristas, "t": clases, "s": [[nuevo[n], nombre, cual] for n, nombre, cual in en_la_red]}
 
 
 def _bonito(n):
@@ -1497,6 +1931,29 @@ def _barra_de_escala(escala, ancho, alto):
     return svg, leyenda
 
 
+def _formas(crudo):
+    """Una región, en una forma por trozo: «points» y, si la zona tiene
+    trozos separados (unas islas), cada uno de «parts» ([[{x, y}…], …]),
+    con el mismo nombre, enlace y clase. Al pintarlos, los trozos con el
+    mismo nombre y destino ya son un solo sitio (trozos_de); el nombre
+    escrito, solo en el más grande."""
+    principal = _forma(crudo)
+    if principal is None:
+        return []
+    salen = [principal]
+    partes = crudo.get("parts")
+    for trozo in partes if isinstance(partes, list) else []:
+        otra = _forma(dict(crudo, points=trozo))
+        if otra:
+            salen.append(otra)
+    if len(salen) > 1:
+        mayor = max(salen, key=lambda f: _area(f["puntos"]))
+        for f in salen:
+            if f is not mayor:
+                f["sin_nombre"] = True
+    return salen
+
+
 def _forma(crudo):
     if not isinstance(crudo, dict):
         return None
@@ -1520,7 +1977,41 @@ def _forma(crudo):
         "mapa": str(crudo.get("targetMap") or "").strip(),
         "capa": str(crudo.get("layerId") or "").strip(),
         "tipo": _tipo_de_zona(crudo.get("kind")),
+        # Lo que cuesta cruzarla («Viajar por aquí» en el editor), o None
+        # para lo de su clase (DIFICULTAD_DE_ZONA).
+        "viaje": _dificultad(crudo.get("travelFactor")),
+        # Su nombre escrito no sale (lo ha quitado el editor).
+        "sin_nombre": crudo.get("hideName") is True,
     }
+
+
+def _dificultad(valor):
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        return None
+    return -1 if valor < 0 else (max(1.0, min(20.0, float(valor))) if valor > 0 else None)
+
+
+def _terreno(mapa, detalle):
+    """Las zonas que cambian lo que se tarda campo a través, para las rutas
+    de mundo-mapa.js: [{"f": veces, "n": nombre, "p": [x, y, x, y…]}], de
+    la más pequeña a la más grande (la de dentro manda: un claro dentro
+    de un bosque)."""
+    zonas = []
+    for forma in (mapa.get("formas") or []) + (mapa.get("zonas_regionales") or []):
+        f = forma.get("viaje")
+        if f is None:
+            f = DIFICULTAD_DE_ZONA.get(forma.get("tipo"))
+        if f is None:
+            continue
+        puntos = simplificar(forma["puntos"], detalle)
+        if len(puntos) < 3:
+            continue
+        plano = []
+        for x, y in puntos:
+            plano += [round(x, 1), round(y, 1)]
+        zonas.append((_area(puntos), {"f": f, "n": forma.get("etiqueta") or forma.get("pagina") or "", "p": plano}))
+    zonas.sort(key=lambda z: z[0])
+    return [z for _, z in zonas]
 
 
 def _tipo_de_zona(valor):
@@ -1723,8 +2214,10 @@ def niveles(formas, region_de=None):
     una muestra de puntos de B (y su centro) caen dentro de A. Con muestra y
     no con todos los puntos: el mapamundi tiene 29.000 y compararlos todos
     con todos tardaba minutos."""
+    # (Sin las zonas de la naturaleza: un mar o una cordillera del
+    # mapamundi no son una región con países dentro.)
     con_nombre = [(i, f) for i, f in enumerate(formas)
-                  if f["etiqueta"] or f["pagina"] or f["mapa"]]
+                  if (f["etiqueta"] or f["pagina"] or f["mapa"]) and f.get("tipo") not in ZONAS_QUE_PASAN]
     # Las páginas mandan solo si hablan de ALGUNA de estas formas: en el
     # mapa de un reino, con sus comarcas y sus valles, las páginas del
     # mapamundi no dicen nada, y entonces se mira el dibujo.
@@ -1779,7 +2272,8 @@ def niveles(formas, region_de=None):
     return salida
 
 
-def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_de=None, emblema_a=None):
+def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_de=None, emblema_a=None,
+           mapa_de_pagina=None):
     """El HTML de un mapa.
 
     pagina_a(nombre) y mapa_a(nombre) devuelven (dirección, existe); si
@@ -1853,6 +2347,12 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
     # manda el último: un polígono decorativo pintado encima de una región
     # enlazada se comería los clics.
     dibujo, vivas, vivas_regiones = [], [], []
+    # LAS ZONAS DE LA NATURALEZA DEL MAPAMUNDI (un mar, una bahía, una
+    # cordillera, un desierto…; el mapa que no es de ninguna página): no
+    # son países ni regiones, así que van aparte, con las de los mapas
+    # regionales (casilla «zonas naturales»), y se ven con cualquier nivel.
+    del_mundo = not mapa.get("pagina")
+    zonas_propias = []
     nivel_de = niveles(mapa["formas"], region_de)
     hay_niveles = "region" in nivel_de.values()
     # El mapa de una página (con "page") enseña de salida TODAS las zonas,
@@ -1870,10 +2370,26 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                      for tipo in TIPOS_DE_ZONA if any(f["tipo"] == tipo for f in mapa["formas"]))
     if tramas:
         trozos.append("<defs>%s</defs>" % tramas)
+    nombres_paises, nombres_regiones = [], []
+    escritos_a_mano = {_sin_tildes(" ".join(tx[clave].split())).lower() for tx in mapa.get("textos") or []
+                       for clave in ("texto", "sustituye") if tx.get(clave)}
+    # UNA ZONA EN VARIOS TROZOS (una región de islas, un país con una isla
+    # aparte): todos son la misma cosa, con el mismo número (al pasar por su
+    # fila de la lista se resaltan todos), una sola fila en la lista y el
+    # nombre escrito solo en el más grande (van del más grande al más
+    # pequeño, así que es el primero).
+    trozos_de = {}
     for indice in orden:
         forma = mapa["formas"][indice]
         nombre = forma["etiqueta"] or forma["pagina"] or forma["mapa"]
         destinos = _destinos(forma, pagina_a, mapa_a)
+        # UN PAÍS CON MAPA (en el mapamundi, o un vecino en el mapa de un
+        # país): el dibujo lleva a su mapa; su página, en la lista.
+        if mapa_de_pagina and forma["tipo"] in ("", "vecino") and not forma["mapa"]:
+            suyo = mapa_de_pagina(forma["pagina"] or forma["etiqueta"])
+            mia = (mapa.get("pagina") or "").strip().lower()
+            if suyo and mia != (forma["pagina"] or forma["etiqueta"]).strip().lower():
+                destinos.insert(0, {"destino": "mapa", "apunta_a": suyo[1], "url": suyo[0], "existe": True})
 
         antes = forma["puntos"]
         despues = simplificar(antes, detalle)
@@ -1891,15 +2407,34 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         if not nombre:
             # Sin nombre y sin enlace: es el dibujo (fronteras, costas,
             # regiones que todavía no son nada). Se pinta y no se toca.
-            dibujo.append('<path class="mapa-dibujo%s" d="%s"%s stroke-width="%d"></path>%s'
+            (zonas_propias if del_mundo and tipo_zona in ZONAS_QUE_PASAN else dibujo).append('<path class="mapa-dibujo%s" d="%s"%s stroke-width="%d"></path>%s'
                           % (de_zona, coordenadas, _pintura(color), grosor, trama))
             continue
 
-        cuantas += 1
-        cual = "s%d" % cuantas
+        clave_trozo = (_sin_tildes(nombre).lower(), tipo_zona, tuple(x["url"] for x in destinos))
+        otro_trozo = clave_trozo in trozos_de
+        if otro_trozo:
+            cual = trozos_de[clave_trozo]
+        else:
+            cuantas += 1
+            cual = "s%d" % cuantas
+            trozos_de[clave_trozo] = cual
         nivel = nivel_de.get(indice, "pais")
         que_zona = TIPOS_DE_ZONA[tipo_zona][0] if tipo_zona else ""
-        for uno in destinos:
+        # Un país (o una región: una forma sin clase de zona), con su nombre
+        # escrito a lo largo, como los ríos y las montañas.
+        # Solo en el mapamundi (el mapa que no es de ninguna página): en el
+        # de un país, las formas sin clase son trozos de los de al lado, y
+        # sus nombres quedaban a medias.
+        if (not tipo_zona and not mapa.get("pagina") and not forma.get("sin_nombre") and not otro_trozo
+                and not any(_sin_tildes(nombre).lower() in x for x in escritos_a_mano)):
+            # (Más pequeños que los de las zonas: en el mapamundi hay islas
+            # diminutas, y su nombre se lee al acercarse.)
+            hecho_nombre = _nombre_de_zona(antes, nombre, base_mapa, 900)
+            if hecho_nombre:
+                (nombres_regiones if nivel == "region" else nombres_paises).append(
+                    _texto_de_nombre(hecho_nombre, "es-pais", "mapa-nombre-pais-%d" % indice, nombre))
+        for uno in ([] if otro_trozo else destinos):
             sitios.append(dict(uno, id=cual, nombre=nombre, color=color,
                                tipo="forma", icono="", region=(nivel == "region"), que=que_zona))
         # El polígono lleva al primero que exista. Si la región apunta a una
@@ -1915,12 +2450,24 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         # lleva y enseña el suyo, que dice además a dónde va; por eso el
         # nombre va también en un atributo.
         titulo = "<title>%s</title>" % html.escape(nombre)
-        datos = _datos_del_globo(nombre, " · ".join(x for x in (que_zona, _nota(elegido["destino"], url)) if x), "")
+        # Una provincia, con su capital (la capital de provincia que cae
+        # dentro).
+        capital_de = ""
+        if tipo_zona == "provincia":
+            capital_de = next(("capital: " + (p.get("etiqueta") or p.get("pagina")) for p in mapa.get("pines") or []
+                               if p.get("tipo") == "capital-provincial" and not p.get("vecino") and (p.get("etiqueta") or p.get("pagina"))
+                               and _dentro((p["x"], p["y"]), antes)), "")
+        datos = _datos_del_globo(nombre, " · ".join(x for x in (que_zona, capital_de, _nota(elegido["destino"], url)) if x), "")
         # Su clase de zona, para el desplegable de «zonas» de los mandos
         # (mundo-mapa.js: apagar zonas sueltas o una clase entera).
         datos += ' data-mapa-zona="%s"' % (tipo_zona or "otra")
         suelto = (" es-suelto" if (hay_niveles and nivel == "suelto") else "") + de_zona
+        suelto += " es-del-vecino" if forma.get("vecino") else ""
+        # Una del mapamundi en un mapa regional (zonas_del_mundo).
+        suelto += " es-del-mundo" if forma.get("del_mundo") else ""
         destino_lista = vivas_regiones if nivel == "region" else vivas
+        if del_mundo and tipo_zona in ZONAS_QUE_PASAN:
+            destino_lista = zonas_propias
         if url:
             # tabindex="-1": se puede pulsar con el ratón, pero no sale en
             # el recorrido del tabulador. Lo que se recorre es la lista.
@@ -1938,25 +2485,31 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         # Sin JavaScript se quedan así, que es lo más útil (los países son
         # lo que más se busca, y las regiones están en la lista de abajo).
         trozos.append('<g class="mapa-formas mapa-regiones%s" data-mapa-nivel="regiones">'
-                      '%s</g>' % ("" if todas_de_salida else " es-apagada", "".join(vivas_regiones)))
-        trozos.append('<g class="mapa-formas mapa-paises" data-mapa-nivel="paises">%s</g>'
-                      % "".join(vivas))
+                      '%s%s</g>' % ("" if todas_de_salida else " es-apagada", "".join(vivas_regiones),
+                                    _grupo_de_nombres_de_paises(nombres_regiones)))
+        trozos.append('<g class="mapa-formas mapa-paises" data-mapa-nivel="paises">%s%s</g>'
+                      % ("".join(vivas), _grupo_de_nombres_de_paises(nombres_paises)))
     else:
-        trozos.append('<g class="mapa-formas">%s</g>' % "".join(vivas))
+        trozos.append('<g class="mapa-formas">%s%s</g>' % ("".join(vivas), _grupo_de_nombres_de_paises(nombres_paises)))
 
     # ---- LAS ZONAS DE LOS MAPAS REGIONALES ----
+    # (Lo que espera: ver más abajo, LO DE DENTRO DE LOS PAÍSES.)
+    a_la_espera = {}
+    perezoso = bool(mapa.get("regionales"))
+
     # En el mapamundi, los bosques, montañas, lagos… de cada mapa regional
     # situado (juntar_regionales), con su trama a la escala de su mapa. Van
     # en su propio grupo (casilla «zonas naturales»), aparte de los
     # países: se ven también con «solo la imagen».
-    if mapa.get("zonas_regionales"):
+    if mapa.get("zonas_regionales") or zonas_propias:
         lados = {}
-        for zona in mapa["zonas_regionales"]:
+        for zona in mapa.get("zonas_regionales") or []:
             lados.setdefault(zona["tipo"], zona["lado_trama"])
-        trozos.append("<defs>%s</defs>" % "".join(
-            _trama(tipo, lado, "mapa-trama-r-" + tipo) for tipo, lado in sorted(lados.items())))
+        if lados:
+            trozos.append("<defs>%s</defs>" % "".join(
+                _trama(tipo, lado, "mapa-trama-r-" + tipo) for tipo, lado in sorted(lados.items())))
         zonas = []
-        for zona in sorted(mapa["zonas_regionales"], key=lambda z: -_area(z["puntos"])):
+        for zona in sorted(mapa.get("zonas_regionales") or [], key=lambda z: -_area(z["puntos"])):
             coordenadas = _trazo(simplificar(zona["puntos"], min(detalle, zona.get("detalle") or detalle)))
             tipo_zona = zona["tipo"]
             color = zona["color"] or TIPOS_DE_ZONA[tipo_zona][1]
@@ -1987,7 +2540,13 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
             else:
                 zonas.append('<g class="mapa-forma es-zona-%s" data-mapa-sitio="%s"%s>%s</g>'
                              % (tipo_zona, cual, datos, poligono))
-        trozos.append('<g class="mapa-zonas-regionales">%s</g>' % "".join(zonas))
+        # (También a la espera: se meten al marcar «zonas naturales».)
+        if perezoso and zonas:
+            a_la_espera["zonas"] = "".join(zonas)
+            zonas = []
+        # (Las del propio mapamundi, debajo de las de los regionales, que
+        # son más pequeñas y van encima; y no esperan: son pocas.)
+        trozos.append('<g class="mapa-zonas-regionales es-apagada">%s%s</g>' % ("".join(zonas_propias), "".join(zonas)))
 
     # ---- LOS CAMINOS Y LOS RÍOS ----
     # Rayas abiertas, debajo de los pines. Los ríos azules y más gordos,
@@ -1998,7 +2557,8 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
     for linea in mapa.get("lineas") or []:
         simple = simplificar(linea["puntos"], min(detalle, linea.get("detalle") or detalle) / 2)
         coordenadas = _trazo_abierto(simple)
-        clase = "mapa-linea es-" + linea["tipo"] + (" es-regional" if linea.get("regional") else "")
+        clase = ("mapa-linea es-" + linea["tipo"] + (" es-regional" if linea.get("regional") else "")
+                 + (" es-del-vecino" if linea.get("vecino") else ""))
         color = (' stroke="%s"' % linea["color"]) if linea["color"] else ""
         # (grueso y no «ancho», que es lo que mide el mapa y se usa abajo)
         grueso = grosor * (3 if linea["tipo"] == "rio" else 2)
@@ -2039,18 +2599,49 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         else:
             grupo.append('<g class="mapa-linea-sitio" data-mapa-sitio="%s"%s><title>%s</title>%s%s</g>'
                          % (cual, datos, html.escape(nombre), tocar, raya))
+    # LO DE DENTRO DE LOS PAÍSES, A LA ESPERA (en el mapamundi con los mapas
+    # regionales dentro): sus sitios, caminos, ríos, puentes y zonas no van
+    # en el dibujo, sino en un <template> de detrás (sin pintar, sin
+    # estilos, sin medir: el navegador solo lo lee), cada cosa en su grupo,
+    # que mundo-mapa.js mete en su sitio cuando las casillas lo piden (con
+    # «ciudades, caminos y ríos» y «ríos», solo los ríos; con «zonas
+    # naturales», solo las zonas…) o al buscar uno de sus sitios. Así el
+    # mapamundi carga con mil y pico cosas menos, y solo se pinta lo que se
+    # ve. Sus grupos se quedan en el dibujo, vacíos, para saber dónde va
+    # cada cosa.
+    def apartar(clave, lista):
+        if not perezoso:
+            return lista
+        suyas = [x for x in lista if " es-regional" in x]
+        if suyas:
+            a_la_espera[clave] = "".join(suyas)
+        return [x for x in lista if " es-regional" not in x]
+
     # Un grupo por clase de raya (caminos, ríos, otras), cada uno con su
     # casilla en los mandos para encenderlo y apagarlo por separado.
     for clave, _ in NOMBRE_DE_GRUPO_DE_RAYA:
         if rayas.get(clave):
-            trozos.append('<g class="mapa-lineas es-%s">%s</g>' % (clave, "".join(rayas[clave])))
+            propias = apartar(clave, rayas[clave])
+            trozos.append('<g class="mapa-lineas es-%s">%s</g>' % (clave, "".join(propias)))
     # Los puentes, encima de todas las rayas; se apagan con los caminos.
     con_puente = _puentes_svg(mapa.get("lineas") or [], radio)
     if con_puente:
         # (En el mapamundi, los de los mapas regionales: salen de cerca.)
+        if perezoso:
+            a_la_espera["puentes"] = con_puente
+            con_puente = ""
         trozos.append('<g class="mapa-lineas es-caminos es-puentes%s">%s</g>'
                       % (" es-regional" if mapa.get("regionales") else "",
                          con_puente))
+
+    # ---- LOS NOMBRES DE LOS RÍOS Y LAS ZONAS ----
+    # (Debajo de los textos sueltos: si ya has escrito «Mar de Flemas» a
+    # mano, ese no se repite.)
+    naturales = _nombres_naturales(mapa, max(ancho, alto), [tx["texto"] for tx in mapa.get("textos") or []]
+                                   + [tx["sustituye"] for tx in mapa.get("textos") or [] if tx.get("sustituye")]
+                                   + list(mapa.get("nombres_ocultos") or []))
+    if naturales:
+        trozos.append(naturales)
 
     # ---- LOS TEXTOS SUELTOS ----
     # «Mar de las Brumas», «Montes Grises»: escritos en el mapa, del tamaño
@@ -2063,22 +2654,36 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         giro = (' transform="rotate(%s %s %s)"' % (_cifra(tx["giro"]), _cifra(tx["x"]), _cifra(tx["y"]))
                 if tx["giro"] else "")
         color = (' fill="%s"' % tx["color"]) if tx["color"] else ""
+        if tx.get("separacion"):
+            # (En style: la hoja de estilos le pone a .mapa-texto la suya.)
+            color += ' style="letter-spacing: %spx"' % _cifra(tx["separacion"])
+        # (En varias líneas, si el texto lleva saltos: _lineas_de_texto.)
+        lineas = _lineas_de_texto(tx["texto"])
         if tx["curva"]:
             # SOBRE UNA CURVA: la curva (invisible) y el texto a lo largo
-            # de ella, centrado.
+            # de ella, centrado; cada línea, corrida por su normal (dy).
             curvas += 1
             ident = "mapa-curva-%d" % curvas
             letreros.append('<path id="%s" class="mapa-texto-curva" d="%s" fill="none"></path>'
-                            '<text class="mapa-texto es-letra-%s%s" font-size="%s" stroke-width="%s"'
-                            ' dominant-baseline="central"%s><textPath href="#%s" startOffset="50%%"'
-                            ' text-anchor="middle">%s</textPath></text>'
-                            % (ident, _curva_suave(tx["curva"]), tx["letra"], "" if tx["cursiva"] else " es-recta",
-                               _cifra(tam), _cifra(tam * 0.16), color, ident, html.escape(tx["texto"])))
+                            % (ident, _curva_suave(tx["curva"])))
+            for k, linea in enumerate(lineas):
+                letreros.append('<text class="mapa-texto es-letra-%s%s" font-size="%s" stroke-width="%s"'
+                                ' dominant-baseline="central"%s%s><textPath href="#%s" startOffset="50%%"'
+                                ' text-anchor="middle">%s</textPath></text>'
+                                % (tx["letra"], "" if tx["cursiva"] else " es-recta", _cifra(tam), _cifra(tam * 0.16),
+                                   (' dy="%s"' % _cifra(_corrimiento(k, len(lineas)) * tam)) if len(lineas) > 1 else "",
+                                   color, ident, html.escape(linea)))
             continue
+        if len(lineas) > 1:
+            contenido = "".join('<tspan x="%s" dy="%sem">%s</tspan>'
+                                % (_cifra(tx["x"]), _cifra(INTERLINEA_DE_TEXTO if k else _corrimiento(0, len(lineas))),
+                                   html.escape(linea)) for k, linea in enumerate(lineas))
+        else:
+            contenido = html.escape(tx["texto"])
         letreros.append('<text class="mapa-texto es-letra-%s%s" x="%s" y="%s" font-size="%s" stroke-width="%s"'
                         ' text-anchor="middle" dominant-baseline="central"%s%s>%s</text>'
                         % (tx["letra"], "" if tx["cursiva"] else " es-recta", _cifra(tx["x"]), _cifra(tx["y"]), _cifra(tam), _cifra(tam * 0.16),
-                           giro, color, html.escape(tx["texto"])))
+                           giro, color, contenido))
     if letreros:
         trozos.append('<g class="mapa-textos">%s</g>' % "".join(letreros))
 
@@ -2168,6 +2773,7 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                                  _cifra(radio * 0.28 * letra), html.escape(pin["etiqueta"])))
             de_tipo = " mapa-emblema" + ((" con-tipo es-" + pin["tipo"]) if pin["tipo"] else "")
             de_tipo += " es-regional" if pin.get("regional") else ""
+            de_tipo += " es-del-vecino" if pin.get("vecino") else ""
             if url:
                 pines.append('<a class="mapa-pin es-enlace%s" href="%s" data-mapa-sitio="%s"%s%s'
                              ' tabindex="-1">%s</a>'
@@ -2202,6 +2808,9 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                              _cifra(radio * 0.28 * letra), html.escape(pin["etiqueta"])))
         de_tipo = (" con-tipo es-" + pin["tipo"]) if pin["tipo"] else ""
         de_tipo += " es-regional" if pin.get("regional") else ""
+        # Lo de los países de al lado (poner_vecinos), más apagado: así
+        # destaca lo del propio país.
+        de_tipo += " es-del-vecino" if pin.get("vecino") else ""
         if url:
             pines.append('<a class="mapa-pin es-enlace%s" href="%s" data-mapa-sitio="%s"%s%s'
                          ' tabindex="-1">%s</a>'
@@ -2211,6 +2820,7 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                          % (de_tipo, cual, datos, sitio, "".join(dentro)))
 
     if pines:
+        pines = apartar("pines", pines)
         # El radio va aquí para que el JavaScript sepa de qué tamaño parte.
         trozos.append('<g class="mapa-pines" data-mapa-radio="%d">%s</g>'
                       % (radio, "".join(pines)))
@@ -2227,11 +2837,21 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         trozos.append(_rosa(mapa["rosa"], ancho, alto))
 
     trozos.append("</svg>")
+    if a_la_espera:
+        trozos.append('<template class="mapa-a-la-espera" data-mapa-a-la-espera><svg xmlns="http://www.w3.org/2000/svg">%s</svg></template>'
+                      % "".join('<g data-mapa-destino="%s">%s</g>' % (clave, cosas) for clave, cosas in a_la_espera.items()))
     # ---- LA RED DE CAMINOS (para las rutas, en mundo-mapa.js) ----
     red = _red_de_caminos(mapa.get("lineas") or [], para_la_red, ancho, alto, radio, detalle)
     if red:
         trozos[0] = trozos[0].replace('<svg class="mapa-svg"', '<svg class="mapa-svg" data-mapa-red="%s"'
                                       % html.escape(json.dumps(red, ensure_ascii=False, separators=(",", ":")),
+                                                    quote=True), 1)
+    # Y LAS ZONAS QUE CUESTA CRUZAR (bosques, montes, lagos…), para lo que
+    # se tarda campo a través.
+    terreno = _terreno(mapa, detalle)
+    if terreno and red:
+        trozos[0] = trozos[0].replace('<svg class="mapa-svg"', '<svg class="mapa-svg" data-mapa-terreno="%s"'
+                                      % html.escape(json.dumps(terreno, ensure_ascii=False, separators=(",", ":")),
                                                     quote=True), 1)
     # El radio también en el SVG: las flechas de las rutas se escalan como
     # los pines aunque el mapa no tenga ninguno.
@@ -2252,6 +2872,11 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                                       ' data-mapa-cerca="%s" data-mapa-pin="%s"'
                                       % (mapa["zoom_maximo"], mapa.get("cerca") or 2,
                                          mapa.get("pin_en_pantalla") or 15), 1)
+    # En el mapamundi, lo de dentro de los países (ciudades, pueblos,
+    # caminos, ríos de los mapas regionales) no sale hasta que se pide con
+    # su casilla («lo de dentro de los países»): sin-regional en el <svg>.
+    if mapa.get("regionales"):
+        trozos[0] = trozos[0].replace('<svg class="mapa-svg"', '<svg class="mapa-svg sin-regional"', 1)
 
     sitios.sort(key=lambda s: (_sin_tildes(s["nombre"]), s["id"]))
     # LA LEYENDA: los tipos de sitio y de raya que salen en ESTE mapa.
@@ -2301,10 +2926,18 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         "hay_escala": bool(escala),
         "hay_ruta": bool(red),
         "hay_rosa": bool(mapa.get("rosa")),
-        "hay_zonas_regionales": bool(mapa.get("zonas_regionales")),
+        "hay_zonas_regionales": bool(mapa.get("zonas_regionales")) or bool(zonas_propias),
+        "hay_regional": bool(mapa.get("regionales")),
         # Los textos sueltos (mares, cordilleras…): su casilla. Los nombres de
         # los sitios van aparte, en «sitios» (mundo-mapa.js).
         "hay_nombres": bool(letreros),
+        "hay_nombres_naturales": bool(naturales),
+        "hay_nombres_paises": bool(nombres_paises or nombres_regiones),
+        # Las tramas de las zonas (olas, árboles, dunas…) y las provincias:
+        # sus casillas (apagadas de salida en el mapamundi; ver
+        # prepararTramasYProvincias en mundo-mapa.js).
+        "hay_tramas": any(f["tipo"] and f["tipo"] != "provincia" for f in mapa["formas"] + (mapa.get("zonas_regionales") or [])),
+        "hay_provincias": any(f["tipo"] == "provincia" for f in mapa["formas"] + (mapa.get("zonas_regionales") or [])),
         "sitios": sitios,
         "capas": capas,
         "imagenes": imagenes,
@@ -2525,7 +3158,8 @@ def pintar_lista(sitios, titulo_id="mapa-sitios-titulo"):
 
 def pintar_mandos(capas, hay_formas=True, hay_pines=False, hay_niveles=False, hay_lineas=False,
                   hay_nombres=False, todas_de_salida=False, hay_escala=False, hay_leyenda=False, hay_ruta=False,
-                  hay_rosa=False, hay_zonas_regionales=False, sesiones=None):
+                  hay_rosa=False, hay_zonas_regionales=False, sesiones=None, hay_nombres_naturales=False,
+                  hay_nombres_paises=False, hay_regional=False, hay_tramas=False, hay_provincias=False):
     trozos = ['<div class="mapa-mandos" data-mapa-mandos>']
     trozos.append(
         '<div class="mapa-zoom" role="group" aria-label="Zoom del mapa">'
@@ -2586,8 +3220,8 @@ def pintar_mandos(capas, hay_formas=True, hay_pines=False, hay_niveles=False, ha
             opciones = (("todo", "todas las zonas", True), ("regiones", "solo las grandes", False),
                         ("paises", "solo las de dentro", False), ("nada", "solo la imagen", False))
         else:
-            opciones = (("paises", "países", True), ("regiones", "regiones", False),
-                        ("todo", "las dos", False), ("nada", "solo la imagen", False))
+            opciones = (("paises", "países", True), ("regiones", "continentes", False),
+                        ("todo", "países y continentes", False), ("nada", "solo la imagen", False))
         for valor, texto, marcado in opciones:
             casillas.append(
                 '<label class="mapa-capa-casilla"><input type="radio" name="mapa-nivel"'
@@ -2597,12 +3231,31 @@ def pintar_mandos(capas, hay_formas=True, hay_pines=False, hay_niveles=False, ha
         casillas.append(
             '<label class="mapa-capa-casilla"><input type="checkbox"'
             ' data-mapa-regiones checked> regiones</label>')
+    # Las provincias (las del mapa y las de los mapas regionales en el
+    # mapamundi): en el mapamundi, apagadas de salida; en los demás, a la
+    # vista.
+    if hay_provincias:
+        casillas.append(
+            '<label class="mapa-capa-casilla"><input type="checkbox"'
+            ' data-mapa-provincias%s> provincias</label>' % ("" if not todas_de_salida else " checked"))
+    # Las tramas de las zonas (las olas de los mares, los árboles de los
+    # bosques…): de salida, sin ellas, solo el color.
+    if hay_tramas:
+        casillas.append(
+            '<label class="mapa-capa-casilla"><input type="checkbox"'
+            ' data-mapa-tramas> marcas de las zonas (olas, árboles…)</label>')
     # Los bosques, montañas, lagos… de los mapas regionales (en el
     # mapamundi): aparte de los países, para verlos con «solo la imagen».
+    # Lo de dentro de los países (de los mapas regionales), apagado de
+    # salida: el mapamundi, limpio; se enciende aquí.
+    if hay_regional:
+        casillas.append(
+            '<label class="mapa-capa-casilla"><input type="checkbox"'
+            ' data-mapa-regional> ciudades, caminos y ríos de los países</label>')
     if hay_zonas_regionales:
         casillas.append(
             '<label class="mapa-capa-casilla"><input type="checkbox"'
-            ' data-mapa-zonas-regionales checked> zonas naturales</label>')
+            ' data-mapa-zonas-regionales> zonas naturales (bosques, montes, lagos…)</label>')
     if hay_pines:
         casillas.append(
             '<label class="mapa-capa-casilla"><input type="checkbox"'
@@ -2616,6 +3269,14 @@ def pintar_mandos(capas, hay_formas=True, hay_pines=False, hay_niveles=False, ha
                 casillas.append(
                     '<label class="mapa-capa-casilla"><input type="checkbox"'
                     ' data-mapa-lineas="%s" checked> %s</label>' % (clave, texto))
+    if hay_nombres_paises:
+        casillas.append(
+            '<label class="mapa-capa-casilla"><input type="checkbox"'
+            ' data-mapa-nombres-paises checked> nombres de los países</label>')
+    if hay_nombres_naturales:
+        casillas.append(
+            '<label class="mapa-capa-casilla"><input type="checkbox"'
+            ' data-mapa-nombres-naturales checked> nombres de ríos, montes y lagos</label>')
     if hay_nombres:
         casillas.append(
             '<label class="mapa-capa-casilla"><input type="checkbox"'

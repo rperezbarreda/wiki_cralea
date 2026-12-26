@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de la Tribu Kránimos",
+  "page": "Tribu Kránimos",
+  "width": 906,
+  "height": 944,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "tribu-kranimos_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1774.1,
+    "y": 309.0,
+    "w": 28.3,
+    "h": 29.5
+  }
+}

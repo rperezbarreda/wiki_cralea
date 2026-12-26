@@ -1,0 +1,124 @@
+{
+  "version": "1.0",
+  "title": "Mapa de la Morada de Eeli",
+  "page": "Morada de Eeli",
+  "width": 1130,
+  "height": 1277,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "morada-de-eeli_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "291fc678c75e4f5d",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 60.8,
+          "y": 118.4
+        },
+        {
+          "x": 204.9,
+          "y": 6.4
+        },
+        {
+          "x": 243.3,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 141.3
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Páramo de Esnirma",
+      "targetPage": "Páramo de Esnirma",
+      "parts": [
+        [
+          {
+            "x": 44.8,
+            "y": 342.5
+          },
+          {
+            "x": 76.8,
+            "y": 278.5
+          },
+          {
+            "x": 140.8,
+            "y": 230.5
+          },
+          {
+            "x": 140.8,
+            "y": 198.5
+          },
+          {
+            "x": 12.8,
+            "y": 214.5
+          },
+          {
+            "x": 0.0,
+            "y": 230.5
+          },
+          {
+            "x": 0.0,
+            "y": 342.5
+          }
+        ]
+      ]
+    },
+    {
+      "id": "68b02b6bd04547ad",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 1069.2,
+          "y": 1062.8
+        },
+        {
+          "x": 1117.2,
+          "y": 1174.8
+        },
+        {
+          "x": 1005.2,
+          "y": 1270.8
+        },
+        {
+          "x": 1006.6,
+          "y": 1277.3
+        },
+        {
+          "x": 1130.0,
+          "y": 1277.3
+        },
+        {
+          "x": 1130.0,
+          "y": 1050.6
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Techo de Az'Nu",
+      "targetPage": "Techo de Az'Nu"
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1110.6,
+    "y": 107.8,
+    "w": 35.3,
+    "h": 39.9
+  }
+}

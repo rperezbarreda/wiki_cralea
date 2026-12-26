@@ -112,7 +112,7 @@ INVERSOS = (
 )
 
 
-def apartados_inversos(ficha, paginas):
+def apartados_inversos(ficha, paginas, tipos_de_mapa=None):
     salida = []
     suya = clave(ficha)
     for campos, ancla, titulo, etiqueta in INVERSOS:
@@ -120,39 +120,144 @@ def apartados_inversos(ficha, paginas):
                  and (not etiqueta or etiqueta in [llano(t) for t in f.get("etiquetas") or []])
                  and any(suya in enlaces_de(campo(f, c)) for c in campos)]
         if hijas:
-            salida.append((ancla, titulo, lista_de_fichas(ordenadas(hijas))))
+            if ancla == "lugares":
+                salida.append((ancla, titulo, lugares_por_clase(ordenadas(hijas), tipos_de_mapa or {})))
+            else:
+                salida.append((ancla, titulo, lista_de_fichas(ordenadas(hijas))))
     return salida
 
 
 # =========================================
-# ALIADOS Y ENEMIGOS
+# LOS LUGARES DE UNA ZONA, POR CLASES
+# =========================================
+# En la página de un país, sus lugares salen repartidos (la capital, las
+# ciudades, los puertos, los ríos…), cada clase con su <h3>: así salen
+# también en el «Contenido» de la columna y se llega a cada grupo. La
+# clase de cada lugar es su campo «tipo» (Ciudad, Puerto…); si está vacío,
+# lo que es en el mapa de la zona (el «kind» del sitio, de la región o de
+# la raya que lleva a su página); y si no, su «infobox».
+
+CLASES_DE_LUGAR = (
+    (("capital",), "Capital"),
+    (("capital de provincia", "capital-provincial", "capitales de provincia", "capital provincial"), "Capitales de provincia"),
+    (("ciudad", "ciudades"), "Ciudades"),
+    (("puerto", "puertos"), "Puertos"),
+    (("pueblo", "pueblos", "aldea", "aldeas"), "Pueblos"),
+    (("asentamiento", "asentamientos"), "Asentamientos"),
+    (("fortaleza", "fortalezas", "castillo", "castillos"), "Fortalezas"),
+    (("torre", "torres"), "Torres"),
+    (("templo", "templos", "santuario", "santuarios"), "Templos"),
+    (("campamento", "campamentos"), "Campamentos"),
+    (("ruina", "ruinas", "mazmorra", "mazmorras", "mazmorra o ruina"), "Ruinas y mazmorras"),
+    (("cueva", "cuevas"), "Cuevas"),
+    (("mina", "minas"), "Minas"),
+    (("batalla", "campo de batalla", "campos de batalla"), "Campos de batalla"),
+    (("provincia", "provincias", "comarca", "comarcas"), "Provincias"),
+    (("rio", "rios"), "Ríos"),
+    (("lago", "lagos"), "Lagos"),
+    (("mar", "mares", "bahia", "bahias", "estrecho", "estrechos"), "Mares y bahías"),
+    (("bosque", "bosques", "selva", "selvas"), "Bosques"),
+    (("montana", "montanas", "monte", "montes", "pico", "picos", "cordillera"), "Montañas"),
+    (("valle", "valles"), "Valles"),
+    (("pantano", "pantanos", "cienaga", "marisma"), "Pantanos"),
+    (("desierto", "desiertos"), "Desiertos"),
+    (("isla", "islas"), "Islas"),
+    (("paraje", "parajes"), "Parajes"),
+)
+_CLASE_DE = {nombre: titulo for nombres, titulo in CLASES_DE_LUGAR for nombre in nombres}
+_ORDEN_DE_CLASE = [titulo for _, titulo in CLASES_DE_LUGAR]
+
+
+def clase_de_lugar(ficha, tipos_de_mapa):
+    # La capital de una provincia lo es por el mapa (se elige allí), aunque
+    # su ficha siga diciendo «Ciudad».
+    if tipos_de_mapa.get(clave(ficha), "") == "capital-provincial":
+        return _CLASE_DE["capital-provincial"]
+    for cual in (llano(campo(ficha, "tipo")), tipos_de_mapa.get(clave(ficha), ""), llano(que_es(ficha))):
+        if cual in _CLASE_DE:
+            return _CLASE_DE[cual]
+    return str(campo(ficha, "tipo") or que_es(ficha) or "").strip() or "Otros lugares"
+
+
+def lugares_por_clase(fichas, tipos_de_mapa):
+    grupos = {}
+    for f in fichas:
+        grupos.setdefault(clase_de_lugar(f, tipos_de_mapa), []).append(f)
+    if len(grupos) < 2:
+        return lista_de_fichas(fichas)
+    orden = sorted(grupos, key=lambda g: (_ORDEN_DE_CLASE.index(g) if g in _ORDEN_DE_CLASE else len(_ORDEN_DE_CLASE),
+                                         g == "Otros lugares", llano(g)))
+    trozos = []
+    for g in orden:
+        ancla = "lugares_" + re.sub(r"[^a-z0-9]+", "_", llano(g)).strip("_")
+        trozos.append('<h3 class="mundo-auto-subtitulo" id="%s">%s</h3>%s'
+                      % (ancla, esc(g), lista_de_fichas(grupos[g], con_que=False)))
+    return "".join(trozos)
+
+
+def tipos_de_los_mapas(cmaps):
+    """{página en minúsculas: kind} de los sitios, las regiones y las rayas
+    de los mapas (el JSON de cada .cmap, ya leído) que llevan a una página
+    (por targetPage o, sin él, por su nombre)."""
+    salida = {}
+    for datos in cmaps:
+        if not isinstance(datos, dict):
+            continue
+        for lista in ("pins", "shapes", "lines"):
+            for cosa in datos.get(lista) or []:
+                if not isinstance(cosa, dict) or not cosa.get("kind"):
+                    continue
+                nombre = str(cosa.get("targetPage") or cosa.get("label") or "").strip().lower()
+                if nombre:
+                    salida.setdefault(nombre, llano(cosa.get("kind")))
+    return salida
+
+
+# =========================================
+# ALIADOS Y ENEMIGOS (Y VASALLOS Y UNIONES PERSONALES)
 # =========================================
 # Los campos «aliados» y «enemigos» de cualquier ficha (países,
 # organizaciones, deidades, personajes…). Basta con que lo diga UNO de los
 # dos: si el Reino de X tiene a la Orden de Y por aliada, la Orden de Y
-# también enseña al Reino de X entre sus aliados.
+# también enseña al Reino de X entre sus aliados. Igual la «unión
+# personal» (dos coronas con el mismo rey). Y el VASALLAJE, que tiene
+# sentido: «vasallo de: [[El señor]]» en la ficha del vasallo o
+# «vasallos: [[Uno]], [[Otro]]» en la del señor (desde el 25-12-2026).
 
-TIPOS_DE_RELACION = (("aliados", "Aliados"), ("enemigos", "Enemigos"))
+TIPOS_DE_RELACION = (("aliados", "Aliados"), ("enemigos", "Enemigos"), ("union", "Unión personal con"))
+CAMPOS_DE_RELACION = {"aliados": ("aliados",), "enemigos": ("enemigos",), "union": ("unión personal", "union personal")}
+NOMBRE_DE_RELACION = {"aliados": "aliados", "enemigos": "enemigos", "union": "unión personal",
+                      "vasallo": "es vasallo de"}
 
 
 def todas_las_relaciones(paginas):
-    """{(a, b, tipo)} con a < b: cada pareja una vez."""
+    """{(a, b, tipo)}: con a < b en las de los dos sentidos (cada pareja una
+    vez) y, en las de vasallaje, (vasallo, señor, "vasallo")."""
     salida = set()
     for f in paginas.values():
+        yo = clave(f)
         for tipo, _ in TIPOS_DE_RELACION:
-            for otra in enlaces_de(campo(f, tipo)):
-                if otra in paginas and otra != clave(f):
-                    a, b = sorted((clave(f), otra))
+            for otra in enlaces_de(campo(f, *CAMPOS_DE_RELACION[tipo])):
+                if otra in paginas and otra != yo:
+                    a, b = sorted((yo, otra))
                     salida.add((a, b, tipo))
+        for senor in enlaces_de(campo(f, "vasallo de")):
+            if senor in paginas and senor != yo:
+                salida.add((yo, senor, "vasallo"))
+        for vasallo in enlaces_de(campo(f, "vasallos")):
+            if vasallo in paginas and vasallo != yo:
+                salida.add((vasallo, yo, "vasallo"))
     return salida
 
 
 def relaciones(ficha, paginas, todas):
     suya = clave(ficha)
     trozos = []
-    for tipo, titulo in TIPOS_DE_RELACION:
-        otras = [paginas[b if a == suya else a] for a, b, t in todas
-                 if t == tipo and suya in (a, b)]
+    grupos = [(titulo, [paginas[b if a == suya else a] for a, b, t in todas if t == tipo and suya in (a, b)])
+              for tipo, titulo in TIPOS_DE_RELACION]
+    grupos.append(("Vasallo de", [paginas[b] for a, b, t in todas if t == "vasallo" and a == suya]))
+    grupos.append(("Vasallos", [paginas[a] for a, b, t in todas if t == "vasallo" and b == suya]))
+    for titulo, otras in grupos:
         if otras:
             trozos.append('<h3 class="mundo-auto-subtitulo">%s</h3>%s'
                           % (titulo, lista_de_fichas(ordenadas(otras))))
@@ -161,13 +266,14 @@ def relaciones(ficha, paginas, todas):
 
 def diagrama_de_relaciones(paginas, todas):
     """El diagrama de todas: cada página en un círculo y una línea entre las
-    que tienen algo (seguida, aliados; a rayas, enemigos: no solo por el
-    color). Debajo, lo mismo en una tabla, que es lo que lee un lector de
+    que tienen algo (seguida, aliados; a rayas, enemigos; a puntos, unión
+    personal; a trazos largos y con flecha hacia el señor, vasallaje: no
+    solo por el color). Debajo, lo mismo en una tabla, que es lo que lee un lector de
     pantalla y lo que se puede buscar."""
     if not todas:
         return ('<p class="mundo-auto-vacio">Todavía no hay ninguna relación apuntada. Se'
-                ' apuntan en la ficha de cada página, con los campos «aliados» y'
-                ' «enemigos» ([[Una página]], [[Otra]]).</p>')
+                ' apuntan en la ficha de cada página, con los campos «aliados»,'
+                ' «enemigos», «unión personal», «vasallo de» o «vasallos» ([[Una página]], [[Otra]]).</p>')
     nodos = ordenadas([paginas[k] for k in {a for a, b, t in todas} | {b for a, b, t in todas}])
     n = len(nodos)
     # Más ancho que alto: los nombres van a los lados del círculo y algunos
@@ -183,8 +289,9 @@ def diagrama_de_relaciones(paginas, todas):
     for a, b, tipo in sorted(todas):
         x1, y1, _ = pos[a]
         x2, y2, _ = pos[b]
-        lineas.append('<line class="rel-%s" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'
-                      % (tipo, x1, y1, x2, y2))
+        flecha = ' marker-end="url(#rel-flecha)"' if tipo == "vasallo" else ""
+        lineas.append('<line class="rel-%s" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"%s/>'
+                      % (tipo, x1, y1, x2, y2, flecha))
     puntos = []
     for f in nodos:
         x, y, angulo = pos[clave(f)]
@@ -200,16 +307,21 @@ def diagrama_de_relaciones(paginas, todas):
            ' aria-labelledby="rel-titulo rel-desc">'
            '<title id="rel-titulo">Diagrama de relaciones</title>'
            '<desc id="rel-desc">Cada línea une dos páginas: seguida si son aliados, a rayas si'
-           ' son enemigos. La tabla de debajo dice lo mismo.</desc>%s%s</svg>'
+           ' son enemigos, a puntos si comparten corona (unión personal) y a trazos largos, con'
+           ' flecha hacia el señor, si una es vasalla de la otra. La tabla de debajo dice lo'
+           ' mismo.</desc><defs><marker id="rel-flecha" class="rel-flecha" viewBox="0 0 10 10" refX="22"'
+           ' refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+           '<path d="M0 0L10 5L0 10z"/></marker></defs>%s%s</svg>'
            % (ancho, alto, "".join(lineas), "".join(puntos)))
     leyenda = ('<p class="mundo-relaciones-leyenda" aria-hidden="true">'
                '<span class="rel-muestra rel-aliados"></span> aliados'
-               '<span class="rel-muestra rel-enemigos"></span> enemigos</p>')
+               '<span class="rel-muestra rel-enemigos"></span> enemigos'
+               '<span class="rel-muestra rel-union"></span> unión personal'
+               '<span class="rel-muestra rel-vasallo"></span> vasallaje</p>')
     filas = []
     for a, b, tipo in sorted(todas, key=lambda r: (llano(paginas[r[0]]["titulo"]), r[2])):
         filas.append("<tr><td>%s</td><td>%s</td><td>%s</td></tr>"
-                     % (enlace(paginas[a]), "aliados" if tipo == "aliados" else "enemigos",
-                        enlace(paginas[b])))
+                     % (enlace(paginas[a]), NOMBRE_DE_RELACION[tipo], enlace(paginas[b])))
     tabla = ('<div class="mundo-tabla"><table class="mundo-relaciones-tabla"><caption>Todas las relaciones</caption>'
              '<thead><tr><th scope="col">Uno</th><th scope="col">Son</th><th scope="col">Otro</th>'
              '</tr></thead><tbody>%s</tbody></table></div>' % "".join(filas))
@@ -525,10 +637,10 @@ def _padre_a_hijos(rayas, x_padre, xs_hijos, y_padre, y_hijos, arranque=None):
 MAXIMO = 40
 
 
-def caja_de_navegacion(ficha, paginas, region_de, subraza_de, padre_de, sub_de):
+def caja_de_navegacion(ficha, paginas, region_de, subraza_de, padre_de, sub_de, tipos_de_mapa=None):
     yo = clave(ficha)
 
-    def caja(titulo_html, miembros, con_bandera=False):
+    def caja(titulo_html, miembros, con_bandera=False, ident="mundo-navbox-titulo"):
         miembros = [m for m in miembros if m in paginas]
         if len(miembros) < 2:
             return ""
@@ -539,9 +651,25 @@ def caja_de_navegacion(ficha, paginas, region_de, subraza_de, padre_de, sub_de):
             dibujo = ('<img class="mundo-navbox-bandera" src="%s" alt="" width="24" height="16"'
                       ' loading="lazy" decoding="async">' % esc(bandera)) if bandera else ""
             trozos.append("<li>%s%s</li>" % (dibujo, enlace(f, ficha)))
-        return ('<div class="mundo-navbox" role="navigation" aria-labelledby="mundo-navbox-titulo">'
-                '<h2 class="mundo-navbox-titulo" id="mundo-navbox-titulo">%s</h2><ul>%s</ul></div>'
-                % (titulo_html, "".join(trozos)))
+        return ('<div class="mundo-navbox" role="navigation" aria-labelledby="%s">'
+                '<h2 class="mundo-navbox-titulo" id="%s">%s</h2><ul>%s</ul></div>'
+                % (ident, ident, titulo_html, "".join(trozos)))
+
+    # Los lugares de un país, por clases (la capital, las ciudades, los
+    # ríos…), cada una en su fila. Con una sola clase, como las demás.
+    def caja_por_clases(titulo_html, miembros, ident="mundo-navbox-titulo"):
+        miembros = sorted({m for m in miembros if m in paginas}, key=lambda k: llano(paginas[k]["titulo"]))
+        grupos = {}
+        for k in miembros:
+            grupos.setdefault(clase_de_lugar(paginas[k], tipos_de_mapa or {}), []).append(paginas[k])
+        if len(miembros) < 2 or len(grupos) < 2:
+            return caja(titulo_html, miembros, ident=ident)
+        orden = sorted(grupos, key=lambda g: (_ORDEN_DE_CLASE.index(g) if g in _ORDEN_DE_CLASE else len(_ORDEN_DE_CLASE),
+                                             g == "Otros lugares", llano(g)))
+        filas = "".join('<div class="mundo-navbox-fila"><h3 class="mundo-navbox-grupo">%s</h3><ul>%s</ul></div>'
+                        % (esc(g), "".join("<li>%s</li>" % enlace(f, ficha) for f in grupos[g])) for g in orden)
+        return ('<div class="mundo-navbox" role="navigation" aria-labelledby="%s">'
+                '<h2 class="mundo-navbox-titulo" id="%s">%s</h2>%s</div>' % (ident, ident, titulo_html, filas))
 
     def titulo(k, prefijo=""):
         f = paginas.get(k)
@@ -564,13 +692,18 @@ def caja_de_navegacion(ficha, paginas, region_de, subraza_de, padre_de, sub_de):
         hecha = caja(titulo(arriba), [arriba] + [k for k, p in padre_de.items() if p == arriba])
         if hecha:
             return hecha
-    donde = (enlaces_de(campo(ficha, "ubicación", "ubicacion")) or [""])[0]
-    if donde in paginas:
+    # Un lugar: los de su país. Uno que está en varios (un río, una
+    # montaña), una caja por cada país.
+    dondes = [d for d in dict.fromkeys(enlaces_de(campo(ficha, "ubicación", "ubicacion"))) if d in paginas]
+    cajas = []
+    for n, donde in enumerate(dondes):
         vecinos = [clave(f) for f in paginas.values()
                    if donde in enlaces_de(campo(f, "ubicación", "ubicacion"))]
-        hecha = caja(titulo(donde, "Lugares de "), vecinos)
-        if hecha:
-            return hecha
+        cajas.append(caja_por_clases(titulo(donde, "Lugares de "), vecinos,
+                                     "mundo-navbox-titulo" + ("-%d" % (n + 1) if n else "")))
+    hecha = "".join(cajas)
+    if hecha:
+        return hecha
     grupo, sub = sub_de.get(yo, ("", ""))
     if sub:
         iguales = [k for k, gs in sub_de.items() if gs == (grupo, sub)]
@@ -979,7 +1112,9 @@ def pintar_contenido(cuerpo, con_backlinks):
     dentro del h2 de encima) y «se habla de esto en».
     Con menos de dos cosas no sale: un índice de una línea no ayuda."""
     entradas = []
-    for m in re.finditer(r'<h([23]) id="([^"]+)">(.*?)</h\1>', cuerpo, re.S):
+    # (Con otros atributos también: los <h3 class="mundo-auto-subtitulo"
+    # id="…"> de los lugares de un país, por clases.)
+    for m in re.finditer(r'<h([23])(?=[\s>])[^>]*?\sid="([^"]+)"[^>]*>(.*?)</h\1>', cuerpo, re.S):
         texto = html.unescape(re.sub(r"<[^>]+>", "", m.group(3))).strip()
         if texto:
             entradas.append((int(m.group(1)), m.group(2), texto))

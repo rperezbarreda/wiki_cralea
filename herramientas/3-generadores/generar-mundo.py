@@ -864,11 +864,16 @@ def con_subrazas(cuerpo, lista):
     return cuerpo[:primero] + bloque + cuerpo[primero:]
 
 
-def con_banderas_en_el_mapa(svg, paginas):
+def con_banderas_en_el_mapa(svg, paginas, mapa_por_pagina=None):
     """A cada país del mapa que lleve a una página con bandera, la
     dirección de esa bandera en data-mapa-bandera: mundo-mapa.js la enseña
-    en el globo al pasar el ratón por encima, junto al nombre."""
+    en el globo al pasar el ratón por encima, junto al nombre. (Y a los que
+    llevan al mapa de su país, la de la página de ese país.)"""
     banderas = {f["url"]: f.get("bandera_url") for f in paginas.values() if f.get("bandera_url")}
+    for pagina, (url, _) in (mapa_por_pagina or {}).items():
+        ficha = paginas.get(pagina)
+        if ficha and ficha.get("bandera_url"):
+            banderas.setdefault(url, ficha["bandera_url"])
     if not banderas:
         return svg
 
@@ -879,6 +884,115 @@ def con_banderas_en_el_mapa(svg, paginas):
         return m.group(0) + ' data-mapa-bandera="%s"' % html.escape(bandera, quote=True)
 
     return re.sub(r'<a class="mapa-forma([^"]*)" href="([^"]+)"', poner, svg)
+
+
+# LA FICHA DE CADA PAÍS EN EL MAPA (desde el 25-12-2026): lo que dice su
+# página de gobierno, gobernante, capital, religión, población, pueblos,
+# lenguas, región, aliados, enemigos, unión personal, de quién es vasallo y
+# sus vasallos, en data-mapa-ficha (un JSON). Lo
+# usa mundo-mapa.js para el globo de al pasar el ratón, los modos del
+# mapa con datos (región, gobierno, religión, pueblos) y la diplomacia.
+# Lo que está «por decidir» no se pone.
+CAMPOS_DE_FICHA_EN_EL_MAPA = (("gobierno", "forma de gobierno"), ("gobernante", "gobernante"), ("capital", "capital"),
+                              ("religion", "religión"), ("poblacion", "población"), ("pueblos", "pueblos"),
+                              ("lenguas", "lenguas"), ("region", "región"))
+
+
+def _valor_de_ficha(valor):
+    """Un campo de la cabecera en texto llano: sin [[ ]], sin *cursiva* y
+    nada si está por decidir."""
+    if isinstance(valor, list):
+        valor = ", ".join(str(v) for v in valor)
+    texto = str(valor or "").strip().strip('"')
+    if not texto or "por decidir" in texto.lower():
+        return ""
+    texto = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", lambda m: m.group(2) or m.group(1), texto)
+    return texto.replace("*", "").strip()
+
+
+def _paginas_de_ficha(valor):
+    """Los nombres de las páginas de un campo como «aliados»: los [[…]] o,
+    sin ellos, lo separado por comas."""
+    if isinstance(valor, list):
+        valor = ", ".join(str(v) for v in valor)
+    texto = str(valor or "")
+    if "por decidir" in texto.lower():
+        return []
+    enlaces = re.findall(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", texto)
+    if enlaces:
+        return [e.strip() for e in enlaces if e.strip()]
+    return [x.strip().strip('"*') for x in texto.split(",") if x.strip().strip('"*')]
+
+
+def con_fichas_en_el_mapa(svg, paginas, mapa_por_pagina=None):
+    fichas = {}
+    for ficha in paginas.values():
+        datos = ficha.get("datos") or {}
+        if not any(c in datos for _, c in CAMPOS_DE_FICHA_EN_EL_MAPA):
+            continue
+        suya = {"pagina": ficha.get("titulo") or ficha["nombre"]}
+        for clave, campo in CAMPOS_DE_FICHA_EN_EL_MAPA:
+            valor = _valor_de_ficha(datos.get(campo))
+            if valor:
+                suya[clave] = valor
+        for clave, campos in (("aliados", ("aliados",)), ("enemigos", ("enemigos",)),
+                              ("union", ("unión personal", "union personal")), ("senor", ("vasallo de",)),
+                              ("vasallos", ("vasallos",))):
+            lista = []
+            for campo in campos:
+                lista += _paginas_de_ficha(datos.get(campo))
+            if lista:
+                suya[clave] = lista
+        fichas[ficha["url"]] = suya
+    for pagina, (url, _) in (mapa_por_pagina or {}).items():
+        ficha = paginas.get(pagina)
+        if ficha and ficha.get("url") in fichas:
+            fichas.setdefault(url, fichas[ficha["url"]])
+    if not fichas:
+        return svg
+
+    def poner(m):
+        suya = fichas.get(html.unescape(m.group(2)))
+        if not suya:
+            return m.group(0)
+        return m.group(0) + ' data-mapa-ficha="%s"' % html.escape(json.dumps(suya, ensure_ascii=False), quote=True)
+
+    return re.sub(r'<a class="mapa-forma([^"]*)" href="([^"]+)"', poner, svg)
+
+
+_LEIDOS_PARA_PAIS = {}
+
+
+def pais_del_mapa(leido, mapas, paginas):
+    """El país de un mapa regional situado («page» y «world»): (clave de su
+    página, su ficha, (título, url, [polígonos en las medidas de este
+    mapa], bandera, "")) o None."""
+    clave = (leido.get("pagina") or "").strip().lower()
+    mundo = leido.get("mundo")
+    if not clave or clave not in paginas or not mundo or not leido.get("ancho"):
+        return None
+    nombre_mundo = (mundo.get("mapa") or "").strip()
+    grande = None
+    for otro in mapas.values():
+        if otro["archivo"].name == nombre_mundo or otro["nombre"] + ".cmap" == nombre_mundo:
+            grande = otro
+            break
+    if grande is None:
+        return None
+    leido_mundo = _LEIDOS_PARA_PAIS.get(grande["archivo"])
+    if leido_mundo is None:
+        crudo, _ = leer_texto(grande["archivo"])
+        leido_mundo = _LEIDOS_PARA_PAIS[grande["archivo"]] = mundo_mapas.leer_cmap(crudo, lambda *a: None) or {}
+    if not leido_mundo:
+        return None
+    fx, fy = leido["ancho"] / mundo["w"], leido["alto"] / mundo["h"]
+    polis = [[((x - mundo["x"]) * fx, (y - mundo["y"]) * fy) for x, y in f["puntos"]]
+             for f in leido_mundo["formas"]
+             if (f["etiqueta"] or f["pagina"] or "").strip().lower() == clave and not f.get("tipo")]
+    if not polis:
+        return None
+    ficha = paginas[clave]
+    return (clave, ficha, (ficha["titulo"], ficha["url"], polis, ficha.get("bandera_url") or "", ""))
 
 
 # Las imágenes de los emblemas de los mapas: se copian con las de las
@@ -947,7 +1061,25 @@ def convertir_mapas(mapas, paginas, imagenes, avisos_por_pagina, detalle):
     # (sus sitios y sus caminos y ríos, recortados): ver poner_vecinos en
     # mundo_mapas.py. Después de juntar: lo de los vecinos no pasa al
     # mapamundi (ya va el de su mapa).
+    # LAS ZONAS DEL MAPAMUNDI (mares, bahías, cordilleras, desiertos…) EN
+    # SUS MAPAS REGIONALES (zonas_del_mundo). Antes que los vecinos: así
+    # un vecino no trae la misma otra vez.
+    for mundo in mapas.values():
+        nombre_mundo = Path(mundo["archivo"]).name
+        suyos = [m["leido"] for m in mapas.values()
+                 if m is not mundo and m["leido"].get("mundo")
+                 and (m["leido"]["mundo"]["mapa"] or "").lower() == nombre_mundo.lower()]
+        if suyos:
+            cuantas = mundo_mapas.zonas_del_mundo(mundo["leido"], suyos)
+            if cuantas:
+                print("  Zonas de %s en sus mapas regionales: %d." % (Path(nombre_mundo).stem, cuantas))
+
     situados = [m["leido"] for m in mapas.values() if m["leido"].get("mundo")]
+    # Y LA ESCALA de los que no la tienen, de uno que sí (ver
+    # escalas_de_los_vecinos).
+    cuantos = mundo_mapas.escalas_de_los_vecinos(situados)
+    if cuantos:
+        print("  Escala sacada de otro mapa: %d mapa(s)." % cuantos)
     if len(situados) > 1:
         cuantas = mundo_mapas.poner_vecinos(situados)
         if cuantas:
@@ -995,15 +1127,29 @@ def convertir_mapas(mapas, paginas, imagenes, avisos_por_pagina, detalle):
     # regiones y cuáles países (ver niveles() en mundo_mapas.py).
     region_de = regiones_de(paginas)
 
+    # EL MAPA DE CADA PAÍS (el que lleva su página en "page"): al pulsar un
+    # país en el mapamundi, o un país vecino en el mapa de otro, se va a su
+    # mapa y no a su página (que sigue en la lista de debajo del mapa).
+    mapa_por_pagina = {}
+    for otro in mapas.values():
+        suya = (otro["leido"].get("pagina") or "").strip().lower()
+        if suya and otro.get("url"):
+            mapa_por_pagina.setdefault(suya, (otro["url"], otro["leido"].get("titulo") or otro["nombre"]))
+
+    def de_pagina_a_mapa(nombre):
+        return mapa_por_pagina.get((nombre or "").strip().lower())
+
     for mapa in sorted(mapas.values(), key=lambda m: m["nombre"].lower()):
         leido, avisos = mapa["leido"], mapa["avisos"]
         cuaderno[0] = avisos
         hecho = mundo_mapas.pintar(leido, de_pagina, de_mapa, de_imagen,
                                    detalle=detalle, avisar=avisos.di,
-                                   region_de=region_de, emblema_a=de_emblema)
+                                   region_de=region_de, emblema_a=de_emblema,
+                                   mapa_de_pagina=de_pagina_a_mapa)
         mapa["titulo"] = leido["titulo"] or mapa["nombre"]
         mapa["ancho"], mapa["alto"] = leido["ancho"], leido["alto"]
-        mapa["svg"] = con_imagen_maxima(con_banderas_en_el_mapa(hecho["svg"], paginas))
+        mapa["svg"] = con_imagen_maxima(con_fichas_en_el_mapa(con_banderas_en_el_mapa(hecho["svg"], paginas, mapa_por_pagina),
+                                                                paginas, mapa_por_pagina))
         mapa["sitios"] = hecho["sitios"]
         mapa["capas"] = hecho["capas"]
         # La leyenda (los tipos de sitio y de raya que hay), encima de la
@@ -1024,7 +1170,12 @@ def convertir_mapas(mapas, paginas, imagenes, avisos_por_pagina, detalle):
                                                    bool(hecho.get("leyenda")),
                                                    hecho.get("hay_ruta", False),
                                                    hecho.get("hay_rosa", False),
-                                                   hecho.get("hay_zonas_regionales", False))
+                                                   hecho.get("hay_zonas_regionales", False),
+                                                   hay_nombres_naturales=hecho.get("hay_nombres_naturales", False),
+                                                   hay_nombres_paises=hecho.get("hay_nombres_paises", False),
+                                                   hay_regional=hecho.get("hay_regional", False),
+                                                   hay_tramas=hecho.get("hay_tramas", False),
+                                                   hay_provincias=hecho.get("hay_provincias", False))
         mapa["puntos"] = hecho["puntos"]
         mapa["dibujo"] = hecho["dibujo"]
         mapa["escondidos"] = hecho["escondidos"]
@@ -1295,13 +1446,26 @@ def pintar_migas(ficha, paginas, region_de):
         # Y su camino hacia arriba, si lo de arriba también pertenece a algo.
         for hija, madre in mundo_piezas.padres_de_jerarquia(paginas).items():
             region_de.setdefault(hija, madre)
+    # Un lugar (una ciudad, un río…) cuelga del país de su «ubicación»:
+    # Wiki Cralëa › Mapamundi › Azarasia › Reino de X › la ciudad.
+    yo = ficha["nombre"].strip().lower()
+    if not raza and yo not in region_de:
+        donde = (mundo_piezas.enlaces_de(mundo_piezas.campo(ficha, "ubicación", "ubicacion")) or [""])[0]
+        if donde in paginas and donde != yo:
+            region_de = dict(region_de)
+            region_de[yo] = donde
     clave = region_de.get(ficha["nombre"].strip().lower())
     while clave and clave not in vista and clave in paginas:
         vista.add(clave)
         cadena.insert(0, paginas[clave])
-        clave = region_de.get(clave)
+        # Y lo de arriba: su región o, si es un lugar (una provincia), el
+        # sitio de su «ubicación» (Reino de X › Provincia › la ciudad).
+        arriba = region_de.get(clave)
+        if not arriba:
+            arriba = (mundo_piezas.enlaces_de(mundo_piezas.campo(paginas[clave], "ubicación", "ubicacion")) or [""])[0]
+        clave = arriba
     migas = [("Wiki Cralëa", portada)]
-    parte = _parte_de(ficha["carpeta"])
+    parte = _parte_de(ficha["carpeta"]) or (_parte_de(cadena[0]["carpeta"]) if cadena else "")
     if parte:
         migas.append(("Mapamundi", portada + "#mundo-regiones-titulo"))
         arriba = cadena[0] if cadena else ficha
@@ -1428,6 +1592,14 @@ def escribir_paginas(paginas, probar, categorias=(), eventos=()):
     for ficha in paginas.values():
         grupo, sub = clasificar(ficha["etiquetas"], categorias)
         sub_de[ficha["nombre"].strip().lower()] = (grupo, sub[0] if sub else "")
+    # Qué es cada lugar en su mapa (para repartir los lugares de un país).
+    cmaps = []
+    for archivo in sorted(VAULT.rglob("*.cmap")):
+        try:
+            cmaps.append(json.loads(leer_texto(archivo)[0]))
+        except ValueError:
+            pass
+    tipos_de_mapa = mundo_piezas.tipos_de_los_mapas(cmaps)
     for ficha in paginas.values():
         relleno = molde
         cuerpo = con_rejilla_de_paises(ficha["cuerpo_html"],
@@ -1441,7 +1613,7 @@ def escribir_paginas(paginas, probar, categorias=(), eventos=()):
         # herramientas/0-comun/mundo_piezas.py): sus lugares, sus
         # personajes, sus aliados y enemigos, lo que cuelga de ella, su
         # árbol familiar y, si es un idioma, sus palabras.
-        for ancla, titulo, lista in mundo_piezas.apartados_inversos(ficha, paginas):
+        for ancla, titulo, lista in mundo_piezas.apartados_inversos(ficha, paginas, tipos_de_mapa):
             cuerpo = mundo_piezas.en_su_apartado(cuerpo, ancla, titulo, lista)
         cuerpo = mundo_piezas.en_su_apartado(
             cuerpo, "relaciones", "Relaciones", mundo_piezas.relaciones(ficha, paginas, todas_rel))
@@ -1464,7 +1636,7 @@ def escribir_paginas(paginas, probar, categorias=(), eventos=()):
         # todo lo ancho se metía debajo del cuadro de contenido, que va fijo
         # abajo a la derecha).
         navbox = mundo_piezas.caja_de_navegacion(ficha, paginas, region_de, subraza_de,
-                                                 padre_de, sub_de)
+                                                 padre_de, sub_de, tipos_de_mapa)
         cuerpo += navbox
         # Las páginas parecidas, debajo, sin repetir las de la caja.
         en_la_caja = {k for k, f in paginas.items() if 'href="%s"' % html.escape(f["url"], quote=True) in navbox}
@@ -1979,8 +2151,15 @@ def preparar_situaciones(paginas, mapas, imagenes, probar, partes=()):
                 continue
             if fondo_abierto[0] is None:
                 fondo_abierto[0] = Image.open(fuentes[1]).convert("RGB")
+            # En la grande, los sitios que caen dentro (los de un mapa
+            # regional: la ficha de una provincia o una isla los enseña).
+            sitios = [] if ajustes else [
+                (s["x"], s["y"], s["etiqueta"] or s["pagina"], s.get("tipo") or "")
+                for s in leido.get("pines") or []
+                if not s.get("escondido") and s.get("tipo") != "puente"
+                and any(mundo_mapas._dentro((s["x"], s["y"]), pol) for pol in poligonos)]
             mundo_situacion.dibujar(fondo_abierto[0], leido["ancho"], leido["alto"],
-                                    poligonos, vecinos, destino, **ajustes)
+                                    poligonos, vecinos, destino, sitios=sitios, **ajustes)
             hechas_aqui += 1
         return hechas_aqui
 
@@ -1997,11 +2176,21 @@ def preparar_situaciones(paginas, mapas, imagenes, probar, partes=()):
                     break
         if not fondo_archivo:
             continue
+        # Un país vecino del mapa de un reino es solo el trozo que asoma por
+        # el borde: no vale para su mapa de situación (con él, el de
+        # Neclaverna salía del mapa de Burcrelle, que va antes por el
+        # nombre, y no se veía el país). Ese sale del mapamundi.
         formas = {}
+        de_zona = set()
         for forma in leido["formas"]:
             nombre = (forma["etiqueta"] or forma["pagina"] or "").strip().lower()
-            if nombre:
+            if nombre and forma.get("tipo") != "vecino" and not forma.get("vecino"):
                 formas.setdefault(nombre, []).append(forma["puntos"])
+                # Los accidentes del terreno (un bosque, una montaña, un
+                # lago…), aparte: carpeta lugares/, para no mezclarse con
+                # los de los países.
+                if forma.get("tipo"):
+                    de_zona.add(nombre)
         # Las fronteras finas de alrededor: las de los países, no las de
         # las regiones (que pasan por encima de todo y lían el dibujo).
         nivel = mundo_mapas.niveles(leido["formas"])
@@ -2014,15 +2203,23 @@ def preparar_situaciones(paginas, mapas, imagenes, probar, partes=()):
         con_pagina = {}
         for i, f in enumerate(leido["formas"]):
             nombre = (f["etiqueta"] or f["pagina"] or "").strip().lower()
-            if nombre in paginas and nivel.get(i) in ("pais", "suelto"):
+            if nombre in paginas and nivel.get(i) in ("pais", "suelto") and not f.get("vecino"):
                 con_pagina.setdefault(nombre, []).append(f["puntos"])
         fuentes = [mapa["archivo"], fondo_archivo, este]
         fondo = [None]
+        # EL PAÍS DEL MAPA (desde el 25-12-2026): en el mapa regional de un
+        # país, el país mismo no es ninguna forma (es todo el mapa), y en el
+        # mapa de situación de un lugar suyo (un lago, un bosque) no se podía
+        # pulsar. Su forma sale del mapamundi, llevada a las medidas de este
+        # mapa, y va la primera (debajo de los vecinos) en lo que se pulsa.
+        propio = pais_del_mapa(leido, mapas, paginas)
         for clave, ficha in paginas.items():
             poligonos = formas.get(ficha["nombre"].strip().lower())
             if not poligonos or clave in salida:
                 continue
             archivo = slug(ficha["nombre"]) + ".webp"
+            if ficha["nombre"].strip().lower() in de_zona:
+                archivo = "lugares/" + archivo
             vecinos = [p for _, p in vecinos_todos if p not in poligonos]
             hechas += dibuja(fondo, leido, poligonos, vecinos, archivo, fuentes,
                              clave in con_peque)
@@ -2037,7 +2234,10 @@ def preparar_situaciones(paginas, mapas, imagenes, probar, partes=()):
                      for k, pols in con_pagina.items() if k != clave]
             pulsar = mundo_situacion.para_pulsar(poligonos, otras, leido["ancho"], leido["alto"],
                                                  "/wiki/imagenes/situacion/" + archivo, titulo_suyo)
-            datos_pulsar = PULSAR / (slug(ficha["nombre"]) + ".json")
+            if propio and propio[0] != clave and not any(v["url"] == propio[1]["url"] for v in pulsar["vecinos"]):
+                fondo_pulsar = mundo_situacion.para_pulsar(poligonos, [propio[2]], leido["ancho"], leido["alto"], "", "")
+                pulsar["vecinos"] = fondo_pulsar["vecinos"] + pulsar["vecinos"]
+            datos_pulsar = PULSAR / (archivo[:-len(".webp")] + ".json")
             buenas.add(datos_pulsar)
             if not probar:
                 # Apretado, sin sangría: son cientos de números, y con
@@ -2047,7 +2247,7 @@ def preparar_situaciones(paginas, mapas, imagenes, probar, partes=()):
                 if not datos_pulsar.is_file() or leer_texto(datos_pulsar)[0] != texto:
                     escribir_texto(datos_pulsar, texto)
             salida[clave] = ("/wiki/imagenes/situacion/" + archivo, titulo_suyo, titulo_mapa,
-                             mapa["url"], "/wiki/datos/situacion/" + datos_pulsar.name)
+                             mapa["url"], "/wiki/datos/situacion/" + datos_pulsar.relative_to(PULSAR).as_posix())
         # LAS PARTES DEL MUNDO SIN PÁGINA (Archipiélagos): todas las formas
         # de las páginas de su carpeta, resaltadas a la vez.
         for parte in partes:
@@ -2072,7 +2272,8 @@ def preparar_situaciones(paginas, mapas, imagenes, probar, partes=()):
             de_partes[llave] = "/wiki/imagenes/situacion/peque/" + archivo
     # Los de páginas o formas que ya no están.
     if not probar:
-        for carpeta, cuales in ((SITUACION, "*.webp"), (PEQUE_DIR, "*.webp"), (PULSAR, "*.json")):
+        for carpeta, cuales in ((SITUACION, "*.webp"), (SITUACION / "lugares", "*.webp"), (PEQUE_DIR, "*.webp"),
+                                (PEQUE_DIR / "lugares", "*.webp"), (PULSAR, "*.json"), (PULSAR / "lugares", "*.json")):
             if carpeta.is_dir():
                 for viejo in carpeta.glob(cuales):
                     if viejo not in buenas:

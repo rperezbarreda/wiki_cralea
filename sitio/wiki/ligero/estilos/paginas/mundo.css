@@ -896,6 +896,20 @@ html:not(.js) .mundo-spoiler {
 .mundo-seccion-parte {
     display: block;
 }
+.mundo-seccion-parte.es-pais {
+    margin: 8px 0 8px 16px;
+}
+.mundo-seccion-parte.es-pais > .mundo-seccion-parte-cabecera {
+    border-bottom-width: 1px;
+}
+.mundo-lugares-clase {
+    margin: 10px 0 4px;
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 .mundo-seccion-parte-cabecera {
     display: flex;
     flex-wrap: wrap;
@@ -1911,6 +1925,36 @@ html:not(.js) .mundo-spoiler {
 .mundo-navbox strong {
     color: var(--white);
 }
+.mundo-navbox-fila {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, max-content) 1fr;
+    align-items: baseline;
+    border-top: 1px solid var(--border);
+}
+.mundo-navbox-fila:first-of-type {
+    border-top: 0;
+}
+.mundo-navbox-grupo,
+.mundo-articulo .mundo-navbox-grupo {
+    margin: 0;
+    padding: 12px 0 12px 14px;
+    border: 0;
+    color: var(--muted);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+@media (max-width: 40rem) {
+    .mundo-navbox-fila {
+        grid-template-columns: 1fr;
+    }
+    .mundo-navbox-grupo,
+    .mundo-articulo .mundo-navbox-grupo {
+        padding-bottom: 0;
+    }
+}
 .mundo-navbox-bandera {
     width: 24px;
     height: 16px;
@@ -1936,6 +1980,22 @@ html:not(.js) .mundo-spoiler {
     stroke: var(--white);
     stroke-dasharray: 8 6;
     border-top: 3px dashed var(--white);
+}
+.mundo-relaciones-svg .rel-union,
+.rel-muestra.rel-union {
+    stroke: var(--yellow);
+    stroke-dasharray: 1 7;
+    stroke-linecap: round;
+    border-top: 3px dotted var(--yellow);
+}
+.mundo-relaciones-svg .rel-vasallo,
+.rel-muestra.rel-vasallo {
+    stroke: var(--white);
+    stroke-dasharray: 18 6;
+    border-top: 3px double var(--white);
+}
+.mundo-relaciones-svg .rel-flecha path {
+    fill: var(--white);
 }
 .mundo-relaciones-svg circle {
     fill: var(--yellow);

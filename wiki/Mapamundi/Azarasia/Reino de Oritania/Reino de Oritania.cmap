@@ -23,133 +23,152 @@
       "kind": "capital",
       "shape": "escudo",
       "size": "mediano",
-      "image": "reino_oritania.webp"
+      "image": "reino_oritania.webp",
+      "targetPage": "Cerejeira"
     },
     {
       "id": "55a84a760eabf719",
       "x": 2860.1,
       "y": 1326.7,
       "kind": "ciudad",
-      "label": "Brumária"
+      "label": "Brumária",
+      "targetPage": "Brumária"
     },
     {
       "id": "728c18aaef69b82a",
       "x": 2883.8,
       "y": 315.9,
       "label": "Lagarteira",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Lagarteira"
     },
     {
       "id": "46d1a6b974358d13",
       "x": 1826.6,
       "y": 1270.7,
       "label": "Mondogo",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Mondogo"
     },
     {
       "id": "aeeda05c66d5077c",
       "x": 858.8,
       "y": 1282.9,
       "kind": "ciudad",
-      "label": "Carvalheda"
+      "label": "Carvalheda",
+      "targetPage": "Carvalheda"
     },
     {
       "id": "83c3df10b57bc5c9",
       "x": 793.2,
       "y": 2044,
       "label": "Virbalho",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Virbalho"
     },
     {
       "id": "1fddee7ee997d861",
       "x": 1945.8,
       "y": 726.1,
       "label": "Nargueiro",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Nargueiro"
     },
     {
       "id": "f54ce35d2eae86fd",
       "x": 3061,
       "y": 536.9,
       "label": "Olveira",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Olveira"
     },
     {
       "id": "b8379406120ecc4a",
       "x": 2411.2,
       "y": 1204.6,
       "kind": "pueblo",
-      "label": "Loulães"
+      "label": "Loulães",
+      "targetPage": "Loulães"
     },
     {
       "id": "02deb44f677985e8",
       "x": 2987.1,
       "y": 936.1,
       "label": "Cobreira",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Cobreira"
     },
     {
       "id": "640843c4e845bc8b",
       "x": 1707.7,
       "y": 1623.5,
       "label": "Tomança",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Tomança"
     },
     {
       "id": "bc1de6b0e9efe5d2",
       "x": 1326.7,
       "y": 1222,
       "label": "Soutelo",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Soutelo"
     },
     {
       "id": "f1831dd00015d5b4",
       "x": 496.5,
       "y": 1776.3,
       "label": "Bataça",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Bataça"
     },
     {
       "id": "82cb0ae3de1966f5",
       "x": 2466.8,
       "y": 648.1,
       "label": "Deldouro",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Deldouro"
     },
     {
       "id": "16d7947348dc7ffe",
       "x": 545.1,
       "y": 2259.6,
       "label": "Botingas",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Botingas"
     },
     {
       "id": "5b404d34de0333b3",
       "x": 1253,
       "y": 1561.9,
       "label": "Serrameu",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Serrameu"
     },
     {
       "id": "05e67a7b811ab5cf",
       "x": 2277.3,
       "y": 937.1,
       "label": "Luzímio",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Luzímio"
     },
     {
       "id": "6149a06721318cbe",
       "x": 2783.8,
       "y": 1043,
       "label": "Mouraçopo",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Mouraçopo"
     },
     {
       "id": "9d0a71f718e2f063",
       "x": 1848.6,
       "y": 1072.5,
       "label": "Estêvão",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Estêvão"
     }
   ],
   "shapes": [
@@ -398,8 +417,8 @@
           "y": 1455.1
         },
         {
-          "x": 2257.9,
-          "y": 1443.3
+          "x": 2262.5,
+          "y": 1442.5
         },
         {
           "x": 2308,
@@ -650,7 +669,7 @@
       "layerId": "base",
       "targetPage": "Condado de Burcrelle",
       "label": "Condado de Burcrelle",
-      "kind": "montana"
+      "kind": "vecino"
     },
     {
       "id": "5660436b1c76082d",
@@ -777,32 +796,40 @@
           "y": 1083
         },
         {
-          "x": 982.3,
-          "y": 1075.5
+          "x": 982.8,
+          "y": 1081.3
         },
         {
-          "x": 1005.8,
-          "y": 1074.4
+          "x": 996.8,
+          "y": 1081.3
         },
         {
           "x": 1004.1,
           "y": 1100.2
         },
         {
-          "x": 997.8,
-          "y": 1122
+          "x": 1003.7,
+          "y": 1114
         },
         {
-          "x": 965.1,
-          "y": 1132.9
+          "x": 966.4,
+          "y": 1146.2
         },
         {
-          "x": 917.5,
-          "y": 1153
+          "x": 925.4,
+          "y": 1155.3
         },
         {
           "x": 914.6,
           "y": 1169
+        },
+        {
+          "x": 902.5,
+          "y": 1202.3
+        },
+        {
+          "x": 876.1,
+          "y": 1209.1
         },
         {
           "x": 856.7,
@@ -1255,7 +1282,8 @@
       "color": "#891585",
       "layerId": "base",
       "kind": "montana",
-      "label": "Picos Canailles"
+      "label": "Picos Canailles",
+      "targetPage": "Picos Canailles"
     },
     {
       "id": "7153c800806f0c9f",
@@ -1469,7 +1497,8 @@
       "color": "#06bc2a",
       "layerId": "base",
       "kind": "bosque",
-      "label": "Mata Adormecido"
+      "label": "Mata Adormecida",
+      "targetPage": "Mata Adormecida"
     },
     {
       "id": "604382f49e52b86f",
@@ -1703,7 +1732,8 @@
       "color": "#06bc2a",
       "layerId": "base",
       "kind": "bosque",
-      "label": "Mata de Névora"
+      "label": "Mata de Névora",
+      "targetPage": "Mata de Névora"
     }
   ],
   "lines": [
@@ -2008,31 +2038,40 @@
           "y": 1209.1
         },
         {
+          "x": 902.5,
+          "y": 1202.3
+        },
+        {
           "x": 914.6,
           "y": 1169
         },
         {
-          "x": 917.5,
-          "y": 1153
+          "x": 925.4,
+          "y": 1155.3
         },
         {
-          "x": 941.8,
-          "y": 1142.7
+          "x": 946.3,
+          "y": 1150.7
         },
         {
-          "x": 997.8,
-          "y": 1122
+          "x": 966.4,
+          "y": 1146.2
+        },
+        {
+          "x": 1003.7,
+          "y": 1114
         },
         {
           "x": 1004.1,
           "y": 1100.2
         },
         {
-          "x": 1005.8,
-          "y": 1074.4
+          "x": 996.8,
+          "y": 1081.3
         }
       ],
-      "label": "Río Mochico"
+      "label": "Río Mochico",
+      "targetPage": "Río Mochico"
     },
     {
       "id": "5d32dfd79960bd91",
@@ -2147,15 +2186,16 @@
           "y": 1322.8
         }
       ],
-      "label": "Río Entanilla"
+      "label": "Río Entanilla",
+      "targetPage": "Río Entanilla"
     },
     {
       "id": "de2e00841b05456b",
       "kind": "rio",
       "points": [
         {
-          "x": 1698.3,
-          "y": 1443.6
+          "x": 1643.4,
+          "y": 1422
         },
         {
           "x": 1689.2,
@@ -2290,7 +2330,8 @@
           "y": 315.9
         }
       ],
-      "label": "Río Godalha"
+      "label": "Río Godalha",
+      "targetPage": "Río Godalha"
     },
     {
       "id": "f21b628513a74bc8",
@@ -2366,7 +2407,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Sobado"
+      "label": "Río Sobado",
+      "targetPage": "Río Sobado"
     },
     {
       "id": "ab2ae1b501381bb7",
@@ -4077,6 +4119,156 @@
           "y": 1623.9
         }
       ]
+    },
+    {
+      "id": "a69b03c197d1d9a0",
+      "kind": "camino",
+      "points": [
+        {
+          "x": 1170.8,
+          "y": 2265.1
+        },
+        {
+          "x": 1160.5,
+          "y": 2255.7
+        },
+        {
+          "x": 1150.8,
+          "y": 2250.9
+        },
+        {
+          "x": 1149.6,
+          "y": 2240.7
+        },
+        {
+          "x": 1154.4,
+          "y": 2232.8
+        },
+        {
+          "x": 1154.4,
+          "y": 2225
+        },
+        {
+          "x": 1151.4,
+          "y": 2213
+        },
+        {
+          "x": 1146,
+          "y": 2203.3
+        },
+        {
+          "x": 1136.3,
+          "y": 2192.5
+        },
+        {
+          "x": 1124.3,
+          "y": 2184.6
+        },
+        {
+          "x": 1117.7,
+          "y": 2177.4
+        },
+        {
+          "x": 1113.4,
+          "y": 2171.4
+        },
+        {
+          "x": 1111.6,
+          "y": 2158.7
+        },
+        {
+          "x": 1106.2,
+          "y": 2153.3
+        },
+        {
+          "x": 1093.5,
+          "y": 2143
+        },
+        {
+          "x": 1081.5,
+          "y": 2137
+        },
+        {
+          "x": 1069.4,
+          "y": 2128
+        },
+        {
+          "x": 1061.6,
+          "y": 2114.1
+        },
+        {
+          "x": 1060.4,
+          "y": 2106.3
+        },
+        {
+          "x": 1042.9,
+          "y": 2085.8
+        },
+        {
+          "x": 1034.5,
+          "y": 2082.7
+        },
+        {
+          "x": 990.5,
+          "y": 2084
+        },
+        {
+          "x": 974.2,
+          "y": 2074.3
+        },
+        {
+          "x": 952.5,
+          "y": 2058
+        },
+        {
+          "x": 945.3,
+          "y": 2054.4
+        },
+        {
+          "x": 938,
+          "y": 2054.4
+        },
+        {
+          "x": 912.1,
+          "y": 2064.1
+        },
+        {
+          "x": 900.1,
+          "y": 2063.5
+        },
+        {
+          "x": 891,
+          "y": 2058.6
+        },
+        {
+          "x": 877.7,
+          "y": 2058.6
+        },
+        {
+          "x": 858.5,
+          "y": 2062.9
+        },
+        {
+          "x": 833.7,
+          "y": 2063.5
+        },
+        {
+          "x": 825.9,
+          "y": 2048.4
+        },
+        {
+          "x": 819.9,
+          "y": 2043.6
+        },
+        {
+          "x": 807.8,
+          "y": 2040.6
+        },
+        {
+          "x": 793.2,
+          "y": 2044
+        }
+      ]
     }
   ],
   "world": {
@@ -4088,20 +4280,264 @@
   },
   "labels": [
     {
-      "id": "2a4a3f552fd35a60",
-      "x": 1200.2,
-      "y": 494.5,
-      "label": "Océano Trágico",
-      "font": "a-mano",
-      "fontSize": 124
+      "label": "MAR DE\nFLEMAS",
+      "font": "antigua",
+      "fontSize": 158,
+      "color": "#d6ecff",
+      "letterSpacing": 23.7,
+      "x": 2969.8,
+      "y": 2156.8,
+      "replacesName": "Mar de Flemas",
+      "points": [
+        {
+          "x": 2592.5,
+          "y": 2147.8
+        },
+        {
+          "x": 3347,
+          "y": 2165.7
+        }
+      ]
     },
     {
-      "id": "fbf4549f0e34327b",
-      "x": 3012.6,
-      "y": 2250,
-      "label": "Mar de Flemas",
-      "font": "a-mano",
-      "fontSize": 115
+      "label": "OCÉANO TRÁGICO",
+      "font": "antigua",
+      "fontSize": 165,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 57.5,
+          "y": 758.7
+        },
+        {
+          "x": 584.6,
+          "y": 647.7
+        },
+        {
+          "x": 1245,
+          "y": 522.1
+        },
+        {
+          "x": 1901.5,
+          "y": 382
+        },
+        {
+          "x": 2554.3,
+          "y": 227.4
+        }
+      ],
+      "letterSpacing": 23.7,
+      "x": 1243.2,
+      "y": 522.5,
+      "replacesName": "Océano Trágico"
+    },
+    {
+      "label": "Río Sobado",
+      "font": "antigua",
+      "fontSize": 35,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 501.2,
+          "y": 2021.3
+        },
+        {
+          "x": 591.6,
+          "y": 2016.8
+        },
+        {
+          "x": 614.9,
+          "y": 2010.7
+        },
+        {
+          "x": 697.8,
+          "y": 2015.3
+        },
+        {
+          "x": 734.7,
+          "y": 2022.8
+        }
+      ],
+      "letterSpacing": 3,
+      "x": 617.7,
+      "y": 2010.7,
+      "replacesName": "Río Sobado"
+    },
+    {
+      "label": "Río Mochico",
+      "font": "antigua",
+      "fontSize": 40,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 522.1,
+          "y": 1649
+        },
+        {
+          "x": 580.5,
+          "y": 1534
+        },
+        {
+          "x": 654.1,
+          "y": 1436.9
+        },
+        {
+          "x": 718.8,
+          "y": 1400.1
+        }
+      ],
+      "letterSpacing": 3,
+      "x": 599.1,
+      "y": 1505.6,
+      "replacesName": "Río Mochico"
+    },
+    {
+      "label": "MATA\nADORMECIDA",
+      "font": "antigua",
+      "fontSize": 76,
+      "color": "#dcf2cf",
+      "points": [
+        {
+          "x": 572.7,
+          "y": 1615.4
+        },
+        {
+          "x": 711.3,
+          "y": 1548.5
+        },
+        {
+          "x": 843.6,
+          "y": 1473.1
+        },
+        {
+          "x": 969.7,
+          "y": 1389
+        },
+        {
+          "x": 1114.5,
+          "y": 1288.4
+        }
+      ],
+      "italic": false,
+      "x": 852.8,
+      "y": 1467.4,
+      "replacesName": "Mata Adormecida"
+    },
+    {
+      "label": "Río \nEntanilla",
+      "font": "antigua",
+      "fontSize": 31,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 930.5,
+          "y": 1566.1
+        },
+        {
+          "x": 1189,
+          "y": 1572.2
+        }
+      ],
+      "letterSpacing": 2.7,
+      "x": 1059.8,
+      "y": 1569.2,
+      "replacesName": "Río Entanilla"
+    },
+    {
+      "label": "Río Godalha",
+      "font": "antigua",
+      "fontSize": 39,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 2683.8,
+          "y": 833.4
+        },
+        {
+          "x": 2753.3,
+          "y": 782.8
+        },
+        {
+          "x": 2785.1,
+          "y": 707.4
+        },
+        {
+          "x": 2787.4,
+          "y": 590.9
+        },
+        {
+          "x": 2762.7,
+          "y": 539.1
+        }
+      ],
+      "letterSpacing": 3,
+      "x": 2785.5,
+      "y": 704.5,
+      "replacesName": "Río Godalha"
+    },
+    {
+      "label": "MATA DE\nNÉVORA",
+      "font": "antigua",
+      "fontSize": 78,
+      "color": "#dcf2cf",
+      "points": [
+        {
+          "x": 2118.9,
+          "y": 1417.4
+        },
+        {
+          "x": 2198,
+          "y": 1275.8
+        },
+        {
+          "x": 2284.5,
+          "y": 1138.8
+        },
+        {
+          "x": 2378.6,
+          "y": 1006.4
+        },
+        {
+          "x": 2480.1,
+          "y": 878.5
+        }
+      ],
+      "italic": false,
+      "x": 2284.9,
+      "y": 1138.2,
+      "replacesName": "Mata de Névora"
+    },
+    {
+      "label": "PICOS CANAILLES",
+      "font": "antigua",
+      "fontSize": 120,
+      "color": "#f6e3c8",
+      "points": [
+        {
+          "x": 786.1,
+          "y": 2534.1
+        },
+        {
+          "x": 1037.4,
+          "y": 2299.6
+        },
+        {
+          "x": 1265.5,
+          "y": 2044
+        },
+        {
+          "x": 1470.4,
+          "y": 1767.3
+        },
+        {
+          "x": 1652.2,
+          "y": 1469.5
+        }
+      ],
+      "italic": false,
+      "x": 1267.7,
+      "y": 2041.3,
+      "replacesName": "Picos Canailles"
     }
   ],
   "compass": "arriba-izquierda"

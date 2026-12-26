@@ -23,140 +23,160 @@
       "kind": "capital",
       "shape": "escudo",
       "size": "mediano",
-      "image": "condado_burcrelle.webp"
+      "image": "condado_burcrelle.webp",
+      "targetPage": "Ségrange"
     },
     {
       "id": "d4706ea49ac58aae",
       "x": 951.5,
       "y": 416.6,
       "label": "Belmouret",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Belmouret"
     },
     {
       "id": "0ceec05c9aa5c4f7",
       "x": 798.3,
       "y": 927.2,
       "label": "Landemois",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Landemois"
     },
     {
       "id": "d0019c5d0a088d88",
       "x": 517.1,
       "y": 835.8,
       "label": "Tilleforge",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Tilleforge"
     },
     {
       "id": "460aaafcc103053d",
       "x": 1239.2,
       "y": 285.5,
       "label": "Clovignon",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Clovignon"
     },
     {
       "id": "b8ed96dbca25bfb8",
       "x": 617.4,
       "y": 524.9,
       "label": "Lonteblois",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Lonteblois"
     },
     {
       "id": "c341b7daee5b8848",
       "x": 704.6,
       "y": 769.5,
       "label": "Jouloix",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Jouloix"
     },
     {
       "id": "1339eeb984f4cec7",
       "x": 829.9,
       "y": 719.7,
       "kind": "puerto",
-      "label": "Aubrignet"
+      "label": "Aubrignet",
+      "targetPage": "Aubrignet"
     },
     {
       "id": "6597ac701a7e0b03",
       "x": 995.8,
       "y": 522.6,
       "kind": "pueblo",
-      "label": "Tudiconne"
+      "label": "Tudiconne",
+      "targetPage": "Tudiconne"
     },
     {
       "id": "735a2141c5ab4fe6",
       "x": 1285.8,
       "y": 167.6,
       "kind": "fortaleza",
-      "label": "Sémir"
+      "label": "Sémir",
+      "targetPage": "Sémir"
     },
     {
       "id": "374afdaece415dfb",
       "x": 1113.9,
       "y": 380.1,
       "label": "Martenègre",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Martenègre"
     },
     {
       "id": "c3b82107dd9f237b",
       "x": 882.9,
       "y": 577.1,
       "label": "Ménestière",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Ménestière"
     },
     {
       "id": "a9c5692a028afd73",
       "x": 786.7,
       "y": 510.9,
       "label": "Grotunain",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Grotunain"
     },
     {
       "id": "63492be5548b9cf8",
       "x": 507.4,
       "y": 746.1,
       "label": "Corvault",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Corvault"
     },
     {
       "id": "ae1ef434e5a38b96",
       "x": 682.9,
       "y": 893.7,
       "label": "Lélac",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Lélac"
     },
     {
       "id": "7a559c5b9ea41296",
       "x": 364.3,
       "y": 912.9,
       "label": "Udeuvre",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Udeuvre"
     },
     {
       "id": "7297729bac44e4ed",
       "x": 221.1,
       "y": 783.6,
       "kind": "fortaleza",
-      "label": "Flégriffe"
+      "label": "Flégriffe",
+      "targetPage": "Flégriffe"
     },
     {
       "id": "be4654fcc5c4c836",
       "x": 827.5,
       "y": 347.3,
       "label": "Danteuf",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Danteuf"
     },
     {
       "id": "463a38fb07f9a6ae",
       "x": 1069.2,
       "y": 227.9,
       "kind": "pueblo",
-      "label": "Fergreneux"
+      "label": "Fergreneux",
+      "targetPage": "Fergreneux"
     },
     {
       "id": "af8cd7c77d2d8ec3",
       "x": 1115.7,
       "y": 460.6,
       "label": "Durnèges",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Durnèges"
     }
   ],
   "shapes": [
@@ -2466,7 +2486,8 @@
       "color": "#781c4d",
       "layerId": "base",
       "label": "Picos Canailles",
-      "kind": "montana"
+      "kind": "montana",
+      "targetPage": "Picos Canailles"
     },
     {
       "id": "d6f9a2e4dcf98d0e",
@@ -2584,7 +2605,8 @@
       "kind": "bosque",
       "color": "#0b931b",
       "layerId": "base",
-      "label": "Bosque de Murmullos"
+      "label": "Bosque de Murmullos",
+      "targetPage": "Bosque de Murmullos"
     }
   ],
   "lines": [
@@ -2701,7 +2723,8 @@
           "y": 181.5
         }
       ],
-      "label": "Río Teleré"
+      "label": "Río Teleré",
+      "targetPage": "Río Teleré"
     },
     {
       "id": "cca6091e2cc28aa9",
@@ -2808,7 +2831,8 @@
           "y": 714.3
         }
       ],
-      "label": "Río Runí"
+      "label": "Río Runí",
+      "targetPage": "Río Runí"
     },
     {
       "id": "38fe000c427a7d47",
@@ -2871,7 +2895,8 @@
           "y": 916.8
         }
       ],
-      "label": "Río Varenne"
+      "label": "Río Varenne",
+      "targetPage": "Río Varenne"
     },
     {
       "id": "62357615a6d0f784",
@@ -3066,7 +3091,8 @@
           "y": 632.1
         }
       ],
-      "label": "Río Calebre"
+      "label": "Río Calebre",
+      "targetPage": "Río Calebre"
     },
     {
       "id": "5fc1dbecdccc8ed1",
@@ -4584,22 +4610,385 @@
   },
   "labels": [
     {
-      "id": "c84c9072423f4f8b",
-      "x": 995.6,
-      "y": 934.2,
-      "label": "Bahía de Lágrimas",
-      "font": "a-mano",
-      "fontSize": 25,
-      "angle": 50
+      "label": "BAHÍA\nCAVERNOSA",
+      "font": "antigua",
+      "fontSize": 37,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 1006.7,
+          "y": 685.7
+        },
+        {
+          "x": 996.4,
+          "y": 785.6
+        },
+        {
+          "x": 1006.1,
+          "y": 881.8
+        },
+        {
+          "x": 1035.8,
+          "y": 974.3
+        },
+        {
+          "x": 1085.6,
+          "y": 1063.3
+        }
+      ],
+      "x": 1006.3,
+      "y": 882.8,
+      "replacesName": "Bahía de Lágrimas"
     },
     {
-      "id": "097ea5b2256a593f",
-      "x": 1222.5,
-      "y": 787.1,
-      "label": "Mar de Flemas",
-      "font": "a-mano",
-      "fontSize": 60
+      "label": "CANAL DE\nTEMBLORES",
+      "font": "antigua",
+      "fontSize": 9,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 1,
+          "y": 215.8
+        },
+        {
+          "x": 8.9,
+          "y": 204.4
+        },
+        {
+          "x": 22.5,
+          "y": 189.5
+        },
+        {
+          "x": 33.9,
+          "y": 175.3
+        },
+        {
+          "x": 46.8,
+          "y": 161.4
+        }
+      ],
+      "x": 23.5,
+      "y": 188.3,
+      "replacesName": "Bahía de Marturia"
+    },
+    {
+      "label": "OCÉANO\nTRÁGICO",
+      "font": "antigua",
+      "fontSize": 43,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 8.2,
+          "y": 92.4
+        },
+        {
+          "x": 65.7,
+          "y": 74.8
+        },
+        {
+          "x": 121.9,
+          "y": 54
+        },
+        {
+          "x": 176.7,
+          "y": 30
+        },
+        {
+          "x": 230.1,
+          "y": 2.8
+        }
+      ],
+      "x": 121.8,
+      "y": 54.1,
+      "replacesName": "Océano Trágico"
+    },
+    {
+      "label": "PICOS CANAILLES",
+      "font": "antigua",
+      "fontSize": 72,
+      "color": "#f6e3c8",
+      "points": [
+        {
+          "x": 303.8,
+          "y": 890.9
+        },
+        {
+          "x": 434.9,
+          "y": 658.7
+        },
+        {
+          "x": 555.3,
+          "y": 485.8
+        },
+        {
+          "x": 684.3,
+          "y": 319.6
+        },
+        {
+          "x": 920.7,
+          "y": 90.1
+        }
+      ],
+      "italic": false,
+      "x": 573.7,
+      "y": 460.4,
+      "replacesName": "Picos Canailles"
+    },
+    {
+      "label": "BOSQUE DE\nMURMULLOS",
+      "font": "antigua",
+      "fontSize": 28,
+      "color": "#dcf2cf",
+      "points": [
+        {
+          "x": 587.2,
+          "y": 800.8
+        },
+        {
+          "x": 607.9,
+          "y": 726.7
+        },
+        {
+          "x": 640.6,
+          "y": 660.8
+        },
+        {
+          "x": 685.3,
+          "y": 603
+        },
+        {
+          "x": 742.1,
+          "y": 553.4
+        }
+      ],
+      "italic": false,
+      "x": 640.1,
+      "y": 661.7,
+      "replacesName": "Bosque de Murmullos"
+    },
+    {
+      "label": "Río Runí",
+      "font": "antigua",
+      "fontSize": 21,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 652.8,
+          "y": 754.6
+        },
+        {
+          "x": 692.7,
+          "y": 707.1
+        },
+        {
+          "x": 713.6,
+          "y": 660.6
+        }
+      ],
+      "letterSpacing": 1.3,
+      "x": 689.6,
+      "y": 711.6,
+      "replacesName": "Río Runí"
+    },
+    {
+      "label": "Río Varenne",
+      "font": "antigua",
+      "fontSize": 13,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 421.5,
+          "y": 763.2
+        },
+        {
+          "x": 447.6,
+          "y": 764
+        },
+        {
+          "x": 466.6,
+          "y": 767.2
+        },
+        {
+          "x": 472.2,
+          "y": 774.3
+        },
+        {
+          "x": 480.8,
+          "y": 791.9
+        },
+        {
+          "x": 484,
+          "y": 803.3
+        },
+        {
+          "x": 493.1,
+          "y": 816.3
+        }
+      ],
+      "letterSpacing": 1.3,
+      "x": 470.6,
+      "y": 770.9,
+      "replacesName": "Río Varenne"
+    },
+    {
+      "label": "LAGO\nCLODIA",
+      "font": "antigua",
+      "fontSize": 52,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 349.7,
+          "y": 1005.4
+        },
+        {
+          "x": 443.3,
+          "y": 1000.5
+        },
+        {
+          "x": 536.7,
+          "y": 998.4
+        },
+        {
+          "x": 630,
+          "y": 999.3
+        },
+        {
+          "x": 723.3,
+          "y": 1003.1
+        }
+      ],
+      "letterSpacing": 5,
+      "x": 536.5,
+      "y": 998.4,
+      "replacesName": "Lago Clodia"
+    },
+    {
+      "label": "MAR DE \nFLEMAS",
+      "font": "antigua",
+      "fontSize": 76,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 1163.9,
+          "y": 527.7
+        },
+        {
+          "x": 1297.3,
+          "y": 765.8
+        },
+        {
+          "x": 1381.4,
+          "y": 918.4
+        },
+        {
+          "x": 1450,
+          "y": 1043.1
+        }
+      ],
+      "letterSpacing": 8,
+      "x": 1307.9,
+      "y": 784.9,
+      "replacesName": "Mar de Flemas"
+    },
+    {
+      "label": "Río Calebre",
+      "font": "antigua",
+      "fontSize": 21,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 773.6,
+          "y": 438.9
+        },
+        {
+          "x": 815.1,
+          "y": 449.6
+        },
+        {
+          "x": 853.6,
+          "y": 445.7
+        },
+        {
+          "x": 889.1,
+          "y": 427
+        },
+        {
+          "x": 921.5,
+          "y": 393.7
+        }
+      ],
+      "letterSpacing": 1.3,
+      "x": 856,
+      "y": 444.9,
+      "replacesName": "Río Calebre"
+    },
+    {
+      "label": "MATA\nADORMECIDA",
+      "font": "antigua",
+      "fontSize": 38,
+      "color": "#dcf2cf",
+      "points": [
+        {
+          "x": 324.3,
+          "y": 224.5
+        },
+        {
+          "x": 393.5,
+          "y": 192.7
+        },
+        {
+          "x": 459.8,
+          "y": 156.6
+        },
+        {
+          "x": 523.1,
+          "y": 116.2
+        },
+        {
+          "x": 601.3,
+          "y": 65
+        }
+      ],
+      "italic": false,
+      "x": 467,
+      "y": 152.3,
+      "replacesName": "Mata Adormecido"
+    },
+    {
+      "label": "Río Teleré",
+      "font": "antigua",
+      "fontSize": 21,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 1033.7,
+          "y": 143.1
+        },
+        {
+          "x": 1072.5,
+          "y": 140.2
+        },
+        {
+          "x": 1111.4,
+          "y": 136
+        },
+        {
+          "x": 1150.5,
+          "y": 130.6
+        },
+        {
+          "x": 1202.1,
+          "y": 132.7
+        }
+      ],
+      "letterSpacing": 1.3,
+      "x": 1117.9,
+      "y": 135.1,
+      "replacesName": "Río Teleré"
     }
   ],
-  "compass": "arriba-izquierda"
+  "compass": {
+    "x": 122,
+    "y": 959
+  }
 }

@@ -23,133 +23,152 @@
       "kind": "capital",
       "shape": "escudo",
       "size": "mediano",
-      "image": "reino_de_zaustilla.webp"
+      "image": "reino_de_zaustilla.webp",
+      "targetPage": "Flambruca"
     },
     {
       "id": "30c998102db5b9c4",
       "x": 1088.8,
       "y": 2005.3,
       "label": "Castrayuno",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Castrayuno"
     },
     {
       "id": "7be3f55c68460294",
       "x": 1653.9,
       "y": 1766.2,
       "label": "Astracena",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Astracena"
     },
     {
       "id": "94a8cbbe31e00e21",
       "x": 805.3,
       "y": 1177.4,
       "label": "Leneza",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Leneza"
     },
     {
       "id": "0f99c42b7646bbd4",
       "x": 768.6,
       "y": 376.1,
       "label": "Ebravega",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Ebravega"
     },
     {
       "id": "2e72c49966cef9c3",
       "x": 1119,
       "y": 825.6,
       "label": "Tornavilla",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Tornavilla"
     },
     {
       "id": "e5408913e4c45df3",
       "x": 596.8,
       "y": 1426.5,
       "label": "Brajalud",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Brajalud"
     },
     {
       "id": "2113e904b128d6c8",
       "x": 288.1,
       "y": 755.8,
       "kind": "puerto",
-      "label": "Bercemuda"
+      "label": "Bercemuda",
+      "targetPage": "Bercemuda"
     },
     {
       "id": "77a908514d9d9b7e",
       "x": 366.7,
       "y": 258.3,
       "label": "Neblagón",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Neblagón"
     },
     {
       "id": "1ca985278c6e8364",
       "x": 682.8,
       "y": 152.8,
       "label": "Costavora",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Costavora"
     },
     {
       "id": "f36d1a68f0425ef9",
       "x": 1118.3,
       "y": 243.8,
       "kind": "puerto",
-      "label": "Corohondo"
+      "label": "Corohondo",
+      "targetPage": "Corohondo"
     },
     {
       "id": "ceb83f5dfd10b6d1",
       "x": 1452.5,
       "y": 753.5,
       "label": "Feralobro",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Feralobro"
     },
     {
       "id": "75afc5b616b07d3b",
       "x": 1531,
       "y": 937.7,
       "kind": "pueblo",
-      "label": "Sorroblo"
+      "label": "Sorroblo",
+      "targetPage": "Sorroblo"
     },
     {
       "id": "901b46ad8fccaede",
       "x": 745.6,
       "y": 994.7,
       "label": "Bozollín",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Bozollín"
     },
     {
       "id": "49cb5095a82f0255",
       "x": 1130.7,
       "y": 1683.2,
       "kind": "pueblo",
-      "label": "Trudencia"
+      "label": "Trudencia",
+      "targetPage": "Trudencia"
     },
     {
       "id": "f646564d2c7e1a01",
       "x": 1605.2,
       "y": 1228.3,
       "kind": "puerto",
-      "label": "Alzamur"
+      "label": "Alzamur",
+      "targetPage": "Alzamur"
     },
     {
       "id": "7e8314174ffddd0f",
       "x": 1936.1,
       "y": 1395.9,
       "label": "Miegobro",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Miegobro"
     },
     {
       "id": "0807514cb0bb5b56",
       "x": 1348,
       "y": 466.5,
       "label": "Soploque",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Soploque"
     },
     {
       "id": "7fdc6b4ca46cdb50",
       "x": 1147.8,
       "y": 541.3,
       "kind": "pueblo",
-      "label": "Orebica"
+      "label": "Orebica",
+      "targetPage": "Orebica"
     }
   ],
   "shapes": [
@@ -281,7 +300,8 @@
       "color": "#e74c3c",
       "layerId": "base",
       "kind": "valle",
-      "label": "Montes Tiznados"
+      "label": "Montes Tiznados",
+      "targetPage": "Montes Tiznados"
     },
     {
       "id": "38e96b9bff251afc",
@@ -359,7 +379,8 @@
       "color": "#6f0c4f",
       "layerId": "base",
       "kind": "montana",
-      "label": "Montañas Bravas"
+      "label": "Montañas Bravas",
+      "targetPage": "Montañas Bravas"
     },
     {
       "id": "864d40268a4d7c9e",
@@ -581,7 +602,8 @@
       "color": "#074b12",
       "layerId": "base",
       "kind": "bosque",
-      "label": "Bosque Aciago"
+      "label": "Bosque Aciago",
+      "targetPage": "Bosque Aciago"
     }
   ],
   "lines": [
@@ -682,7 +704,8 @@
           "y": 1008.3
         }
       ],
-      "label": "Río Cárdena"
+      "label": "Río Cárdena",
+      "targetPage": "Río Cárdena"
     },
     {
       "id": "0c25104e1283744c",
@@ -789,7 +812,8 @@
           "y": 1540.2
         }
       ],
-      "label": "Río Ploro"
+      "label": "Río Ploro",
+      "targetPage": "Río Ploro"
     },
     {
       "id": "35e3464baa5be1a0",
@@ -844,7 +868,8 @@
           "y": 2172
         }
       ],
-      "label": "Río Cerón"
+      "label": "Río Cerón",
+      "targetPage": "Río Cerón"
     },
     {
       "id": "fa82a7b4cedca061",
@@ -923,7 +948,8 @@
           "y": 1733.8
         }
       ],
-      "label": "Río Meyo"
+      "label": "Río Meyo",
+      "targetPage": "Río Meyo"
     },
     {
       "id": "431bb8585a6202e2",
@@ -994,7 +1020,8 @@
           "y": 1376
         }
       ],
-      "label": "Río Vitra"
+      "label": "Río Vitra",
+      "targetPage": "Río Vitra"
     },
     {
       "id": "d7da0a2805ae99fd",
@@ -1041,7 +1068,8 @@
           "y": 1419.2
         }
       ],
-      "label": "Río Sevro"
+      "label": "Río Sevro",
+      "targetPage": "Río Sevro"
     },
     {
       "id": "8afa3ad143683f42",
@@ -1152,7 +1180,8 @@
           "y": 346.8
         }
       ],
-      "label": "Río Graco"
+      "label": "Río Graco",
+      "targetPage": "Río Graco"
     },
     {
       "id": "5e62769ed989c5ec",
@@ -1211,7 +1240,8 @@
           "y": 557.4
         }
       ],
-      "label": "Río Frigi"
+      "label": "Río Frigi",
+      "targetPage": "Río Frigi"
     },
     {
       "id": "fabe62f16be07322",

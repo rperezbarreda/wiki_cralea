@@ -23,105 +23,120 @@
       "shape": "escudo",
       "size": "mediano",
       "image": "reino_neclaverna.webp",
-      "label": "Caldemera"
+      "label": "Caldemera",
+      "targetPage": "Caldemera"
     },
     {
       "id": "23cc160b0b0762fc",
       "x": 2244.7,
       "y": 1680.6,
       "label": "Almodons",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Almodons"
     },
     {
       "id": "18608954eb17828e",
       "x": 1314.9,
       "y": 733.8,
       "label": "Moltaret",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Moltaret"
     },
     {
       "id": "4539a839936fc934",
       "x": 630.5,
       "y": 1569.4,
       "kind": "ciudad",
-      "label": "Mersagona"
+      "label": "Mersagona",
+      "targetPage": "Mersagona"
     },
     {
       "id": "86523443c1651a33",
       "x": 1126.7,
       "y": 1195.8,
       "label": "Esquimia",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Esquimia"
     },
     {
       "id": "a17019e463d4eb22",
       "x": 1754.1,
       "y": 1007.5,
       "label": "Taladela",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Taladela"
     },
     {
       "id": "039174a1f62157e3",
       "x": 348.2,
       "y": 1221.4,
       "label": "Fort Sonbrumel",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Fort Sonbrumel"
     },
     {
       "id": "81883edcc8264bc1",
       "x": 1431.8,
       "y": 1845.9,
       "kind": "ciudad",
-      "label": "Savalta"
+      "label": "Savalta",
+      "targetPage": "Savalta"
     },
     {
       "id": "ddc5413a7295b378",
       "x": 879.7,
       "y": 798.3,
       "label": "Draclavel",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Draclavel"
     },
     {
       "id": "cb3318cccb7ee236",
       "x": 2564,
       "y": 1429.6,
       "label": "Denaloria",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Denaloria"
     },
     {
       "id": "cd92316cc41d2890",
       "x": 1209,
       "y": 1013,
       "label": "Berransa",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Berransa"
     },
     {
       "id": "7d1daa86a619c68d",
       "x": 1425.8,
       "y": 1549.1,
       "label": "Talquets",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Talquets"
     },
     {
       "id": "5ba88b219d2a18a9",
       "x": 773.1,
       "y": 1304.2,
       "label": "Algaroll",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Algaroll"
     },
     {
       "id": "277e54c5c216cb7d",
       "x": 1697.1,
       "y": 1230,
       "label": "Serpeses",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Serpeses"
     },
     {
       "id": "8e595dd9c2516a93",
       "x": 2242.4,
       "y": 1163.1,
       "label": "Edelels",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Edelels"
     }
   ],
   "shapes": [
@@ -1359,7 +1374,8 @@
       ],
       "layerId": "base",
       "kind": "bosque",
-      "label": "Bosque Udol"
+      "label": "Bosque Udol",
+      "targetPage": "Bosque Udol"
     }
   ],
   "lines": [
@@ -1484,7 +1500,8 @@
           "y": 1299.5
         }
       ],
-      "label": "Río Negro"
+      "label": "Río Negro",
+      "targetPage": "Río Negro"
     },
     {
       "id": "2baf8318e2721c5e",
@@ -1691,7 +1708,8 @@
           "y": 1219
         }
       ],
-      "label": "Río Freda"
+      "label": "Río Freda",
+      "targetPage": "Río Freda"
     },
     {
       "id": "06ea1f1d98c28847",
@@ -1766,7 +1784,8 @@
           "y": 1004.5
         }
       ],
-      "label": "Río Valbra"
+      "label": "Río Valbra",
+      "targetPage": "Río Valbra"
     },
     {
       "id": "8dd6c1db93967e23",
@@ -1817,7 +1836,8 @@
           "y": 473
         }
       ],
-      "label": "Río Clodia"
+      "label": "Río Clodia",
+      "targetPage": "Río Clodia"
     },
     {
       "id": "49e79e4a2c450781",
@@ -1920,7 +1940,8 @@
           "y": 1562
         }
       ],
-      "label": "Río Cendero"
+      "label": "Río Cendero",
+      "targetPage": "Río Cendero"
     },
     {
       "id": "76b853dc7baf2d2e",

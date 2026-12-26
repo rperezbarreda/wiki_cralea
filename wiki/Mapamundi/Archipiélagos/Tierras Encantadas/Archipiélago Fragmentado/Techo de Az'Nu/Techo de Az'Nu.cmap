@@ -1,0 +1,128 @@
+{
+  "version": "1.0",
+  "title": "Mapa del Techo de Az'Nu",
+  "page": "Techo de Az'Nu",
+  "width": 1389,
+  "height": 1462,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "techo-de-az-nu_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "05c15609978e4221",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 28.8,
+          "y": 483.3
+        },
+        {
+          "x": 60.8,
+          "y": 531.3
+        },
+        {
+          "x": 92.8,
+          "y": 531.3
+        },
+        {
+          "x": 108.8,
+          "y": 387.3
+        },
+        {
+          "x": 204.8,
+          "y": 339.2
+        },
+        {
+          "x": 204.8,
+          "y": 195.2
+        },
+        {
+          "x": 252.8,
+          "y": 179.2
+        },
+        {
+          "x": 284.8,
+          "y": 227.2
+        },
+        {
+          "x": 332.8,
+          "y": 243.2
+        },
+        {
+          "x": 380.9,
+          "y": 195.2
+        },
+        {
+          "x": 364.9,
+          "y": 67.2
+        },
+        {
+          "x": 412.9,
+          "y": 51.2
+        },
+        {
+          "x": 438.5,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 483.3
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Morada de Eeli",
+      "targetPage": "Morada de Eeli"
+    },
+    {
+      "id": "e92ea45945994188",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 1245.0,
+          "y": 1171.4
+        },
+        {
+          "x": 1245.0,
+          "y": 1251.4
+        },
+        {
+          "x": 1277.0,
+          "y": 1283.4
+        },
+        {
+          "x": 1389.0,
+          "y": 1283.4
+        },
+        {
+          "x": 1389.0,
+          "y": 1075.4
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Paraje de Cereno",
+      "targetPage": "Paraje de Cereno"
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1126.1,
+    "y": 124.9,
+    "w": 43.4,
+    "h": 45.7
+  }
+}

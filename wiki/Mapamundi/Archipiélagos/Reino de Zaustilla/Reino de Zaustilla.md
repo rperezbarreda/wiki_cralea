@@ -19,6 +19,9 @@ fundación: "*por decidir*"
 lema: "*por decidir*"
 aliados: "*por decidir*"
 enemigos: "*por decidir*"
+unión personal: "*por decidir*"
+vasallo de: "*por decidir*"
+vasallos: "*por decidir*"
 layout:
   - type: header
     text: Gobierno

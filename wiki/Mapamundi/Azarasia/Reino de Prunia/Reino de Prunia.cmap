@@ -23,7 +23,8 @@
       "shape": "escudo",
       "size": "mediano",
       "image": "reino_prunia.webp",
-      "kind": "capital"
+      "kind": "capital",
+      "targetPage": "Torrelodosa"
     },
     {
       "id": "3887fcb456cdeecd",
@@ -32,7 +33,8 @@
       "label": "Brujamar",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Brujamar"
     },
     {
       "id": "0ea0a97cb53cfe06",
@@ -41,7 +43,8 @@
       "label": "Olaspuras",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Olaspuras"
     },
     {
       "id": "4e9decd152f8f2a1",
@@ -50,7 +53,8 @@
       "shape": "tipo",
       "size": "pequeno",
       "label": "Llanonegro",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Llanonegro"
     },
     {
       "id": "467dc9aaf970247e",
@@ -59,7 +63,8 @@
       "label": "Sangrorrisco",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Sangrorrisco"
     },
     {
       "id": "25f2f797cb08036d",
@@ -68,7 +73,8 @@
       "label": "Altoceniza",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Altoceniza"
     },
     {
       "id": "53f5803e5a7f99c1",
@@ -77,7 +83,8 @@
       "shape": "tipo",
       "size": "pequeno",
       "kind": "pueblo",
-      "label": "Brozalodo"
+      "label": "Brozalodo",
+      "targetPage": "Brozalodo"
     },
     {
       "id": "2b5a594ace3451cc",
@@ -86,7 +93,8 @@
       "label": "Runabrea",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "ruina"
+      "kind": "ruina",
+      "targetPage": "Runabrea"
     },
     {
       "id": "e14935e24b7c239e",
@@ -95,7 +103,8 @@
       "shape": "tipo",
       "size": "pequeno",
       "label": "Pasoaciago",
-      "kind": "pueblo"
+      "kind": "capital-provincial",
+      "targetPage": "Pasoaciago"
     },
     {
       "id": "01061f467882158f",
@@ -104,7 +113,8 @@
       "label": "Petrapura",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Petrapura"
     },
     {
       "id": "663807a0c25f7816",
@@ -113,7 +123,8 @@
       "label": "Pozovalor",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "templo"
+      "kind": "templo",
+      "targetPage": "Pozovalor"
     },
     {
       "id": "3e9aca7636063390",
@@ -122,7 +133,8 @@
       "label": "Simavoraz",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "ruina"
+      "kind": "ruina",
+      "targetPage": "Simavoraz"
     },
     {
       "id": "d5e750b77084a101",
@@ -131,7 +143,8 @@
       "label": "Cumbrehueso",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Cumbrehueso"
     },
     {
       "id": "e7f9977b3b76bce7",
@@ -140,7 +153,8 @@
       "label": "Bajoceleste",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Bajoceleste"
     },
     {
       "id": "6f1db0019fc4fa3c",
@@ -149,7 +163,8 @@
       "label": "Forjaceleste",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "templo"
+      "kind": "templo",
+      "targetPage": "Forjaceleste"
     },
     {
       "id": "43f9faa79bb839ca",
@@ -158,7 +173,8 @@
       "label": "Monteleña",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Monteleña"
     },
     {
       "id": "2fa977c666116ea6",
@@ -167,7 +183,8 @@
       "label": "Ambraversa",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Ambraversa"
     },
     {
       "id": "6896c9c501da922a",
@@ -176,7 +193,8 @@
       "label": "Gallovalle",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Gallovalle"
     },
     {
       "id": "69f629da5077de15",
@@ -185,7 +203,8 @@
       "shape": "tipo",
       "size": "pequeno",
       "label": "Flacobeso",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Flacobeso"
     },
     {
       "id": "a2ac4763ab011bf7",
@@ -194,7 +213,8 @@
       "label": "Vistaespejo",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Vistaespejo"
     },
     {
       "id": "3fd4bb7b67cc13e3",
@@ -203,7 +223,8 @@
       "label": "Brisaeterna",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "templo"
+      "kind": "templo",
+      "targetPage": "Brisaeterna"
     },
     {
       "id": "c0bb8e81c5c26fea",
@@ -212,7 +233,8 @@
       "label": "Puertosoñado",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Puertosoñado"
     },
     {
       "id": "a7bd9d6925358716",
@@ -221,7 +243,8 @@
       "label": "Fosalumbre",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "templo"
+      "kind": "templo",
+      "targetPage": "Fosalumbre"
     },
     {
       "id": "71c6ff0f32e26e1f",
@@ -230,7 +253,8 @@
       "label": "Villaespumosa",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Villaespumosa"
     },
     {
       "id": "ea850461f8375f52",
@@ -239,7 +263,8 @@
       "label": "Cuelgacuervos",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Cuelgacuervos"
     },
     {
       "id": "805a18758943a483",
@@ -248,7 +273,8 @@
       "shape": "tipo",
       "size": "pequeno",
       "label": "Pinzacharcos",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Pinzacharcos"
     },
     {
       "id": "45f27bcd237dca33",
@@ -257,7 +283,8 @@
       "label": "Vegasombría",
       "shape": "tipo",
       "size": "pequeno",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Vegasombría"
     },
     {
       "id": "7619bc0120f17b8c",
@@ -266,14 +293,16 @@
       "shape": "tipo",
       "size": "pequeno",
       "label": "Valdescalofrío",
-      "kind": "torre"
+      "kind": "torre",
+      "targetPage": "Valdescalofrío"
     },
     {
       "id": "08d642eed2f2d514",
       "x": 2480.1,
       "y": 1166.5,
       "label": "Pradotina",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Pradotina"
     }
   ],
   "shapes": [
@@ -741,7 +770,8 @@
       "color": "#421f93",
       "layerId": "base",
       "label": "Lago Ponzoña",
-      "kind": "lago"
+      "kind": "lago",
+      "targetPage": "Lago Ponzoña"
     },
     {
       "id": "eeda43accb8eb936",
@@ -2818,7 +2848,8 @@
       "color": "#f7d940",
       "layerId": "base",
       "label": "Cordillera de Los Filos",
-      "kind": "montana"
+      "kind": "montana",
+      "targetPage": "Cordillera de Los Filos"
     },
     {
       "id": "4890180520c95040",
@@ -3284,7 +3315,8 @@
       "color": "#2ecc71",
       "layerId": "base",
       "label": "Lago Valor",
-      "kind": "lago"
+      "kind": "lago",
+      "targetPage": "Lago Valor"
     },
     {
       "id": "7d8ca19ed26ed1d2",
@@ -3502,7 +3534,8 @@
       "color": "#157f2f",
       "layerId": "base",
       "label": "Bosque Augurio",
-      "kind": "bosque"
+      "kind": "bosque",
+      "targetPage": "Bosque Augurio"
     },
     {
       "id": "fecea7698ecd63ad",
@@ -4280,7 +4313,9 @@
       "color": "#631212",
       "layerId": "base",
       "label": "Ciénaga de Almas",
-      "kind": "pantano"
+      "kind": "provincia",
+      "targetPage": "Ciénaga de Almas",
+      "hideName": true
     },
     {
       "id": "3f374b5b893dbdec",
@@ -4478,7 +4513,8 @@
       "color": "#9a9998",
       "layerId": "base",
       "label": "Bosque Nubloso",
-      "kind": "bosque"
+      "kind": "bosque",
+      "targetPage": "Bosque Nubloso"
     },
     {
       "id": "8d74985f498b5c74",
@@ -4576,7 +4612,8 @@
       "color": "#5c0f30",
       "layerId": "base",
       "label": "Bosque Lumbre",
-      "kind": "bosque"
+      "kind": "bosque",
+      "targetPage": "Bosque Lumbre"
     },
     {
       "id": "a27ba8e324b4f82d",
@@ -4682,7 +4719,8 @@
       "color": "#166a24",
       "layerId": "base",
       "label": "Valle Musgoso",
-      "kind": "valle"
+      "kind": "valle",
+      "targetPage": "Valle Musgoso"
     }
   ],
   "lines": [
@@ -4788,7 +4826,8 @@
         }
       ],
       "label": "Río Valor",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Valor"
     },
     {
       "id": "98e923b23b6d36d4",
@@ -4947,16 +4986,37 @@
           "y": 946.1
         },
         {
-          "x": 996.7,
-          "y": 954.4
+          "x": 1014.2,
+          "y": 964
         },
         {
-          "x": 996.7,
-          "y": 963.7
+          "x": 998.1,
+          "y": 973.5
+        },
+        {
+          "x": 1008.1,
+          "y": 984.6
+        },
+        {
+          "x": 1012.5,
+          "y": 992.2
+        },
+        {
+          "x": 1010.6,
+          "y": 1002
+        },
+        {
+          "x": 1000.2,
+          "y": 1017.7
+        },
+        {
+          "x": 1004,
+          "y": 1041.9
         }
       ],
       "label": "Río Zarza",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Zarza"
     },
     {
       "id": "e781ff918600c8e1",
@@ -5200,15 +5260,28 @@
         }
       ],
       "label": "Río Iblis",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Iblis"
     },
     {
       "id": "8ce103e1b2215923",
       "kind": "rio",
       "points": [
         {
+          "x": 1498,
+          "y": 358.1
+        },
+        {
+          "x": 1525.1,
+          "y": 389.5
+        },
+        {
           "x": 1547.9,
           "y": 413.2
+        },
+        {
+          "x": 1563.8,
+          "y": 418.4
         },
         {
           "x": 1577.9,
@@ -5288,19 +5361,32 @@
         }
       ],
       "label": "Río Valeta",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Valeta"
     },
     {
       "id": "63ce966a07542c51",
       "kind": "rio",
       "points": [
         {
-          "x": 1583.7,
-          "y": 555.4
+          "x": 1512.4,
+          "y": 567.2
         },
         {
-          "x": 1579.1,
-          "y": 571.6
+          "x": 1534,
+          "y": 560.5
+        },
+        {
+          "x": 1544.3,
+          "y": 558.9
+        },
+        {
+          "x": 1553.7,
+          "y": 568.8
+        },
+        {
+          "x": 1568.4,
+          "y": 577.1
         },
         {
           "x": 1579.1,
@@ -5317,6 +5403,14 @@
         {
           "x": 1626.5,
           "y": 619
+        },
+        {
+          "x": 1621.3,
+          "y": 641.3
+        },
+        {
+          "x": 1629.4,
+          "y": 651.9
         },
         {
           "x": 1628.8,
@@ -5344,7 +5438,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Clavo"
+      "label": "Río Clavo",
+      "targetPage": "Río Clavo"
     },
     {
       "id": "6c36ca0c78528b50",
@@ -5412,7 +5507,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Palas"
+      "label": "Río Palas",
+      "targetPage": "Río Palas"
     },
     {
       "id": "f1993b95f313d5f6",
@@ -5465,10 +5561,19 @@
         {
           "x": 1397.5,
           "y": 709.8
+        },
+        {
+          "x": 1415,
+          "y": 694.1
+        },
+        {
+          "x": 1436.2,
+          "y": 667.3
         }
       ],
       "label": "Río Esna",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Esna"
     },
     {
       "id": "e1af5495f4ea0d3c",
@@ -5544,7 +5649,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Teria"
+      "label": "Río Teria",
+      "targetPage": "Río Teria"
     },
     {
       "id": "929d8fce3aa5c76c",
@@ -5624,7 +5730,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Aneda"
+      "label": "Río Aneda",
+      "targetPage": "Río Aneda"
     },
     {
       "id": "78fd63f80e02c003",
@@ -5720,7 +5827,8 @@
         }
       ],
       "label": "Río Ereda",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Ereda"
     },
     {
       "id": "f586cbfb9d8ea7fc",
@@ -5804,19 +5912,32 @@
         }
       ],
       "taper": false,
-      "label": "Río Ginto"
+      "label": "Río Ginto",
+      "targetPage": "Río Ginto"
     },
     {
       "id": "c32fea12db837b2c",
       "kind": "rio",
       "points": [
         {
-          "x": 277.6,
-          "y": 1498.4
+          "x": 232.7,
+          "y": 1604.4
         },
         {
-          "x": 275.2,
-          "y": 1491.7
+          "x": 271.5,
+          "y": 1581
+        },
+        {
+          "x": 283.8,
+          "y": 1547.1
+        },
+        {
+          "x": 274,
+          "y": 1524.4
+        },
+        {
+          "x": 277.6,
+          "y": 1498.4
         },
         {
           "x": 275.2,
@@ -5888,7 +6009,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Peste"
+      "label": "Río Peste",
+      "targetPage": "Río Peste"
     },
     {
       "id": "90cd0f69123c6229",
@@ -6008,7 +6130,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Negro"
+      "label": "Río Negro",
+      "targetPage": "Río Negro"
     },
     {
       "id": "1979aec76e53a72e",
@@ -6115,12 +6238,45 @@
           "y": 1368.5
         },
         {
-          "x": 521,
-          "y": 1371.4
+          "x": 514.9,
+          "y": 1425.8
+        },
+        {
+          "x": 533.2,
+          "y": 1428.3
+        },
+        {
+          "x": 546.9,
+          "y": 1436.2
+        },
+        {
+          "x": 550.8,
+          "y": 1444.6
+        },
+        {
+          "x": 550.4,
+          "y": 1465.2
+        },
+        {
+          "x": 541,
+          "y": 1488.9
+        },
+        {
+          "x": 562.6,
+          "y": 1521
+        },
+        {
+          "x": 589.8,
+          "y": 1521.4
+        },
+        {
+          "x": 615.2,
+          "y": 1503.1
         }
       ],
       "taper": false,
-      "label": "Río Debro"
+      "label": "Río Debro",
+      "targetPage": "Río Debro"
     },
     {
       "id": "9e1bcce3221920a8",
@@ -6184,7 +6340,8 @@
         }
       ],
       "label": "Río Linde",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Linde"
     },
     {
       "id": "ddb79e81dc3b4f48",
@@ -6252,7 +6409,8 @@
         }
       ],
       "label": "Río Tolgo",
-      "taper": false
+      "taper": false,
+      "targetPage": "Río Tolgo"
     },
     {
       "id": "206f7225d0d5eed0",
@@ -6332,7 +6490,8 @@
         }
       ],
       "taper": false,
-      "label": "Río Millo"
+      "label": "Río Millo",
+      "targetPage": "Río Millo"
     },
     {
       "id": "0fa4c36843a6937a",
@@ -11460,10 +11619,10 @@
   "labels": [
     {
       "id": "1ff62a6244a6356b",
-      "x": 1923.7,
-      "y": 746.9,
-      "label": "Bahía Ambar",
-      "font": "a-mano",
+      "x": 1919.9,
+      "y": 764.9,
+      "label": "BAHÍA AMBAR",
+      "font": "antigua",
       "fontSize": 39,
       "angle": 10
     },
@@ -11471,46 +11630,309 @@
       "id": "6c5c8d1f56e08236",
       "x": 2218.8,
       "y": 176.6,
-      "label": "Océano Trágico",
-      "font": "a-mano",
+      "label": "OCÉANO TRÁGICO",
+      "font": "antigua",
       "fontSize": 94,
       "angle": 15
     },
     {
       "id": "66b1dd5100ae1fb8",
-      "x": 1765,
-      "y": 1377.1,
-      "label": "Mar Espumoso",
-      "font": "a-mano",
+      "x": 1782.1,
+      "y": 1309.6,
+      "label": "MAR\nESPUMOSO",
+      "font": "antigua",
       "fontSize": 88,
       "angle": -10
     },
     {
       "id": "cbe8ec950ee3917a",
-      "x": 380.4,
-      "y": 478.7,
-      "label": "Mar de Flemas",
-      "font": "a-mano",
+      "x": 505.1,
+      "y": 423.7,
+      "label": "MAR DE FLEMAS",
+      "font": "antigua",
       "fontSize": 85,
       "angle": -35
     },
     {
-      "id": "bf4308f5e4e7db80",
-      "x": 408.4,
-      "y": 758.3,
-      "font": "a-mano",
-      "fontSize": 47,
-      "label": "Costa Espanto",
-      "angle": -35
+      "label": "COLUMNA CALCINADA",
+      "font": "antigua",
+      "fontSize": 56,
+      "color": "#f6e3c8",
+      "points": [
+        {
+          "x": 378.7,
+          "y": 1618
+        },
+        {
+          "x": 1076,
+          "y": 1036.2
+        }
+      ],
+      "italic": false,
+      "x": 727.4,
+      "y": 1336.2,
+      "replacesName": "Columna Calcinada",
+      "letterSpacing": 10
     },
     {
-      "id": "b0aa7209adc2cb4e",
-      "x": 1642.5,
-      "y": 1215.7,
-      "label": "Costa Fantasma",
-      "font": "a-mano",
-      "fontSize": 62,
-      "angle": -20
+      "label": "LAGO PONZOÑA",
+      "font": "antigua",
+      "fontSize": 31,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 342.3,
+          "y": 1273.2
+        },
+        {
+          "x": 418.1,
+          "y": 1205.5
+        },
+        {
+          "x": 490.6,
+          "y": 1134.8
+        },
+        {
+          "x": 560,
+          "y": 1060.9
+        },
+        {
+          "x": 626.1,
+          "y": 983.8
+        }
+      ],
+      "x": 490.6,
+      "y": 1134.8,
+      "replacesName": "Lago Ponzoña",
+      "letterSpacing": 8
+    },
+    {
+      "label": "Río Negro",
+      "font": "antigua",
+      "fontSize": 14,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 181.4,
+          "y": 1192.8
+        },
+        {
+          "x": 229.3,
+          "y": 1107.4
+        }
+      ],
+      "letterSpacing": 2,
+      "x": 205.4,
+      "y": 1150.1,
+      "replacesName": "Río Negro"
+    },
+    {
+      "label": "Río Peste",
+      "font": "antigua",
+      "fontSize": 19,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 268.1,
+          "y": 1393.9
+        },
+        {
+          "x": 266.2,
+          "y": 1348.1
+        },
+        {
+          "x": 304.1,
+          "y": 1302.8
+        },
+        {
+          "x": 305.5,
+          "y": 1301.3
+        }
+      ],
+      "letterSpacing": 2.4,
+      "x": 271.3,
+      "y": 1339,
+      "replacesName": "Río Peste"
+    },
+    {
+      "label": "Río Debro",
+      "font": "antigua",
+      "fontSize": 15,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 555.3,
+          "y": 1330.4
+        },
+        {
+          "x": 554.1,
+          "y": 1317
+        },
+        {
+          "x": 552.6,
+          "y": 1283.1
+        },
+        {
+          "x": 558.9,
+          "y": 1248.1
+        },
+        {
+          "x": 562.4,
+          "y": 1230.3
+        },
+        {
+          "x": 565.2,
+          "y": 1216.2
+        },
+        {
+          "x": 564.8,
+          "y": 1181.1
+        },
+        {
+          "x": 567.9,
+          "y": 1207.5
+        }
+      ],
+      "x": 560,
+      "y": 1242.5,
+      "replacesName": "Río Debro"
+    },
+    {
+      "label": "Río Linde",
+      "font": "antigua",
+      "fontSize": 14,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 537.6,
+          "y": 911.7
+        },
+        {
+          "x": 549.1,
+          "y": 925.1
+        },
+        {
+          "x": 570.7,
+          "y": 950
+        },
+        {
+          "x": 587.7,
+          "y": 975.2
+        }
+      ],
+      "x": 564.3,
+      "y": 942.2,
+      "replacesName": "Río Linde"
+    },
+    {
+      "label": "Río Valor",
+      "font": "antigua",
+      "fontSize": 22,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 689.9,
+          "y": 648.9
+        },
+        {
+          "x": 713.2,
+          "y": 641.5
+        },
+        {
+          "x": 739.1,
+          "y": 639.6
+        },
+        {
+          "x": 751.4,
+          "y": 643.9
+        },
+        {
+          "x": 766.2,
+          "y": 662.4
+        },
+        {
+          "x": 793.3,
+          "y": 687.6
+        },
+        {
+          "x": 810.5,
+          "y": 710.5
+        }
+      ],
+      "x": 759.3,
+      "y": 653.9,
+      "replacesName": "Río Valor"
+    },
+    {
+      "label": "Río Tolgo",
+      "font": "antigua",
+      "fontSize": 15,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 704.1,
+          "y": 957.9
+        },
+        {
+          "x": 791.2,
+          "y": 998.8
+        }
+      ],
+      "x": 747.7,
+      "y": 978.4,
+      "replacesName": "Río Tolgo"
+    },
+    {
+      "label": "LAGO\nVALOR",
+      "font": "antigua",
+      "fontSize": 43,
+      "color": "#d6ecff",
+      "points": [
+        {
+          "x": 951,
+          "y": 584.5
+        },
+        {
+          "x": 1032.5,
+          "y": 542.8
+        },
+        {
+          "x": 1113.7,
+          "y": 530.4
+        },
+        {
+          "x": 1194.8,
+          "y": 547.1
+        },
+        {
+          "x": 1275.6,
+          "y": 593.1
+        }
+      ],
+      "letterSpacing": 16,
+      "x": 1114.7,
+      "y": 530.4,
+      "replacesName": "Lago Valor"
+    },
+    {
+      "label": "Río Ginto",
+      "font": "antigua",
+      "fontSize": 26,
+      "color": "#cfe9ff",
+      "points": [
+        {
+          "x": 947,
+          "y": 297.4
+        },
+        {
+          "x": 1084.7,
+          "y": 399.7
+        }
+      ],
+      "letterSpacing": 2.2,
+      "x": 1015.9,
+      "y": 348.5,
+      "replacesName": "Río Ginto"
     }
   ],
   "scale": {
@@ -11522,12 +11944,19 @@
       "a caballo": 50
     }
   },
-  "compass": "arriba-izquierda",
+  "compass": {
+    "x": 353,
+    "y": 158
+  },
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
     "x": 331.1,
     "y": 235.1,
     "w": 348,
     "h": 202.2
-  }
+  },
+  "hiddenNames": [
+    "Cordillera de las Cumbres Calcinadas",
+    "Cumbre Iblis"
+  ]
 }

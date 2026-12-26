@@ -70,6 +70,10 @@
       linea-de-tiempo.py    los eventos y las eras
       calendario.py         lo marcado en el calendario de la portada
       diccionario.py        las palabras de las lenguas del mundo
+      lugares-de-los-mapas.py  una página para cada sitio, zona y río con
+                            nombre de los mapas de los países que aún no
+                            la tenga (en Lugares/<región>/<país>/); --probar
+                            enseña lo que haría
   2-imagenes/ ......... IMÁGENES
       traer-imagen.py       una imagen de tu ordenador, en WebP y a su
                             tamaño (--para mundo: a wiki/_imagenes/)
@@ -1038,6 +1042,228 @@
           camino al otro lado y para que EL IMÁN ENGANCHE A ELLOS (a sus
           puntos y a sus bordes). Un camino que se lleva con el imán hasta
           el del reino de al lado queda unido.
+        · LAS ZONAS DEL MAPAMUNDI (desde el 24-12-2026): mares, océanos,
+          bahías y golfos (clase nueva «bahia»), cordilleras y desiertos
+          dibujados en el mapamundi. En él no cuentan como regiones ni
+          países (niveles() se las salta): van con las zonas naturales
+          (casilla «zonas naturales», o la vista física), y sus nombres
+          salen a lo largo. Y en cada mapa regional situado por el que
+          pasan, recortadas a su imagen, más suaves (es-del-mundo) y con
+          su enlace (zonas_del_mundo, mundo_mapas.py), salvo si el mapa
+          ya tiene una zona que se llame igual. Las primeras se hicieron
+          solas a partir de la imagen del mapamundi (el agua, las bahías
+          por cierre morfológico de la tierra, los desiertos por el color
+          y las cordilleras siguiendo las que se ven dibujadas), con los
+          nombres que ya había escritos en los mapas regionales (Mar de
+          Flemas, Océano Trágico, Mar Espumoso, Bahía Ambar, Bahía de
+          Lágrimas) y, para las demás, uno provisional por el país de al
+          lado, para cambiarlo en el editor.
+        · LAS REGIONES DEL MAPAMUNDI, CON LAS FRONTERAS DE SUS PAÍSES
+          (24-12-2026): la forma de cada región (Azarasia, Partaria, los
+          archipiélagos…) es ahora la suma de las de sus países (los que
+          dicen «región: [[…]]» en su ficha), así que sus bordes son los
+          mismos puntos. Una región de islas queda en varios trozos con el
+          mismo nombre; en el mapa son la misma cosa (pintar: el mismo
+          número, una fila en la lista y el nombre en el trozo más grande).
+        · LAS VISTAS DEL MAPA (desde el 24-12-2026): arriba del panel de
+          capas, un desplegable «Ver el mapa» con vistas hechas (como sale
+          de siempre, con todo, político, físico, de rutas, solo la
+          imagen) que ponen las casillas de debajo, plegadas en
+          «personalizar»; tocar una casilla la deja en «personalizada».
+          Se recuerda por mapa (localStorage). prepararVistasDeMapa en
+          mundo-mapa.js.
+        · RENDIMIENTO DEL MAPAMUNDI: lo de dentro de los países (sitios,
+          caminos, ríos, puentes y zonas naturales de los mapas
+          regionales) va en un <template data-mapa-a-la-espera> detrás del
+          dibujo, cada cosa en su grupo, y mundo-mapa.js mete SOLO EL
+          GRUPO QUE PIDEN LAS CASILLAS (cargarLoQueHaceFaltaDeMapa: la
+          vista física mete los ríos y las zonas, no los pueblos ni los
+          caminos; la política, nada), o el del sitio que se busca: el
+          navegador no pinta ni mide lo demás. Además,
+          el zoom ya no vuelve a medir la ventana del mapa a cada paso,
+          la lista de debajo del mapa lleva content-visibility: auto y
+          teclado-scroll.js no mide lo de dentro de los SVG. Medido con
+          el procesador 4 veces más lento: carga de 4,1 a 3,5 s y el zoom
+          un 20-25 % más rápido.
+        · LO DEL VECINO, APAGADO ENTERO: además de sus sitios, caminos,
+          ríos y zonas, los nombres de sus zonas y los puentes de sus
+          caminos llevan es-del-vecino. Y los puentes se apagan con la
+          casilla de los caminos también de cerca en el mapamundi.
+        · LAS PROVINCIAS Y SUS CAPITALES (desde el 24-12-2026). En el
+          mapa de un país, una zona «Provincia o comarca» es una provincia
+          y el sitio «Capital de provincia» (capital-provincial, ✦ en un
+          escudo dorado) que cae dentro, su capital (en el editor, al
+          elegir la provincia: «Su capital»). En la web, la provincia
+          dice su capital al pasar por encima; los sitios de dentro llevan
+          la provincia en «ubicación», delante del país, así que las migas
+          son Reino › Provincia › Sitio (generar-mundo.py sube por la
+          «ubicación» de lo que no es una región) y la página de la
+          provincia enseña sus lugares; la de la provincia lleva
+          «capital: [[…]]». Lo hacen la app al guardar el mapa y
+          1-publicar/lugares-de-los-mapas.py. En las listas de lugares,
+          «Capitales de provincia» va detrás de «Capital» (la clase la
+          manda el mapa, aunque la ficha diga «Ciudad»).
+        · VASALLOS Y UNIONES PERSONALES (25-12-2026). Campos nuevos en la
+          ficha de los países (y en la plantilla «03 País»): «unión
+          personal», «vasallo de» y «vasallos» ([[…]]). Salen en
+          «Relaciones» de cada página (mundo_piezas.relaciones: «Unión
+          personal con», «Vasallo de», «Vasallos»), en el diagrama de
+          relaciones (a puntos la unión; a trazos largos y con flecha
+          hacia el señor el vasallaje) y en el modo diplomacia del mapa.
+        · EL GLOBO DE UN PAÍS, SOLO BANDERA Y NOMBRE (25-12-2026).
+        · EL PAÍS EN EL MAPA DE SITUACIÓN DE UN LUGAR (25-12-2026): en el
+          de un lago o un bosque de un mapa regional, el país del mapa se
+          puede pulsar (pais_del_mapa en generar-mundo.py: su forma sale
+          del mapamundi, llevada a las medidas del mapa regional, y va la
+          primera en «vecinos», debajo de los de verdad).
+        · LOS LUGARES POR CARPETAS (25-12-2026): la ventana «lugares» de la
+          portada va como las carpetas (continente › país) y, dentro, por
+          lo que es cada lugar (lugaresPorCarpetasMundo en mundo.js).
+        · LOS NOMBRES DE FUERA Y LOS TEXTOS EN VARIAS LÍNEAS (25-12-2026).
+          En un mapa regional, los nombres de las zonas del mapamundi o de
+          los vecinos que asoman llevan las letras menos separadas
+          (SEPARACION_DE_FUERA, 0,15 veces su tamaño). Un mapa puede
+          quitar nombres de fuera con "hiddenNames" (lo pone el editor).
+          Los nombres automáticos van en dos líneas si así salen bastante
+          más grandes («Estrecho de» / «Nahuatzal»): "lineas" en
+          _nombre_de_zona, y _texto_de_nombre escribe una <text> por línea
+          con su dy. Los textos de los mapas ("labels") pueden llevar
+          saltos de línea: _lineas_de_texto (rectos, con <tspan>; sobre una
+          curva, una <text> por línea con dy). Un texto que LLEVA el nombre
+          de una zona (aunque diga algo más) quita el automático.
+        · LA ROSA DONDE SE QUIERA Y LOS TEXTOS QUE SUSTITUYEN (25-12-2026).
+          "compass" puede ser {"x": …, "y": …} (el centro de la rosa) además
+          de una esquina: _rosa_valida y _rosa. Un texto con "replacesName"
+          (lo pone el editor al colocar un nombre a mano) quita ese nombre
+          automático aunque diga otra cosa ("sustituye" en _texto).
+        · ISLA DE SEREVLA Y DOMINIO DE DRUL (25-12-2026): los dos islotes sin
+          nombre del norte, junto a las Ruinas de Nereth, son países de las
+          Tierras Encantadas (añadidos como trozos de esa región), con su
+          página, su bandera y su mapa regional. Ya no queda ninguna
+          forma de país sin nombre en el mapamundi.
+        · HORDA DE RUL (25-12-2026): el país sin nombre del sur de Partaria
+          es ahora la Horda de Rul, con su página, su bandera
+          (horda_de_rul.webp) y su mapa regional.
+        · MODOS CON DATOS, FICHA Y DIPLOMACIA (25-12-2026). generar-mundo.py
+          pone a cada país del mapa su ficha en data-mapa-ficha
+          (con_fichas_en_el_mapa: gobierno, gobernante, capital, religión,
+          población, pueblos, lenguas, región, aliados y enemigos de su
+          página; lo «por decidir» no). En la web: el globo de al pasar el
+          ratón la enseña; los modos región, gobierno, religión y pueblos
+          pintan cada país del color de su valor, con leyenda; el de
+          diplomacia, al pasar por un país, sus aliados en verde y sus
+          enemigos en rojo (en los dos sentidos). ponerDatosDeMapa y
+          prepararDiplomaciaDeMapa en mundo-mapa.js; los colores,
+          --mapa-dato-* en mundo-mapa.css. Los modos son botones
+          cuadrados con su dibujo; el nombre del que se ve, al lado.
+          Paneles, buscador, pastillas y globo con marcos de oro (al final
+          de mundo-mapa.css).
+        · BOSQUES, LAGOS Y MONTAÑAS EN LOS MAPAS NUEVOS (25-12-2026). Los 99
+          mapas regionales nuevos llevan, como zonas sin nombre, los lagos
+          (azul dentro de la tierra), los bosques (donde se juntan los
+          arbolitos dibujados) y las montañas (donde hay muchas rayas
+          largas) que se ven en la imagen del mapamundi, recortados a su
+          país. Se les pone nombre en el editor.
+        · UN MAPA PARA CADA PAÍS (25-12-2026). Los 99 países que no tenían
+          mapa regional lo tienen ya, vacío (sin sitios, ríos ni caminos):
+          <País>.cmap junto a su página, con "world" (su sitio en el
+          mapamundi), la imagen recortada del mapamundi con el país claro,
+          lo de alrededor oscurecido y su contorno en amarillo
+          (wiki/_imagenes/mapas/<país>_mapa.webp, ampliada con
+          Real-ESRGAN: 8 px por unidad, 16 o 32 en los pequeños) y las
+          zonas de los países vecinos (kind "vecino", recortadas al
+          encuadre, con su página).
+        · VISTAS Y PESTAÑAS EN EL MAPA (desde el 25-12-2026). Las vistas
+          (de siempre, político, físico, rutas, todo, solo la imagen) son
+          los MODOS DEL MAPA, como en Europa Universalis: una tira
+          enmarcada de botones cuadrados abajo, en el centro del mapa
+          (.mapa-modos; en pantalla estrecha, debajo del mapa). Antes, un
+          desplegable dentro de «capas». El panel «capas» va por
+          pestañas: político, físico, rutas, sitios (y «más» si sobra
+          algo); repartirCapasEnPestanas y pestanaDeCasilla en
+          mundo-mapa.js deciden dónde va cada casilla (y cada clase de
+          zona: data-mapa-zona-grupo). Tocar una casilla deja los botones
+          sin pulsar («a tu manera»). Se recuerdan la vista y la pestaña
+          por mapa.
+        · LAS IMÁGENES DE LOS MAPAS REGIONALES, REHECHAS (25-12-2026): los
+          recortes del mapamundi de wiki/_imagenes/mapas/ (el país en
+          amarillo, lo de alrededor oscurecido, las fronteras en gris)
+          se rehicieron con las fronteras nuevas, con el MISMO encuadre y
+          tamaño (lo puesto encima sigue en su sitio), ampliados con
+          Real-ESRGAN (realesrgan-x4plus-anime).
+        · ESTRECHOS Y CANALES (desde el 25-12-2026). Nueva clase de zona
+          "estrecho" (estrecho o canal): como el mar y las bahías, no se
+          cruza a pie, lleva olas y sus páginas van con los mares. Está en
+          TIPOS_DE_ZONA, ZONAS_QUE_PASAN, ZONAS_CON_NOMBRE y
+          DIFICULTAD_DE_ZONA (mundo_mapas.py), en mundo-mapa.js
+          (CLASES_DE_ZONA_DE_MAPA, ZONAS_NATURALES_DE_MAPA), en el CSS de
+          mundo-mapa.css y en lugares-de-los-mapas.py. Las zonas de agua del
+          mapamundi (mares, bahías, golfos, ensenadas, estrechos y canales)
+          se rehicieron con las costas nuevas: sin solapes entre ellas ni
+          con la tierra, y sin agua sin zona. «Canal» cuando el paso queda
+          entre tierras de un mismo país; «Estrecho», entre dos.
+        · LAS FRONTERAS PINTADAS (desde el 25-12-2026).
+          2-imagenes/fronteras-a-regiones.py rehace los países de un .cmap
+          a partir de una imagen del mapa con sus fronteras y costas
+          pintadas de blanco: cada trozo cerrado, con el país que más
+          tenía de él; sin huecos ni solapes (la topología se guarda al
+          simplificar); las regiones grandes, la unión de los países de
+          su carpeta. Deja el .cmap de antes en .cmap.antes. Hace falta
+          numpy, scipy, opencv-python, rasterio, shapely, topojson y
+          geopandas.
+        · CONTINENTES, PROVINCIAS Y MARCAS EN LA WEB (desde el 25-12-2026).
+          En el mapamundi, «ver» tiene países / continentes / países y
+          continentes; «provincias» (apagadas de salida en el mapamundi) y
+          «marcas de las zonas» (las tramas de olas, árboles…: apagadas
+          de salida en todos). prepararTramasYProvincias en mundo-mapa.js:
+          las clases con-tramas y con-provincias en el <svg>.
+        · LOS SITIOS EN EL MAPA DE SITUACIÓN (desde el 24-12-2026). En
+          la grande de una provincia, una isla o una comarca de un mapa
+          regional salen encima sus ciudades y pueblos, con su nombre (los
+          más importantes primero; el que no cabe, solo el punto).
+          _poner_sitios en mundo_situacion.py, con una letra del sistema
+          que tenga tildes (LETRAS_DEL_SISTEMA). Al cambiar ese archivo se
+          rehacen todos los mapas de situación la próxima vez.
+        · ZONAS CON TROZOS (desde el 24-12-2026). Una región del .cmap
+          puede tener, además de "points", "parts": [[{x, y}…], …], los
+          demás trozos de la misma zona (unas islas). _formas en
+          mundo_mapas.py hace una forma por trozo, con el mismo nombre,
+          enlace y clase (en el mapa son un solo sitio, como dos formas
+          que se llaman igual), y el nombre escrito va en la más grande.
+          Las provincias con trozos: una fila por trozo en
+          provincias_de (1-publicar/lugares-de-los-mapas.py).
+        · LAS RUTAS, CON LO QUE SE TARDA (desde el 24-12-2026). La ruta
+          es la MÁS RÁPIDA, no la más corta: por un camino principal, una
+          ruta de viaje o el mar, lo normal (×1); por un sendero, algo
+          más (×1,3); campo a través, el doble (×2); y dentro de un
+          bosque, un monte, un pantano… lo que cueste cada uno («Viajar
+          por aquí» en el editor, "travelFactor" en el .cmap; si no, lo de
+          su clase: DIFICULTAD_DE_ZONA en mundo_mapas.py). Un lago o el
+          mar no se cruzan a pie (sale un aviso). La red lleva la clase de
+          cada tramo ("t" en data-mapa-red) y el SVG las zonas que cuesta
+          cruzar (data-mapa-terreno, _terreno). Los días: lo que costaría
+          ir por camino, entre lo que se anda al día de la escala.
+          En el panel «Ruta» hay dos maneras: la más rápida de un sitio a
+          otro, o «dibujarla yo», parada a parada (pulsando en el mapa o
+          escribiendo un sitio), cada tramo por los caminos o campo a
+          través, con lo de cada tramo y el total.
+        · LA ESCALA, DE UN MAPA A LOS DEMÁS: un mapa situado sin escala la
+          saca de otro situado que la tenga (escalas_de_los_vecinos): con
+          ponerla en uno, se miden distancias y días en todos.
+        · PULSAR UN PAÍS LLEVA A SU MAPA: en el mapamundi, y un país
+          vecino en el mapa de otro, si el país tiene mapa (uno con su
+          página en "page"), el dibujo lleva a ese mapa; su página sigue
+          en la lista de debajo del mapa.
+        · LAS ZONAS DE LA NATURALEZA DEL VECINO (desde el 24-12-2026): un
+          lago, bosque, monte, desierto, pantano, valle o mar con nombre
+          de un mapa vecino que asoma por la imagen de otro sale también
+          en ese otro, recortado a su borde, apagado como lo demás del
+          vecino y con su enlace: se pulsa (el lago Clodia al sur de
+          Burcrelle). No si este mapa ya tiene una zona con ese nombre, ni
+          si se llama como un país con mapa (sería un país mal marcado).
+          En el editor, con «Los mapas vecinos», salen a trazos con su
+          nombre y el imán engancha a sus orillas. (poner_vecinos y
+          _recortar_zona, mundo_mapas.py; vecinosDe, mapas-puente.js.)
         · EN EL MAPAMUNDI, LOS CAMINOS ENGANCHADOS SON UNO: la red de
           caminos junta las puntas que se tocan, así que «ruta» va de una
           ciudad de un reino a una de otro por los caminos de los dos.

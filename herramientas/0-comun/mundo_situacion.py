@@ -19,6 +19,15 @@
 #         miniatura de las regiones en la portada de la wiki («Busca una
 #         región»); solo de las regiones, no de cada país
 #
+# Con LOS SITIOS DE DENTRO encima (desde el 24-12-2026): en la ficha de
+# una provincia, una isla o una comarca de un mapa regional, sus ciudades y
+# pueblos con su nombre (los más importantes primero; si no caben, solo el
+# punto). En el mapamundi no hay sitios, así que los países salen igual.
+#
+# Los países vecinos de los mapas de los reinos (shapes de clase «vecino»)
+# no cuentan: son el trozo que asoma por el borde. Los bosques, montañas,
+# lagos… van aparte, en situacion/lugares/.
+#
 # Solo se rehace lo que haga falta: si la imagen ya está y es más nueva que
 # el .cmap, que la imagen de fondo y que este archivo, se deja. Cambiar
 # cómo se dibuja (aquí abajo) los rehace todos la próxima vez.
@@ -71,13 +80,46 @@ def encuadre(poligonos, ancho_mapa, alto_mapa):
     return ax, ay, ax + cw, ay + ch
 
 
+# El orden de los sitios (los primeros, con nombre seguro) y el tamaño de
+# su punto, en píxeles a 640 de ancho.
+IMPORTANCIA = {"capital": (0, 5.5), "capital-provincial": (1, 4.8), "ciudad": (2, 4.2), "fortaleza": (3, 3.8),
+               "castillo": (3, 3.8), "puerto": (3, 3.8), "pueblo": (4, 3.2), "aldea": (5, 2.8)}
+LETRA = 13                       # el nombre de los sitios, a 640 de ancho
+
+
+# La letra de los nombres: una del sistema que tenga tildes (la de serie
+# de Pillow no las tiene), en negrita si hay. Windows las busca solo por el
+# nombre del archivo.
+LETRAS_DEL_SISTEMA = ("segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf",
+                      "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                      "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+                      "segoeui.ttf", "arial.ttf", "DejaVuSans.ttf")
+
+
+def _letra(tam):
+    try:
+        from PIL import ImageFont
+    except ImportError:
+        return None
+    for nombre in LETRAS_DEL_SISTEMA:
+        try:
+            return ImageFont.truetype(nombre, tam)
+        except OSError:
+            continue
+    try:
+        return ImageFont.load_default(size=tam)
+    except (TypeError, OSError):
+        return None
+
+
 def dibujar(fondo, ancho_mapa, alto_mapa, poligonos, vecinos, destino,
-            tamano=(ANCHO, ALTO), calidad=CALIDAD):
+            tamano=(ANCHO, ALTO), calidad=CALIDAD, sitios=()):
     """Escribe el mapa de situación en destino. fondo es la imagen del mapa
     ya abierta (RGB); poligonos, los de la forma a resaltar; vecinos, los
     de las demás formas, para las fronteras finas. tamano, para la
     miniatura (PEQUE): las rayas no encogen por debajo de lo que miden a
-    640, o en pequeño el contorno amarillo se perdería."""
+    640, o en pequeño el contorno amarillo se perdería. sitios: los de
+    dentro, [(x, y, nombre, tipo)], para ponerlos encima."""
     ANCHO, ALTO = tamano
     GROSOR = max(1, ANCHO / 640)     # las rayas se pensaron a 640 de ancho
     x0, y0, x1, y1 = encuadre(poligonos, ancho_mapa, alto_mapa)
@@ -120,10 +162,50 @@ def dibujar(fondo, ancho_mapa, alto_mapa, poligonos, vecinos, destino,
         r = max(lado / 2 + 18 * GROSOR * SUPER, 34 * GROSOR * SUPER)
         raya.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(0, 0, 0, 200), width=g(6))
         raya.ellipse((cx - r, cy - r, cx + r, cy + r), outline=AMARILLO, width=g(3))
+    _poner_sitios(raya, sitios, a_pixel, GROSOR, W, H)
     lienzo = Image.alpha_composite(lienzo, capa).convert("RGB")
     lienzo = lienzo.resize((ANCHO, ALTO), Image.LANCZOS)
     destino.parent.mkdir(parents=True, exist_ok=True)
     lienzo.save(destino, "WEBP", quality=calidad, method=6)
+
+
+def _poner_sitios(raya, sitios, a_pixel, grosor, W, H):
+    """Los sitios de dentro: un punto blanco con borde oscuro (más grande
+    cuanto más importante) y su nombre al lado, con un trazo oscuro
+    alrededor para que se lea sobre cualquier fondo. Un nombre que pisaría
+    a otro ya puesto no se escribe (el punto sí)."""
+    if not sitios:
+        return
+    letra = _letra(max(10, round(LETRA * grosor * SUPER)))
+    puestos = []
+    orden = sorted(sitios, key=lambda s: IMPORTANCIA.get(s[3], (6, 3))[0])
+    for x, y, nombre, tipo in orden:
+        px, py = a_pixel((x, y))
+        if not (0 <= px <= W and 0 <= py <= H):
+            continue
+        r = IMPORTANCIA.get(tipo, (6, 3))[1] * grosor * SUPER
+        raya.ellipse((px - r - 2 * SUPER, py - r - 2 * SUPER, px + r + 2 * SUPER, py + r + 2 * SUPER), fill=(20, 12, 28, 230))
+        raya.ellipse((px - r, py - r, px + r, py + r), fill=(255, 255, 255, 255))
+        if not nombre or letra is None:
+            continue
+        # A la derecha del punto; si se sale o pisa otro nombre, a la
+        # izquierda, encima o debajo.
+        hueco = r + 4 * SUPER
+        caja = None
+        for sitio, ancla in (((px + hueco, py), "lm"), ((px - hueco, py), "rm"),
+                             ((px, py - hueco), "mb"), ((px, py + hueco), "mt")):
+            prueba = raya.textbbox(sitio, nombre, font=letra, anchor=ancla, stroke_width=3 * SUPER)
+            if prueba[0] < 0 or prueba[2] > W or prueba[1] < 0 or prueba[3] > H:
+                continue
+            if any(not (prueba[2] < o[0] or o[2] < prueba[0] or prueba[3] < o[1] or o[3] < prueba[1]) for o in puestos):
+                continue
+            caja = prueba
+            break
+        if caja is None:
+            continue
+        puestos.append(caja)
+        raya.text(sitio, nombre, font=letra, anchor=ancla, fill=(255, 250, 235, 255),
+                  stroke_width=3 * SUPER, stroke_fill=(20, 12, 28, 235))
 
 
 def al_dia(destino, fuentes):

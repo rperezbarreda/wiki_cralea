@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Popalola",
+  "page": "Popalola",
+  "width": 944,
+  "height": 998,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "popalola_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1001.0,
+    "y": 773.4,
+    "w": 29.5,
+    "h": 31.2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Ahíu",
+  "page": "Ahíu",
+  "width": 1165,
+  "height": 1053,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "ahiu_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 920.5,
+    "y": 786.8,
+    "w": 36.4,
+    "h": 32.9
+  }
+}

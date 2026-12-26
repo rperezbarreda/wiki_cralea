@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "title": "Mapa de las Ruinas de Thalvyr",
+  "page": "Ruinas de Thalvyr",
+  "width": 573,
+  "height": 442,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "ruinas-de-thalvyr_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "5c75343a232243c1",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 342.5,
+          "y": 364.9
+        },
+        {
+          "x": 246.5,
+          "y": 364.9
+        },
+        {
+          "x": 150.5,
+          "y": 428.9
+        },
+        {
+          "x": 102.4,
+          "y": 428.9
+        },
+        {
+          "x": 70.4,
+          "y": 380.9
+        },
+        {
+          "x": 38.4,
+          "y": 380.9
+        },
+        {
+          "x": 0.0,
+          "y": 432.2
+        },
+        {
+          "x": 0.0,
+          "y": 441.8
+        },
+        {
+          "x": 352.1,
+          "y": 441.8
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Paraje de Cereno",
+      "targetPage": "Paraje de Cereno"
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1219.3,
+    "y": 145.6,
+    "w": 17.9,
+    "h": 13.8
+  }
+}

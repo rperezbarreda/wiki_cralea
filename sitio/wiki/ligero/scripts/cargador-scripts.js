@@ -4,7 +4,7 @@
 (function versionesDeArchivos() {
     const VERSIONES = {
         "/wiki/fragmentos/ajustes.html": "1a94f589",
-        "/wiki/fragmentos/menu-wiki.html": "5ab40309",
+        "/wiki/fragmentos/menu-wiki.html": "84e9ce3c",
     };
     window.conVersion = function (ruta) {
         const version = VERSIONES[ruta];

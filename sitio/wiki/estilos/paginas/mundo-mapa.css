@@ -493,6 +493,8 @@ html:not(.js) .mapa-ayuda {
 .mapa-lineas.es-apagada,
 .mapa-linea-sitio.es-apagada,
 .mapa-textos.es-apagada,
+.mapa-nombres-naturales.es-apagada,
+.mapa-zonas-regionales.es-apagada,
 .mapa-pin-nombre.es-apagada {
     display: none;
 }
@@ -658,6 +660,10 @@ html:not(.js) .mapa-ayuda {
     fill: #f5ce6c;
 }
 
+.mapa-pin.es-capital-provincial .mapa-pin-bola {
+    fill: #f0b860;
+}
+
 .mapa-pin.es-ciudad .mapa-pin-bola {
     fill: #f4f1f7;
 }
@@ -821,6 +827,362 @@ html:not(.js) .mapa-ayuda {
     margin: 0 0 10px;
 }
 
+/* LOS MODOS DEL MAPA (político, físico, rutas…), como en un juego de
+   estrategia: una tira enmarcada de botones cuadrados, abajo y en el
+   centro del mapa; el del modo que se ve, pulsado (en oro). */
+.mapa-modos {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    z-index: 5;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    padding: 5px;
+    border: 2px solid var(--yellow);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
+    max-width: calc(100% - 150px);
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: translateX(-50%);
+}
+
+.mapa-modo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 2px;
+    border: 1px solid var(--mapa-ui-borde);
+    border-radius: 4px;
+    background: var(--purple);
+    color: var(--white);
+    font-family: var(--fuente-mono);
+    cursor: pointer;
+}
+
+.mapa-modo-icono {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+/* El nombre, para el lector de pantalla: a la vista va el del modo que se
+   ve, en .mapa-modos-estado. */
+.mapa-modo-nombre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.mapa-modo:hover {
+    background: var(--purple-lighter);
+}
+
+.mapa-modo:focus-visible,
+.mapa-pestana:focus-visible,
+.mapa-zonas-sueltas > summary:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.mapa-modo[aria-pressed="true"] {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--yellow-contrast);
+    box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+.mapa-modos-estado {
+    align-self: center;
+    min-width: 6.5rem;
+    padding: 0 6px;
+    text-align: center;
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+
+
+/* En la pantalla ancha, en la casilla del mapa de la rejilla (abajo, en el
+   centro); en la estrecha, debajo del mapa, en su sitio. */
+.mapa-caja.es-atracada > .mapa-modos {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    align-self: end;
+    justify-self: center;
+    left: auto;
+    bottom: auto;
+    margin-bottom: 14px;
+    transform: none;
+}
+
+.mapa-caja.es-estrecha > .mapa-modos {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0 10px 10px;
+    transform: none;
+}
+
+/* LOS MODOS CON DATOS (región, gobierno, religión, pueblos, diplomacia):
+   los colores de cada valor, fijos como los del dibujo del mapa (van
+   encima de él y no cambian con el tema), y la leyenda encima de la
+   tira. mundo-mapa.js pone con-datos en el <svg>, data-mapa-dato en cada
+   país y, en los valores con número, --mapa-dato. */
+.mapa-caja {
+    --mapa-dato-1: #d64541;
+    --mapa-dato-2: #3a7bd5;
+    --mapa-dato-3: #3fa34d;
+    --mapa-dato-4: #e2a22b;
+    --mapa-dato-5: #8e5bc4;
+    --mapa-dato-6: #1fa6a0;
+    --mapa-dato-7: #d9688f;
+    --mapa-dato-8: #8a6a3d;
+    --mapa-dato-9: #6f8f2e;
+    --mapa-dato-10: #5a6fa8;
+    --mapa-dato-otros: #9a9aa0;
+    --mapa-dato-sin: #6d6a72;
+    --mapa-dato-yo: #f2c230;
+    --mapa-dato-aliado: #3fae4f;
+    --mapa-dato-enemigo: #d33b35;
+    --mapa-dato-nada: #6d6a72;
+    --mapa-dato-union: #2bb3c0;
+    --mapa-dato-vasallo: #9b6bd6;
+    --mapa-dato-senor: #e07b2e;
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato] path:not(.mapa-trama) {
+    fill: var(--mapa-dato, var(--mapa-dato-otros));
+    fill-opacity: 0.82;
+    stroke: var(--mapa-ui-borde);
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="otros"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-otros);
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="sin"] path:not(.mapa-trama),
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="nada"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-sin);
+    fill-opacity: 0.55;
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="yo"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-yo);
+    fill-opacity: 0.9;
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="aliado"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-aliado);
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="enemigo"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-enemigo);
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="union"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-union);
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="vasallo"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-vasallo);
+}
+
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="senor"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-senor);
+}
+
+.mapa-modos-raya {
+    width: 2px;
+    margin: 4px 2px;
+    background: var(--mapa-ui-borde);
+}
+
+.mapa-datos-leyenda {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    min-width: 12rem;
+    max-width: 20rem;
+    max-height: 18rem;
+    overflow-y: auto;
+    padding: 8px 12px;
+    border: 2px solid var(--yellow);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--white);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
+    font-size: 0.875rem;
+}
+
+.mapa-datos-leyenda[hidden] {
+    display: none;
+}
+
+.mapa-datos-titulo {
+    margin: 0 0 4px;
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+}
+
+.mapa-datos-fila,
+.mapa-datos-ayuda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0;
+}
+
+.mapa-datos-muestra {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--mapa-ui-borde);
+    background: var(--mapa-dato, var(--mapa-dato-otros));
+}
+
+.mapa-datos-muestra[data-mapa-dato="sin"] {
+    background: repeating-linear-gradient(45deg, var(--mapa-dato-sin) 0 3px, var(--surface) 3px 6px);
+}
+
+.mapa-datos-muestra[data-mapa-dato="otros"] {
+    background: var(--mapa-dato-otros);
+}
+
+.mapa-datos-muestra[data-mapa-dato="yo"] {
+    background: var(--mapa-dato-yo);
+}
+
+.mapa-datos-muestra[data-mapa-dato="aliado"] {
+    background: var(--mapa-dato-aliado);
+}
+
+.mapa-datos-muestra[data-mapa-dato="enemigo"] {
+    background: var(--mapa-dato-enemigo);
+}
+
+.mapa-datos-muestra[data-mapa-dato="union"] {
+    background: var(--mapa-dato-union);
+}
+
+.mapa-datos-muestra[data-mapa-dato="vasallo"] {
+    background: var(--mapa-dato-vasallo);
+}
+
+.mapa-datos-muestra[data-mapa-dato="senor"] {
+    background: var(--mapa-dato-senor);
+}
+
+/* LAS PESTAÑAS DEL PANEL DE CAPAS: político, físico, rutas, sitios. */
+.mapa-pestanas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 0 0 10px;
+    border-bottom: 2px solid var(--mapa-ui-borde);
+}
+
+.mapa-pestanas-lista[hidden],
+.mapa-pestana-hoja[hidden] {
+    display: none;
+}
+
+.mapa-pestana {
+    min-height: 40px;
+    margin-bottom: -2px;
+    padding: 0 6px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.mapa-pestana[aria-selected="true"] {
+    border-bottom-color: var(--yellow);
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.mapa-pestana-grupo,
+.mapa-capas-niveles {
+    margin: 0 0 12px;
+}
+
+.mapa-pestana-grupo > .mapa-capas-titulo {
+    margin: 0 0 4px;
+}
+
+.mapa-pestana-grupo > .mapa-capa-casilla {
+    display: flex;
+}
+
+.mapa-zonas-sueltas {
+    margin: 0 0 0 22px;
+}
+
+.mapa-zonas-sueltas > summary {
+    min-height: 32px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+/* Las dos maneras de hacer la ruta y la clase de los tramos nuevos. */
+.mapa-ruta-modos {
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+}
+
+.mapa-ruta-modos legend {
+    padding: 0;
+    font-weight: 700;
+}
+
+.mapa-ruta-modos .mapa-capa-casilla {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+}
+
+/* Los tramos de la ruta propia: lo de cada uno y su botón para cambiarlo
+   de por los caminos a campo a través. */
+.mapa-ruta-tramos {
+    margin: 0;
+    padding: 0 0 0 22px;
+}
+
+.mapa-ruta-tramos:empty {
+    display: none;
+}
+
+.mapa-ruta-tramos li {
+    margin: 0 0 10px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.mapa-ruta-tramos .mapa-boton {
+    margin-top: 4px;
+}
+
 .mapa-ruta-salida {
     margin: 0 0 8px;
     font-size: 0.9375rem;
@@ -890,6 +1252,10 @@ path.mapa-ruta-campo {
 
 .mapa-emblema.es-capital .mapa-emblema-fondo {
     fill: #f5ce6c;
+}
+
+.mapa-emblema.es-capital-provincial .mapa-emblema-fondo {
+    fill: #f0b860;
 }
 
 .mapa-emblema.es-ciudad .mapa-emblema-fondo {
@@ -1033,9 +1399,26 @@ path.mapa-ruta-campo {
 
 .mapa-forma.es-zona-lago path:not(.mapa-trama),
 .mapa-forma.es-zona-mar path:not(.mapa-trama),
+.mapa-forma.es-zona-bahia path:not(.mapa-trama),
+.mapa-forma.es-zona-estrecho path:not(.mapa-trama),
 .mapa-dibujo.es-zona-lago,
-.mapa-dibujo.es-zona-mar {
+.mapa-dibujo.es-zona-mar,
+.mapa-dibujo.es-zona-bahia,
+.mapa-dibujo.es-zona-estrecho {
     fill-opacity: 0.42;
+}
+
+/* LAS ZONAS DEL MAPAMUNDI EN UN MAPA REGIONAL (un mar, una cordillera:
+   zonas_del_mundo en mundo_mapas.py): el dibujo del mapamundi es más
+   basto que el del mapa, así que más suaves, sin borde. Se pulsan y dicen
+   su nombre igual. */
+.mapa-svg .mapa-forma.es-del-mundo path:not(.mapa-trama) {
+    fill-opacity: 0.16;
+    stroke: none;
+}
+
+.mapa-svg .mapa-forma.es-del-mundo .mapa-trama {
+    opacity: 0.5;
 }
 
 .mapa-forma.es-zona-bosque path:not(.mapa-trama),
@@ -1065,6 +1448,14 @@ path.mapa-ruta-campo {
     fill-opacity: 0.07;
     stroke-width: calc(var(--mapa-grosor, 6) * 1.6);
     stroke-dasharray: calc(var(--mapa-grosor, 6) * 5) calc(var(--mapa-grosor, 6) * 3);
+}
+
+.mapa-nombres-paises.es-apagada {
+    display: none;
+}
+
+.mapa-nombre-natural.es-pais {
+    fill: #fff6e0;
 }
 
 .mapa-forma.es-enlace {
@@ -1192,6 +1583,68 @@ path.mapa-ruta-campo {
     letter-spacing: 0.04em;
 }
 
+/* LO DE LOS PAÍSES DE AL LADO (sus caminos, sus ríos, sus sitios: los
+   pone mundo_mapas.poner_vecinos en el mapa de un país), más apagado,
+   para que destaque lo del propio país. Al pasar por encima, se ve. */
+.mapa-svg .es-del-vecino {
+    opacity: 0.4;
+}
+
+.mapa-svg .mapa-pin.es-del-vecino:hover,
+.mapa-svg .mapa-pin.es-del-vecino.esta-mirado,
+.mapa-svg .mapa-forma.es-del-vecino:hover,
+.mapa-svg .mapa-forma.es-del-vecino.esta-mirado {
+    opacity: 0.9;
+}
+
+/* LOS NOMBRES DE LOS RÍOS Y LAS ZONAS (mundo_mapas._nombres_naturales):
+   como en los mapas de fantasía, a lo largo del río (en cursiva) y de la
+   zona (en mayúsculas espaciadas, del tamaño de la zona). Cada clase con
+   su tinte, claro y con borde oscuro, para leerse encima de cualquier
+   dibujo. */
+.mapa-nombres-naturales {
+    pointer-events: none;
+}
+
+.mapa-nombre-natural {
+    fill: #f4ecd8;
+    stroke: #1b1020;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mapa-nombre-natural.es-rio {
+    fill: #cfe9ff;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.06em;
+}
+
+.mapa-nombre-natural.es-zona-lago,
+.mapa-nombre-natural.es-zona-mar,
+.mapa-nombre-natural.es-zona-bahia,
+.mapa-nombre-natural.es-zona-estrecho {
+    fill: #d6ecff;
+    font-style: italic;
+}
+
+.mapa-nombre-natural.es-zona-bosque,
+.mapa-nombre-natural.es-zona-pantano {
+    fill: #dcf2cf;
+}
+
+.mapa-nombre-natural.es-zona-montana,
+.mapa-nombre-natural.es-zona-desierto {
+    fill: #f6e3c8;
+}
+
+.mapa-nombre-natural.es-zona-valle {
+    fill: #ecf6d2;
+}
+
 /* LA BARRA DE ESCALA. */
 .mapa-escala {
     pointer-events: none;
@@ -1290,8 +1743,8 @@ path.mapa-ruta-campo {
 
 .mapa-globo {
     position: absolute;
-    /* Encima del dibujo, por debajo de los mandos. */
-    z-index: 2;
+    /* Encima del dibujo y de los mandos (no se coge el ratón: no estorba). */
+    z-index: 7;
     max-width: min(20rem, 70%);
     padding: 6px 10px;
     border: 2px solid var(--yellow);
@@ -1400,6 +1853,10 @@ path.mapa-ruta-campo {
 }
 
 .mapa-sitios-lista {
+    /* RÁPIDO: está debajo del mapa (en el mapamundi, cientos de filas), así
+       que el navegador no la coloca hasta que se baja a ella. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1200px;
     display: grid;
     /* min(100%, …) para que en una pantalla de 320px la columna no se
        salga: sin eso, minmax con un mínimo fijo desborda. */
@@ -1915,6 +2372,59 @@ html.js .con-interfaz .mapa-panel .mapa-capas {
     right: 70px;
 }
 
+/* EN UNA PANTALLA ANCHA (es-atracada; a pantalla completa no): el
+   buscador y las pastillas, en una barra encima del mapa, y los paneles
+   (capas, ruta, leyenda), en una columna a su derecha. Nada tapa el
+   mapa. La columna solo está si hay algún panel abierto (con-panel). El
+   zoom sigue en la esquina del mapa (en su casilla de la rejilla). */
+html.js .mapa-caja.con-interfaz.es-atracada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    column-gap: 12px;
+}
+
+html.js .mapa-caja.con-interfaz.es-atracada.con-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+}
+
+.mapa-caja.es-atracada .mapa-ui-arriba {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: none;
+    padding: 0 0 10px;
+}
+
+html.js .mapa-caja.con-interfaz.es-atracada > .mapa-lienzo {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+}
+
+html.js .mapa-caja.con-interfaz.es-atracada > .mapa-panel {
+    position: static;
+    grid-column: 2;
+    width: auto;
+    max-height: 75vh;
+    margin: 0 0 10px;
+}
+
+.mapa-caja.es-atracada .mapa-ui-zoom {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.mapa-caja.es-atracada .mapa-panel-cabeza {
+    cursor: default;
+}
+
+.mapa-caja.es-atracada .mapa-panel-asa {
+    display: none;
+}
+
 /* EN UNA PANTALLA ESTRECHA: encima del mapa, en su sitio. */
 .mapa-caja.es-estrecha .mapa-ui-arriba {
     position: static;
@@ -2005,10 +2515,26 @@ html.con-mapa-a-pantalla body {
    mancha; miden lo mismo en pantalla a cualquier zoom.) */
 .esta-medio .mapa-svg path.es-regional,
 .esta-medio .mapa-svg .mapa-pin.es-regional.es-capital,
+.esta-medio .mapa-svg .mapa-pin.es-regional.es-capital-provincial,
 .esta-medio .mapa-svg .mapa-pin.es-regional.es-ciudad,
 .esta-cerca .mapa-svg .mapa-pin.es-regional,
 .esta-cerca .mapa-svg .mapa-lineas.es-puentes.es-regional {
     display: inline;
+}
+
+/* Pero una capa apagada con su casilla (los caminos, que se llevan sus
+   puentes) se queda apagada también de cerca: la regla de arriba, más
+   concreta, encendía los puentes aunque los caminos estuvieran quitados. */
+.esta-cerca .mapa-svg .mapa-lineas.es-puentes.es-regional.es-apagada,
+.esta-medio .mapa-svg .mapa-lineas.es-apagada path.es-regional {
+    display: none;
+}
+
+/* …y con «ciudades, caminos y ríos de los países» sin marcar (de salida,
+   sin-regional en el <svg>: ver mundo_mapas.pintar), no salen ni de
+   cerca. */
+.mapa-caja .mapa-svg.sin-regional .es-regional {
+    display: none;
 }
 
 /* Los que se quitan con «tipos de sitio» o «solo países y capitales». */
@@ -2043,4 +2569,73 @@ button.mapa-sitio {
 /* La imagen va dentro solo para el visor (la lee de ahí): no se ve. */
 button.mapa-sitio > img {
     display: none;
+}
+
+/* Las tramas de las zonas y las provincias, con sus casillas («ver»):
+   sin la clase en el <svg>, no se ven (prepararTramasYProvincias en
+   mundo-mapa.js). */
+.mapa-svg:not(.con-tramas) .mapa-trama,
+.mapa-svg:not(.con-provincias) .es-zona-provincia {
+    display: none;
+}
+
+/* LOS MARCOS, COMO EN UN JUEGO DE ESTRATEGIA (desde el 25-12-2026): los
+   paneles, el buscador, las pastillas y el globo, con borde de oro doble y
+   esquinas en rombo; la cabecera de los paneles, oscura y con su raya de
+   oro. Con los colores de cada tema. */
+html.js .mapa-caja.con-interfaz > .mapa-panel {
+    border: 2px solid var(--yellow);
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
+}
+
+html.js .mapa-caja.con-interfaz.es-atracada > .mapa-panel,
+html.js .mapa-caja.con-interfaz.es-estrecha > .mapa-panel {
+    position: relative;
+}
+
+html.js .mapa-caja.con-interfaz > .mapa-panel::before,
+html.js .mapa-caja.con-interfaz > .mapa-panel::after {
+    position: absolute;
+    top: 4px;
+    z-index: 1;
+    width: 8px;
+    height: 8px;
+    background: var(--yellow);
+    transform: rotate(45deg);
+    content: "";
+    pointer-events: none;
+}
+
+html.js .mapa-caja.con-interfaz > .mapa-panel::before {
+    left: 4px;
+}
+
+html.js .mapa-caja.con-interfaz > .mapa-panel::after {
+    right: 4px;
+}
+
+.con-interfaz .mapa-panel-cabeza {
+    padding-left: 12px;
+    border-bottom: 2px solid var(--yellow);
+    background: var(--purple);
+}
+
+.con-interfaz .mapa-panel-titulo {
+    font-family: var(--fuente-mono);
+    font-size: 0.9375rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.con-interfaz .mapa-buscador,
+.con-interfaz .mapa-pastilla {
+    border: 1px solid var(--yellow);
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
+}
+
+.mapa-globo {
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--purple), 0 0 0 3px var(--yellow), var(--mapa-ui-sombra);
 }

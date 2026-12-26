@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Talaiva",
+  "page": "Talaiva",
+  "width": 1165,
+  "height": 1184,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "talaiva_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 972.0,
+    "y": 744.0,
+    "w": 36.4,
+    "h": 37.0
+  }
+}

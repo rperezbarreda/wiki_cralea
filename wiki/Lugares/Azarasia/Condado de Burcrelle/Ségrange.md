@@ -2,7 +2,7 @@
 title: "Ségrange"
 subtitle: ""
 infobox: Capital
-tags: [Lugares, Asentamientos]
+tags: [Lugares, Capitales]
 image:
 tipo: Capital
 ubicación: "[[Condado de Burcrelle]]"

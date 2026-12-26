@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Kukulna",
+  "page": "Kukulna",
+  "width": 758,
+  "height": 758,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "kukulna_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 608.9,
+    "y": 524.9,
+    "w": 23.7,
+    "h": 23.7
+  }
+}

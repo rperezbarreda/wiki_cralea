@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "title": "Mapa de la Isla de Serevla",
+  "page": "Isla de Serevla",
+  "width": 1091,
+  "height": 1037,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "isla-de-serevla_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "94d31a50263b4c4a",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 1033.4,
+          "y": 758.3
+        },
+        {
+          "x": 1001.4,
+          "y": 790.3
+        },
+        {
+          "x": 889.4,
+          "y": 822.2
+        },
+        {
+          "x": 841.4,
+          "y": 870.2
+        },
+        {
+          "x": 857.4,
+          "y": 1014.2
+        },
+        {
+          "x": 827.6,
+          "y": 1036.6
+        },
+        {
+          "x": 1091.0,
+          "y": 1036.6
+        },
+        {
+          "x": 1091.0,
+          "y": 643.1
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Ruinas de Nereth",
+      "targetPage": "Ruinas de Nereth"
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1322.7,
+    "y": 24.3,
+    "w": 34.1,
+    "h": 32.4
+  }
+}

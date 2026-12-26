@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "title": "Mapa de la Corte de Labros",
+  "page": "Corte de Labros",
+  "width": 1594,
+  "height": 1165,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "corte-de-labros_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "a59e80b2929c440d",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 685.0,
+          "y": 144.0
+        },
+        {
+          "x": 829.0,
+          "y": 144.0
+        },
+        {
+          "x": 925.0,
+          "y": 192.0
+        },
+        {
+          "x": 973.0,
+          "y": 256.1
+        },
+        {
+          "x": 1037.1,
+          "y": 256.1
+        },
+        {
+          "x": 1085.1,
+          "y": 208.1
+        },
+        {
+          "x": 1117.1,
+          "y": 208.1
+        },
+        {
+          "x": 1149.1,
+          "y": 256.1
+        },
+        {
+          "x": 1245.1,
+          "y": 224.1
+        },
+        {
+          "x": 1229.1,
+          "y": 144.0
+        },
+        {
+          "x": 1293.1,
+          "y": 96.0
+        },
+        {
+          "x": 1293.1,
+          "y": 64.0
+        },
+        {
+          "x": 1253.1,
+          "y": 0.0
+        },
+        {
+          "x": 524.9,
+          "y": 0.0
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Paraje de Ágrimar",
+      "targetPage": "Paraje de Ágrimar"
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 101.1,
+    "y": 610.0,
+    "w": 49.8,
+    "h": 36.4
+  }
+}

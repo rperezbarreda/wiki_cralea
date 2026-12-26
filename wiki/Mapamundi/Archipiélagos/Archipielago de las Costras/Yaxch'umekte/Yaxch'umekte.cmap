@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Yaxch'umekte",
+  "page": "Yaxch'umekte",
+  "width": 1389,
+  "height": 1296,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "yaxch-umekte_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "7610413484d946f5",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 420.9,
+          "y": 358.5
+        },
+        {
+          "x": 436.9,
+          "y": 414.5
+        },
+        {
+          "x": 604.9,
+          "y": 582.5
+        },
+        {
+          "x": 812.9,
+          "y": 638.5
+        },
+        {
+          "x": 852.9,
+          "y": 686.5
+        },
+        {
+          "x": 916.9,
+          "y": 638.5
+        },
+        {
+          "x": 924.9,
+          "y": 542.5
+        },
+        {
+          "x": 868.9,
+          "y": 470.5
+        },
+        {
+          "x": 868.9,
+          "y": 350.5
+        },
+        {
+          "x": 820.9,
+          "y": 294.4
+        },
+        {
+          "x": 644.9,
+          "y": 286.4
+        },
+        {
+          "x": 580.9,
+          "y": 262.4
+        },
+        {
+          "x": 436.9,
+          "y": 302.4
+        }
+      ],
+      "layerId": "base",
+      "kind": "bosque",
+      "label": ""
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 652.6,
+    "y": 446.3,
+    "w": 43.4,
+    "h": 40.5
+  }
+}

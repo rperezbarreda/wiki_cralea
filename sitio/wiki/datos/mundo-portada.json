@@ -6,40 +6,40 @@
     },
     "cambios": [
         {
-            "titulo": "Reino de Telzaria",
-            "url": "/wiki/mapamundi/azarasia/reino_de_telzaria/reino_de_telzaria.html",
-            "fecha": "2026-12-22"
+            "titulo": "Columna Calcinada",
+            "url": "/wiki/lugares/azarasia/union_de_las_cumbres_calcinadas/columna_calcinada.html",
+            "fecha": "2026-12-26"
         },
         {
-            "titulo": "Reino de Zaustilla",
-            "url": "/wiki/mapamundi/archipielagos/reino_de_zaustilla/reino_de_zaustilla.html",
-            "fecha": "2026-12-22"
+            "titulo": "Mata Adormecida",
+            "url": "/wiki/lugares/azarasia/reino_de_oritania/mata_adormecida.html",
+            "fecha": "2026-12-25"
         },
         {
-            "titulo": "Reino de Neclaverna",
-            "url": "/wiki/mapamundi/azarasia/reino_de_neclaverna/reino_de_neclaverna.html",
-            "fecha": "2026-12-22"
+            "titulo": "Dominio de Drul",
+            "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/dominio_de_drul/dominio_de_drul.html",
+            "fecha": "2026-12-25"
         },
         {
-            "titulo": "Condado de Burcrelle",
-            "url": "/wiki/mapamundi/azarasia/condado_de_burcrelle/condado_de_burcrelle.html",
-            "fecha": "2026-12-22"
+            "titulo": "Isla de Serevla",
+            "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/isla_de_serevla/isla_de_serevla.html",
+            "fecha": "2026-12-25"
         },
         {
-            "titulo": "Ségrange",
-            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/segrange.html",
-            "fecha": "2026-12-21"
+            "titulo": "Horda de Rul",
+            "url": "/wiki/mapamundi/partaria/horda_de_rul/horda_de_rul.html",
+            "fecha": "2026-12-25"
         },
         {
-            "titulo": "Conversor de fechas",
-            "url": "/wiki/utilidades/calendario/conversor_de_fechas.html",
-            "fecha": "2026-12-02"
+            "titulo": "Tribu Tuzno",
+            "url": "/wiki/mapamundi/partaria/tribu_tuzno/tribu_tuzno.html",
+            "fecha": "2026-12-25"
         }
     ],
     "progreso": {
-        "paginas": 146,
-        "escritas": 39,
-        "campos": 2166,
-        "decididos": 470
+        "paginas": 359,
+        "escritas": 249,
+        "campos": 3393,
+        "decididos": 1319
     }
 }

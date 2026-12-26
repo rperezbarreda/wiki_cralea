@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Níctebrakka",
+  "page": "Níctebrakka",
+  "width": 867,
+  "height": 1238,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "nictebrakka_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 625.7,
+    "y": 452.4,
+    "w": 27.1,
+    "h": 38.7
+  }
+}

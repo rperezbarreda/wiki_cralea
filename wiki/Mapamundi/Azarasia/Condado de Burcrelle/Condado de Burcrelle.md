@@ -15,6 +15,9 @@ religión: "Doctrina de los Heraldos"
 moneda: "Plegaria"
 aliados: "[[Reino de Neclaverna]], [[Orden de Clodia]]"
 enemigos: "[[Reino de Prunia]], [[Imperio de Nueva Valindra]]"
+unión personal: "*por decidir*"
+vasallo de: "*por decidir*"
+vasallos: "*por decidir*"
 layout:
   - type: header
     text: Gobierno

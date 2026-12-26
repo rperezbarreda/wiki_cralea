@@ -20,112 +20,128 @@
       "x": 1588.1,
       "y": 2024.5,
       "label": "Almedina",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Almedina"
     },
     {
       "id": "5f6ebaeeb9f694fd",
       "x": 1350.9,
       "y": 2396.1,
       "label": "Fuerte Cortiza",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Fuerte Cortiza"
     },
     {
       "id": "02accc14902888c2",
       "x": 1093.2,
       "y": 2214.3,
       "label": "Zalmozar",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Zalmozar"
     },
     {
       "id": "9df821cc6f1024f5",
       "x": 682.5,
       "y": 2208.9,
       "label": "Elbezena",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Elbezena"
     },
     {
       "id": "73798d7cd5cfec2f",
       "x": 1393.8,
       "y": 1122.9,
       "label": "Altajara",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Altajara"
     },
     {
       "id": "3ee67b8de278d5f5",
       "x": 1934.3,
       "y": 394.3,
       "label": "Almonesta",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Almonesta"
     },
     {
       "id": "004c267a86e2d684",
       "x": 2641.4,
       "y": 431.5,
       "label": "Fuerte Goldamira",
-      "kind": "fortaleza"
+      "kind": "fortaleza",
+      "targetPage": "Fuerte Goldamira"
     },
     {
       "id": "3e0c006bca7d68b8",
       "x": 2371.8,
       "y": 842.5,
       "label": "Zalmora",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Zalmora"
     },
     {
       "id": "240f1ecaf3d5e1b7",
       "x": 1992.3,
       "y": 1352.1,
       "label": "Valdebruna",
-      "kind": "pueblo"
+      "kind": "pueblo",
+      "targetPage": "Valdebruna"
     },
     {
       "id": "ed47eea339a214cc",
       "x": 1086.6,
       "y": 1328.8,
       "label": "Benalora",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Benalora"
     },
     {
       "id": "31f62d643a651cb7",
       "x": 1560.2,
       "y": 671.5,
       "label": "Alzaira",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Alzaira"
     },
     {
       "id": "6b76b4a894da3beb",
       "x": 1688.5,
       "y": 1552.8,
       "label": "Alnabejo",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Alnabejo"
     },
     {
       "id": "aef924c9270e1341",
       "x": 1864.7,
       "y": 865.9,
       "label": "Cazalberro",
-      "kind": "ciudad"
+      "kind": "ciudad",
+      "targetPage": "Cazalberro"
     },
     {
       "id": "d98b3a7bd72832bb",
       "x": 3020.1,
       "y": 847.1,
       "label": "Beneluna",
-      "kind": "puerto"
+      "kind": "puerto",
+      "targetPage": "Beneluna"
     },
     {
       "id": "a9de89efbb898c2e",
       "x": 596.7,
       "y": 1706.2,
       "kind": "pueblo",
-      "label": "Guadabroja"
+      "label": "Guadabroja",
+      "targetPage": "Guadabroja"
     },
     {
       "id": "df98831b59da1c28",
       "x": 1777.7,
       "y": 1243.8,
       "kind": "ciudad",
-      "label": "Uzcalebla"
+      "label": "Uzcalebla",
+      "targetPage": "Uzcalebla"
     },
     {
       "id": "0e843762c30ecf7a",
@@ -135,7 +151,8 @@
       "kind": "capital",
       "shape": "escudo",
       "size": "mediano",
-      "image": "reino_telzaria.webp"
+      "image": "reino_telzaria.webp",
+      "targetPage": "Medinazara"
     }
   ],
   "shapes": [
@@ -1639,7 +1656,8 @@
       ],
       "layerId": "base",
       "label": "Bosque de Zalmora",
-      "kind": "bosque"
+      "kind": "bosque",
+      "targetPage": "Bosque de Zalmora"
     },
     {
       "id": "f58053e2dcb43e9d",
@@ -1745,7 +1763,8 @@
       "color": "#a31414",
       "layerId": "base",
       "label": "Cumbre Iblis",
-      "kind": "montana"
+      "kind": "montana",
+      "targetPage": "Cumbre Iblis"
     },
     {
       "id": "f1914337107124ea",
@@ -1923,7 +1942,8 @@
       "color": "#17ab21",
       "layerId": "base",
       "label": "Encinar de Corbazora",
-      "kind": "bosque"
+      "kind": "bosque",
+      "targetPage": "Encinar de Corbazora"
     }
   ],
   "lines": [
@@ -2120,7 +2140,8 @@
           "y": 809.4
         }
       ],
-      "label": "Río Iblis"
+      "label": "Río Iblis",
+      "targetPage": "Río Iblis"
     },
     {
       "id": "5a550e0daa481901",
@@ -2203,7 +2224,8 @@
           "y": 1358.1
         }
       ],
-      "label": "Río Belmejo"
+      "label": "Río Belmejo",
+      "targetPage": "Río Belmejo"
     },
     {
       "id": "284c1db80d02a650",
@@ -2314,7 +2336,8 @@
           "y": 2018.3
         }
       ],
-      "label": "Río Erbello"
+      "label": "Río Erbello",
+      "targetPage": "Río Erbello"
     },
     {
       "id": "e84827daa22842ce",
@@ -2469,7 +2492,8 @@
           "y": 1951.8
         }
       ],
-      "label": "Río Alnajara"
+      "label": "Río Alnajara",
+      "targetPage": "Río Alnajara"
     },
     {
       "id": "cb3de163afc17679",

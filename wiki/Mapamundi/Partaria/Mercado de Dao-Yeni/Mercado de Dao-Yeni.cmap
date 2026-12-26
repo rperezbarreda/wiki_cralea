@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "title": "Mapa del Mercado de Dao-Yeni",
+  "page": "Mercado de Dao-Yeni",
+  "width": 1574,
+  "height": 1536,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "mercado-de-dao-yeni_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [
+    {
+      "id": "fd133ca86ad5432e",
+      "type": "polygon",
+      "points": [
+        {
+          "x": 169.6,
+          "y": 393.5
+        },
+        {
+          "x": 201.5,
+          "y": 361.5
+        },
+        {
+          "x": 265.5,
+          "y": 361.5
+        },
+        {
+          "x": 297.5,
+          "y": 313.5
+        },
+        {
+          "x": 521.5,
+          "y": 297.5
+        },
+        {
+          "x": 553.5,
+          "y": 265.5
+        },
+        {
+          "x": 617.4,
+          "y": 265.5
+        },
+        {
+          "x": 713.4,
+          "y": 217.5
+        },
+        {
+          "x": 889.4,
+          "y": 217.5
+        },
+        {
+          "x": 953.4,
+          "y": 281.5
+        },
+        {
+          "x": 1273.3,
+          "y": 377.5
+        },
+        {
+          "x": 1321.3,
+          "y": 473.5
+        },
+        {
+          "x": 1305.3,
+          "y": 617.4
+        },
+        {
+          "x": 1353.3,
+          "y": 681.4
+        },
+        {
+          "x": 1353.3,
+          "y": 857.4
+        },
+        {
+          "x": 1497.2,
+          "y": 937.4
+        },
+        {
+          "x": 1574.0,
+          "y": 937.4
+        },
+        {
+          "x": 1574.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 393.5
+        }
+      ],
+      "layerId": "base",
+      "kind": "vecino",
+      "label": "Mandato de Taz-Ju",
+      "targetPage": "Mandato de Taz-Ju"
+    }
+  ],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 1166.2,
+    "y": 906.7,
+    "w": 49.2,
+    "h": 48.0
+  }
+}
