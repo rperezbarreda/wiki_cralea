@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Tierra Ciega",
+  "page": "Tierra Ciega",
+  "width": 1782,
+  "height": 845,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "tierra-ciega_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 132.6,
+    "y": 1109.4,
+    "w": 81.0,
+    "h": 38.4
+  }
+}

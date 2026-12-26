@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Pueblo
-ubicación: "[[Condado de Burcrelle]]"
+ubicación: "[[Saint-Réval]], [[Condado de Burcrelle]]"
 gobernante:
 forma de gobierno:
 población:

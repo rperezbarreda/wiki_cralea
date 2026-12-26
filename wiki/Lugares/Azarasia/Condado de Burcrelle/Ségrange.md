@@ -5,7 +5,7 @@ infobox: Capital
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Condado de Burcrelle]]"
+ubicación: "[[Clairmurmulle]], [[Condado de Burcrelle]]"
 gobernante:
 forma de gobierno:
 población:

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa del Confín de Bodo",
+  "page": "Confín de Bodo",
+  "width": 1786,
+  "height": 1642,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "confin-de-bodo_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 2563.9,
+    "y": 610.0,
+    "w": 74.4,
+    "h": 68.4
+  }
+}

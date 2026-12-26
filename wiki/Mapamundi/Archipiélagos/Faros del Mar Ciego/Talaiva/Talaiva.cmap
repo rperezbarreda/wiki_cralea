@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Talaiva",
   "page": "Talaiva",
-  "width": 1165,
-  "height": 1184,
+  "width": 1600,
+  "height": 1178,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 972.0,
-    "y": 744.0,
-    "w": 36.4,
-    "h": 37.0
+    "x": 1443.54,
+    "y": 1013.9,
+    "w": 50.0,
+    "h": 36.8
   }
 }

@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Ac'atapec",
   "page": "Ac'atapec",
-  "width": 1629,
-  "height": 1053,
+  "width": 1360,
+  "height": 1549,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 586.5,
-    "y": 490.3,
-    "w": 50.9,
-    "h": 32.9
+    "x": 1060.09,
+    "y": 748.22,
+    "w": 42.5,
+    "h": 48.4
   }
 }

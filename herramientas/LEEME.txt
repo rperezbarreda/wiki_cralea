@@ -1131,6 +1131,91 @@
           saltos de línea: _lineas_de_texto (rectos, con <tspan>; sobre una
           curva, una <text> por línea con dy). Un texto que LLEVA el nombre
           de una zona (aunque diga algo más) quita el automático.
+        · EL MAPAMUNDI, AMPLIADO (26-12-2026). Un 25 % más por cada lado
+          (de 1920×1080 a 2880×1620; la imagen, mapamundi-de-cralea_mapa-3.webp,
+          de 11520×6480): al norte y al sur, hielo que se pierde en bruma;
+          al este y al oeste, mar que se pierde en niebla. Todo lo del
+          mapamundi se movió (+480, +270) y también el "world" de los 110
+          mapas regionales. Zonas nuevas: Hielos del Norte y del Sur (clase
+          nueva «hielo»), Mar Ignoto del Oeste y del Este, Mar Helado del
+          Norte y del Sur. La imagen vieja (mapa-2) se queda sin usar.
+          Después, cuatro archipiélagos sin nombre en los mares de los lados
+          (con forma de las Azores, Feroe, Canarias y Cabo Verde, giradas)
+          y siete lagos sin nombre en países con poco dibujado, fuera de los
+          desiertos salvo el oasis de Doresia (con su zona
+          «lago» en el mapa regional del país y pintados en las imágenes de
+          los mapas que los ven).
+          Luego, los archipiélagos de las Costras y de los Faros del Mar
+          Ciego, rehechos: cada isla con la forma de una isla de verdad
+          (girada y a su tamaño), un 30 % más separadas, sus mapas regionales
+          hechos de nuevo y los mares de alrededor recalculados; y las costas
+          de todo el mapamundi con los mismos anillos (tres). Si una imagen
+          de mapa cambia y la web enseña la vieja, borra su «-peque.webp» (y
+          «-max.webp») de sitio/wiki/imagenes: se rehacen al generar.
+          Por último, fiordos e islitas en los 21 países de las Tierras
+          Encantadas y el Archipiélago Fragmentado y en las Tierras
+          Reflejadas: la costa que da al mar se rasga en entradas largas y
+          estrechas, con islitas pegadas fuera (las fronteras entre países
+          no se tocan). Las islitas son trozos ("parts") del país; los
+          mares de alrededor, el contorno de las tres regiones y los mapas
+          regionales de esos 22 países (imagen y zonas de vecino, montaña,
+          bosque y lago) están rehechos, y retocados los de los países de
+          al lado que ven esas costas. Y en todo el mapamundi se quitó la
+          raya negra de la costa: la costa empieza justo por dentro y la
+          tapan los anillos (los lagos sí la conservan).
+        · EL MAPA A TODA LA PANTALLA Y TRECE REINOS NUEVOS (26-12-2026).
+          Las páginas de mapa (plantilla mundo-mapa.html: main con
+          es-mapa-entero) van sin marco ni márgenes, de lado a lado; las
+          migas, el título y la barra de herramientas se pliegan en un
+          desplegable que abre el botón ⓘ de la esquina del mapa
+          (prepararDesplegableDeMapa en mundo-mapa.js; se recuerda en
+          localStorage «mapa-desplegado»). Plegado, el título sigue para el
+          lector de pantalla. Las zonas de tierra (bosque, montaña,
+          desierto, pantano, valle, hielo) casi sin relleno (0.06; 0.3 al
+          pasar por encima o con el foco): una cordillera que cubre medio
+          país lo tapaba con una mancha (la Cuna de Quimeras).
+          Trece reinos nuevos en las islas del Mar Ignoto, en
+          Mapamundi/Archipiélagos, cada uno con su página, su bandera (en
+          _imagenes/banderas) y su mapa regional: Isla de Clomania,
+          Tir-na-Fae, Reino de Amiel (dos islas), Peñón de Mira, República
+          de Tirnael (tres islas) y Tierra Ciega al oeste; Tierra de
+          Espectros, Skarhreim, Confín de Bodo, Sharvargfell, Gema de
+          Antorok, Páramo Esmeralda y Última lágrima al este. Las dos islitas
+          del este que quedaban sin dueño, borradas (datos, dibujo y huecos
+          del Mar Ignoto del Este).
+        · ARCHIPIÉLAGOS MÁS JUNTOS, OASIS Y LÍNEA DE COSTA (26-12-2026).
+          Las islas de las Costras y de los Faros del Mar Ciego, un 20 %
+          más cerca del centro de su archipiélago (las que no cabían, algo
+          menos), con sus mapas regionales movidos con ellas («world») y
+          rehechos. Las islitas de los fiordos de las Tierras Reflejadas
+          que quedan más cerca de otro país son de ese país (Tribu Ordasco,
+          Molosgo, Boscalise, Kránimos e Imperio Friscadio). El lago de
+          Doresia es ahora un oasis más pequeño, de agua clara y con un
+          cerco de vegetación; su zona «lago» va a la forma nueva. Vuelve
+          la línea oscura que recorre la silueta de la tierra (lisa, por el
+          lado del mar, en todo el mapamundi), y la tierra oscura de la
+          costa ya no se toca (la Cuna de Quimeras recupera sus tonos). Las
+          zonas «vecino» de los mapas regionales, con la forma que tiene
+          cada país en el mapamundi.
+        · EL MAPAMUNDI EN PEQUEÑO EN LA PORTADA (26-12-2026). La tarjeta
+          del mapa en la portada enseña su dibujo de fondo en pequeño (la
+          versión «-peque» de su primera capa visible: vista_de_portada en
+          generar-mundo.py) en vez de la silueta de sus zonas; si un mapa
+          no tiene imagen, sigue la silueta. Fuera también la imagen vieja
+          del mapamundi (mapamundi-de-cralea_mapa-2.webp), que ya no usaba
+          nadie. Y la versión pequeña de una capa se saca de la original si
+          la copia preparada aún es la de antes (si no, salía la vieja y ya
+          no se rehacía).
+        · HUECOS, SUBREGIONES Y EL MAPA A LA MEDIDA (26-12-2026).
+          Una zona puede llevar "holes" (lo que se le quita por dentro):
+          _formas los reparte por trozos y se pintan en el mismo camino
+          con fill-rule="evenodd". En el modo «región» de la web, cada país
+          va con la región más concreta según las carpetas (la de encima de
+          la suya; _subregion_por_carpeta en generar-mundo.py) y se dibuja
+          el borde de cada región (pintarBordesDeRegion en mundo-mapa.js,
+          sacado de un lienzo con marching squares). En pantalla ancha el
+          mapa mide lo que queda de ventana (ajustarAltoDelMapa), así que
+          el mapa y la tira de modos se ven sin desplazar la página.
         · LA ROSA DONDE SE QUIERA Y LOS TEXTOS QUE SUSTITUYEN (25-12-2026).
           "compass" puede ser {"x": …, "y": …} (el centro de la rosa) además
           de una esquina: _rosa_valida y _rosa. Un texto con "replacesName"

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Skarhreim",
+  "page": "Skarhreim",
+  "width": 1716,
+  "height": 1120,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "skarhreim_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 2511.9,
+    "y": 529.8,
+    "w": 114.4,
+    "h": 74.7
+  }
+}

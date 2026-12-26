@@ -161,6 +161,7 @@ CLASES_DE_LUGAR = (
     (("valle", "valles"), "Valles"),
     (("pantano", "pantanos", "cienaga", "marisma"), "Pantanos"),
     (("desierto", "desiertos"), "Desiertos"),
+    (("hielo", "hielos", "glaciar", "glaciares", "polo", "polos"), "Hielos"),
     (("isla", "islas"), "Islas"),
     (("paraje", "parajes"), "Parajes"),
 )

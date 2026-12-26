@@ -968,6 +968,33 @@ html:not(.js) .mapa-ayuda {
     stroke: var(--mapa-ui-borde);
 }
 
+/* Los bordes de cada región (modo «región»; mundo-mapa.js,
+   pintarBordesDeRegion): una raya del color de la región sobre otra
+   oscura, por encima de los países y sin ratón. */
+.mapa-bordes-de-region {
+    pointer-events: none;
+}
+
+.mapa-bordes-de-region[hidden] {
+    display: none;
+}
+
+.mapa-borde-de-region {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.mapa-borde-de-region.es-fondo {
+    stroke: #120a16;
+    stroke-width: 5px;
+    stroke-opacity: 0.85;
+}
+
+.mapa-borde-de-region.es-raya {
+    stroke: var(--mapa-dato, #f4ecd8);
+    stroke-width: 2.5px;
+}
+
 .mapa-svg.con-datos .mapa-forma[data-mapa-dato="otros"] path:not(.mapa-trama) {
     fill: var(--mapa-dato-otros);
 }
@@ -1426,11 +1453,30 @@ path.mapa-ruta-campo {
 .mapa-forma.es-zona-desierto path:not(.mapa-trama),
 .mapa-forma.es-zona-pantano path:not(.mapa-trama),
 .mapa-forma.es-zona-valle path:not(.mapa-trama),
+.mapa-forma.es-zona-hielo path:not(.mapa-trama),
 .mapa-dibujo.es-zona-bosque,
 .mapa-dibujo.es-zona-montana,
 .mapa-dibujo.es-zona-desierto,
 .mapa-dibujo.es-zona-pantano,
-.mapa-dibujo.es-zona-valle {
+.mapa-dibujo.es-zona-valle,
+.mapa-dibujo.es-zona-hielo {
+    /* Casi sin relleno: una cordillera o un bosque que cubren medio país
+       taparían el dibujo con una mancha. Se ven al pasar por encima. */
+    fill-opacity: 0.06;
+}
+
+.mapa-forma.es-zona-bosque:hover path:not(.mapa-trama),
+.mapa-forma.es-zona-montana:hover path:not(.mapa-trama),
+.mapa-forma.es-zona-desierto:hover path:not(.mapa-trama),
+.mapa-forma.es-zona-pantano:hover path:not(.mapa-trama),
+.mapa-forma.es-zona-valle:hover path:not(.mapa-trama),
+.mapa-forma.es-zona-hielo:hover path:not(.mapa-trama),
+.mapa-forma.es-zona-bosque:focus-visible path:not(.mapa-trama),
+.mapa-forma.es-zona-montana:focus-visible path:not(.mapa-trama),
+.mapa-forma.es-zona-desierto:focus-visible path:not(.mapa-trama),
+.mapa-forma.es-zona-pantano:focus-visible path:not(.mapa-trama),
+.mapa-forma.es-zona-valle:focus-visible path:not(.mapa-trama),
+.mapa-forma.es-zona-hielo:focus-visible path:not(.mapa-trama) {
     fill-opacity: 0.3;
 }
 
@@ -1639,6 +1685,10 @@ path.mapa-ruta-campo {
 .mapa-nombre-natural.es-zona-montana,
 .mapa-nombre-natural.es-zona-desierto {
     fill: #f6e3c8;
+}
+
+.mapa-nombre-natural.es-zona-hielo {
+    fill: #eef8fc;
 }
 
 .mapa-nombre-natural.es-zona-valle {
@@ -2638,4 +2688,83 @@ html.js .mapa-caja.con-interfaz > .mapa-panel::after {
 .mapa-globo {
     border-radius: 4px;
     box-shadow: 0 0 0 2px var(--purple), 0 0 0 3px var(--yellow), var(--mapa-ui-sombra);
+}
+
+/* ====================================================================
+   EL MAPA A TODA LA PANTALLA (las páginas de mapa: main.es-mapa-entero)
+   ====================================================================
+   Sin marco ni márgenes: el mapa va de lado a lado (lo que deja la barra
+   lateral). Las migas, el título y la barra de herramientas se pliegan en
+   un desplegable que abre el botón ☰ de la esquina del mapa
+   (prepararDesplegableDeMapa en mundo-mapa.js). */
+main.es-mapa-entero {
+    margin: 0 0 0 var(--lateral-hueco);
+    width: calc(100% - var(--lateral-hueco));
+    border: 0;
+    box-shadow: none;
+}
+
+main.es-mapa-entero .mundo-mapa-page {
+    padding: 0 0 24px;
+    gap: 0;
+}
+
+main.es-mapa-entero .mundo-cabecera:not(.esta-plegada) {
+    padding: 16px 16px 12px 72px;
+}
+
+main.es-mapa-entero .mapa-caja {
+    border: 0;
+}
+
+main.es-mapa-entero .mapa-caja.es-atracada .mapa-ui-arriba {
+    padding: 0 12px 10px 72px;
+}
+
+main.es-mapa-entero .mapa-ayuda,
+main.es-mapa-entero .mapa-sitios,
+main.es-mapa-entero .mundo-volver {
+    margin-left: 4%;
+    margin-right: 4%;
+}
+
+main.es-mapa-entero .mapa-ayuda {
+    margin-top: 16px;
+}
+
+.mapa-caja .mapa-ui-arriba[hidden] {
+    display: none;
+}
+
+.mapa-desplegar {
+    position: absolute;
+    top: 10px;
+    /* A la derecha del botón de plegar la barra lateral, que se sale un
+       poco encima del mapa. */
+    left: 52px;
+    z-index: 6;
+}
+
+/* En la rejilla de pantalla ancha, en la casilla del mapa: así baja con
+   él cuando la barra de arriba está a la vista. */
+.mapa-caja.es-atracada > .mapa-desplegar {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* A pantalla completa (la barra flota encima del mapa): a la derecha del
+   botón, no debajo. */
+.mapa-caja:not(.es-atracada):not(.es-estrecha) > .mapa-desplegar ~ .mapa-ui-arriba {
+    left: 64px;
+}
+
+/* En una pantalla estrecha la barra va encima del mapa: el botón, también. */
+.mapa-caja.es-estrecha > .mapa-desplegar {
+    position: static;
+    margin: 8px 0 8px 8px;
+    align-self: flex-start;
+}
+
+.mapa-caja.es-estrecha.con-desplegable-abierto > .mapa-desplegar {
+    order: -1;
 }

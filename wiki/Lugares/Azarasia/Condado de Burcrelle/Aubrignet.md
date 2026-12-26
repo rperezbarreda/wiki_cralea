@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Puerto
-ubicación: "[[Condado de Burcrelle]]"
+ubicación: "[[Clairmurmulle]], [[Condado de Burcrelle]]"
 gobernante:
 forma de gobierno:
 población:

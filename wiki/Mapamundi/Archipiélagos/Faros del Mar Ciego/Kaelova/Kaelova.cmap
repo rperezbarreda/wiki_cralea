@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Kaelova",
   "page": "Kaelova",
-  "width": 1629,
-  "height": 1296,
+  "width": 1882,
+  "height": 1450,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 969.5,
-    "y": 871.8,
-    "w": 50.9,
-    "h": 40.5
+    "x": 1451.29,
+    "y": 1136.7,
+    "w": 58.8,
+    "h": 45.3
   }
 }

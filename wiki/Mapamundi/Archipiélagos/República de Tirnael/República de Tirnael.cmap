@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de la República de Tirnael",
+  "page": "República de Tirnael",
+  "width": 1676,
+  "height": 1148,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "republica-de-tirnael_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 164.5,
+    "y": 1003.4,
+    "w": 167.6,
+    "h": 114.8
+  }
+}

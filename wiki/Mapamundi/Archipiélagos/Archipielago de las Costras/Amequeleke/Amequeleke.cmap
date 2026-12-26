@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Amequeleke",
   "page": "Amequeleke",
-  "width": 1165,
-  "height": 1165,
+  "width": 954,
+  "height": 1680,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 638.0,
-    "y": 494.5,
-    "w": 36.4,
-    "h": 36.4
+    "x": 1125.0,
+    "y": 760.93,
+    "w": 29.8,
+    "h": 52.5
   }
 }

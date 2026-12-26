@@ -924,6 +924,20 @@ def _paginas_de_ficha(valor):
     return [x.strip().strip('"*') for x in texto.split(",") if x.strip().strip('"*')]
 
 
+def _subregion_por_carpeta(ficha, paginas):
+    partes = [x for x in str(ficha.get("carpeta") or "").split("/") if x]
+    if len(partes) < 2 or partes[0].lower() != "mapamundi":
+        return ""
+    # La página del país va en su carpeta (Reino de X/Reino de X.md).
+    if partes[-1].strip().lower() == str(ficha.get("nombre") or "").strip().lower():
+        partes = partes[:-1]
+    if len(partes) < 2:
+        return ""
+    carpeta = partes[-1]
+    suya = paginas.get(carpeta.strip().lower())
+    return (suya.get("titulo") if suya else "") or carpeta
+
+
 def con_fichas_en_el_mapa(svg, paginas, mapa_por_pagina=None):
     fichas = {}
     for ficha in paginas.values():
@@ -935,6 +949,16 @@ def con_fichas_en_el_mapa(svg, paginas, mapa_por_pagina=None):
             valor = _valor_de_ficha(datos.get(campo))
             if valor:
                 suya[clave] = valor
+        # La región, la más concreta (desde el 26-12-2026): la carpeta en la
+        # que está la del país (Mapamundi/Archipiélagos/Tierras Encantadas/
+        # Archipiélago Fragmentado/Costa de Vlasquie → Archipiélago
+        # Fragmentado), con el título de su página si la tiene. Sin carpeta
+        # así, la del campo «región».
+        # (Solo los países: con región o gobierno en la ficha.)
+        es_pais = any(c in datos for c in ("región", "region", "forma de gobierno"))
+        subregion = _subregion_por_carpeta(ficha, paginas) if es_pais else ""
+        if subregion:
+            suya["region"] = subregion
         for clave, campos in (("aliados", ("aliados",)), ("enemigos", ("enemigos",)),
                               ("union", ("unión personal", "union personal")), ("senor", ("vasallo de",)),
                               ("vasallos", ("vasallos",))):
@@ -1228,7 +1252,11 @@ def preparar_capas(capas, probar):
                 hace_falta = True
             if hace_falta and mundo_situacion.HAY_PILLOW:
                 from PIL import Image as _Img
-                with _Img.open(destino if destino.is_file() else archivo) as foto:
+                # De la original si la copia preparada aún es la vieja (se
+                # copia después): si no, la pequeña saldría de la imagen de
+                # antes y ya no se reharía.
+                fresca = destino.is_file() and destino.stat().st_mtime >= archivo.stat().st_mtime
+                with _Img.open(destino if fresca else archivo) as foto:
                     foto = foto.convert("RGBA" if "A" in foto.getbands() else "RGB")
                     foto.thumbnail((mundo_mapas.ANCHO_PEQUE_DE_CAPA,) * 2, _Img.LANCZOS)
                     IMAGENES.mkdir(parents=True, exist_ok=True)
@@ -1284,6 +1312,15 @@ def preparar_capas(capas, probar):
         if destino.is_file() and destino.stat().st_size > 900_000:
             pesadas.append((final, destino.stat().st_size // 1024))
     return hechas, saltadas, enteras, pesadas
+
+
+def vista_de_portada(mapa):
+    """Lo que enseña la portada de un mapa: su imagen de fondo en pequeño
+    (la primera capa visible que tenga imagen) o, si no hay, la silueta."""
+    for capa in mapa.get("capas") or []:
+        if capa.get("visible") and (capa.get("peque") or capa.get("url")):
+            return capa.get("peque") or capa.get("url")
+    return mapa["vista_url"]
 
 
 def escribir_vistas(mapas, probar):
@@ -1850,9 +1887,10 @@ def escribir_indice(paginas, mapas, probar, categorias=(), peques=None):
             "grupo": grupo,
             "sub": sub,
             "que": "mapa interactivo",
-            # La silueta del mapa: la portada la enseña al lado del índice
-            # y lleva a la página del mapa.
-            "vista": mapa["vista_url"],
+            # El mapa en pequeño (su dibujo de fondo, la versión de 1280):
+            # la portada lo enseña al lado del índice y lleva a la página
+            # del mapa. Si no tiene imagen, la silueta de sus zonas.
+            "vista": vista_de_portada(mapa),
             # SIN RESUMEN a propósito. Lo que cabía poner aquí es la lista
             # de sitios ("Mapa con 18 sitios: Archipiélago de…"), y en la
             # portada eso era un párrafo de nombres sueltos, cortado por la

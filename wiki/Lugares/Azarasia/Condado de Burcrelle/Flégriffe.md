@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Fortaleza
-ubicación: "[[Condado de Burcrelle]]"
+ubicación: "[[Bréval]], [[Condado de Burcrelle]]"
 gobernante:
 forma de gobierno:
 población:

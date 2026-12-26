@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Kukulna",
   "page": "Kukulna",
-  "width": 758,
-  "height": 758,
+  "width": 893,
+  "height": 838,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 608.9,
-    "y": 524.9,
-    "w": 23.7,
-    "h": 23.7
+    "x": 1081.64,
+    "y": 786.81,
+    "w": 27.9,
+    "h": 26.2
   }
 }

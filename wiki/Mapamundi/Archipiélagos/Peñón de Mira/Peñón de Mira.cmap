@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa del Peñón de Mira",
+  "page": "Peñón de Mira",
+  "width": 1148,
+  "height": 1016,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "penon-de-mira_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 255.6,
+    "y": 783.8,
+    "w": 28.7,
+    "h": 25.4
+  }
+}

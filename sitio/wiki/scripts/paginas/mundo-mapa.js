@@ -62,7 +62,7 @@ const ANCHO_ESTRECHO_DE_MAPA = 700;
 // nombre en plural. Aquí arriba por lo mismo que PIN_EN_PANTALLA.
 const CLASES_DE_ZONA_DE_MAPA = [["vecino", "países vecinos"], ["provincia", "provincias y comarcas"], ["lago", "lagos"],
     ["mar", "mares"], ["bahia", "bahías y golfos"], ["estrecho", "estrechos y canales"], ["bosque", "bosques"], ["montana", "montañas"], ["desierto", "desiertos"],
-    ["pantano", "pantanos y ciénagas"], ["valle", "valles y llanuras"], ["otra", "países y regiones"]];
+    ["pantano", "pantanos y ciénagas"], ["valle", "valles y llanuras"], ["hielo", "hielos y glaciares"], ["otra", "países y regiones"]];
 
 // LO QUE SE TARDA DE VIAJE (las rutas), en «veces un camino principal»:
 // un camino, una ruta de viaje o el mar (en barco) es 1; un sendero, algo
@@ -73,7 +73,7 @@ const CLASES_DE_RED_DE_MAPA = ["camino", "sendero", "ruta", "maritima"];
 const COSTE_DE_RAYA_DE_MAPA = { camino: 1, sendero: 1.3, ruta: 1, maritima: 1 };
 const COSTE_CAMPO_DE_MAPA = 2;
 // Las zonas de la naturaleza, para las vistas (prepararVistasDeMapa).
-const ZONAS_NATURALES_DE_MAPA = ["lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle"];
+const ZONAS_NATURALES_DE_MAPA = ["lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle", "hielo"];
 // Los modos del mapa con datos (los de la ficha de cada país, en
 // data-mapa-ficha): [modo, nombre, dibujo]. Ver ponerDatosDeMapa.
 const MODOS_CON_DATOS_DE_MAPA = [["region", "región", "◍"], ["gobierno", "gobierno", "♛"], ["religion", "religión", "☼"],
@@ -563,6 +563,7 @@ function ponerDatosDeMapa(mando, modo) {
         p.removeAttribute("data-mapa-dato");
         p.style.removeProperty("--mapa-dato");
     });
+    dibujo.querySelectorAll(".mapa-bordes-de-region").forEach((g) => g.toggleAttribute("hidden", modo !== "region"));
     dibujo.classList.toggle("con-datos", esDeDatos);
     dibujo.classList.toggle("con-diplomacia", modo === "diplomacia");
     mando.modoDeDatos = esDeDatos ? modo : "";
@@ -637,6 +638,9 @@ function ponerDatosDeMapa(mando, modo) {
             p.style.setProperty("--mapa-dato", "var(--mapa-dato-" + dato + ")");
         }
     });
+    if (modo === "region") {
+        pintarBordesDeRegion(mando, paises, valorDe, color);
+    }
     orden.slice(0, COLORES_DE_DATOS_DE_MAPA).forEach((v) => fila(color.get(v), v, cuenta.get(v)));
     if (orden.length > COLORES_DE_DATOS_DE_MAPA) {
         fila("otros", "otros", orden.slice(COLORES_DE_DATOS_DE_MAPA).reduce((n, v) => n + cuenta.get(v), 0));
@@ -644,6 +648,192 @@ function ponerDatosDeMapa(mando, modo) {
     if (sinDato) {
         fila("sin", "por decidir", 0);
     }
+}
+
+// LOS BORDES DE CADA REGIÓN (en el modo «región», desde el 26-12-2026):
+// el contorno de los países de una misma región juntos, como una frontera.
+// Se pintan los países de cada región en un lienzo aparte (con un poco de
+// raya, para que no queden rendijas entre vecinos), se saca el borde de lo
+// pintado (marching squares, como el pincel del editor) y se simplifica.
+// Se hace una vez por mapa; luego solo se enseña o se esconde.
+function pintarBordesDeRegion(mando, paises, valorDe, color) {
+    const dibujo = mando.dibujo;
+    if (dibujo.querySelector(".mapa-bordes-de-region") || !paises.length || !window.Path2D) {
+        return;
+    }
+    const caja = dibujo.viewBox && dibujo.viewBox.baseVal;
+    if (!caja || !caja.width) {
+        return;
+    }
+    const escala = Math.min(4, 1600 / Math.max(caja.width, caja.height));
+    const ancho = Math.ceil(caja.width * escala) + 2;
+    const alto = Math.ceil(caja.height * escala) + 2;
+    const porRegion = new Map();
+    paises.forEach((p) => {
+        const v = valorDe(p);
+        // (Las formas de las regiones del mapamundi, no: son la región.)
+        if (v && !p.closest(".mapa-regiones")) {
+            (porRegion.get(v) || porRegion.set(v, []).get(v)).push(p);
+        }
+    });
+    const svgNS = "http://www.w3.org/2000/svg";
+    const grupo = document.createElementNS(svgNS, "g");
+    grupo.setAttribute("class", "mapa-bordes-de-region");
+    grupo.setAttribute("aria-hidden", "true");
+    const lienzo = document.createElement("canvas");
+    lienzo.width = ancho;
+    lienzo.height = alto;
+    const ctx = lienzo.getContext("2d", { willReadFrequently: true });
+    porRegion.forEach((suyos, v) => {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, ancho, alto);
+        ctx.setTransform(escala, 0, 0, escala, 1 - caja.x * escala, 1 - caja.y * escala);
+        ctx.fillStyle = "#fff";
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = Math.max(caja.width, caja.height) / 400;
+        ctx.lineJoin = "round";
+        suyos.forEach((p) => p.querySelectorAll("path:not(.mapa-trama)").forEach((camino) => {
+            const d = camino.getAttribute("d");
+            if (d) {
+                const forma = new Path2D(d);
+                ctx.fill(forma, "evenodd");
+                ctx.stroke(forma);
+            }
+        }));
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        const datos = ctx.getImageData(0, 0, ancho, alto).data;
+        const rejilla = new Uint8Array(ancho * alto);
+        for (let k = 0; k < rejilla.length; k++) {
+            rejilla[k] = datos[k * 4 + 3] >= 128 ? 1 : 0;
+        }
+        // (El borde del lienzo, vacío: ahí cierran los contornos.)
+        for (let i = 0; i < ancho; i++) {
+            rejilla[i] = 0;
+            rejilla[(alto - 1) * ancho + i] = 0;
+        }
+        for (let j = 0; j < alto; j++) {
+            rejilla[j * ancho] = 0;
+            rejilla[j * ancho + ancho - 1] = 0;
+        }
+        const minimo = 16;
+        const d = contornosDeRejilla(rejilla, ancho, alto)
+            .filter((lazo) => lazo.length >= minimo)
+            .map((lazo) => simplificarLazo(lazo, 0.9).map((q) => [(q[0] - 1) / escala + caja.x, (q[1] - 1) / escala + caja.y]))
+            .filter((lazo) => lazo.length >= 3)
+            .map((lazo) => "M" + lazo.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L") + "Z").join("");
+        if (!d) {
+            return;
+        }
+        const dato = color.get(v);
+        ["es-fondo", "es-raya"].forEach((clase) => {
+            const raya = document.createElementNS(svgNS, "path");
+            raya.setAttribute("d", d);
+            raya.setAttribute("class", "mapa-borde-de-region " + clase);
+            raya.setAttribute("vector-effect", "non-scaling-stroke");
+            if (clase === "es-raya" && /^\d+$/.test(dato)) {
+                raya.style.setProperty("--mapa-dato", "var(--mapa-dato-" + dato + ")");
+            }
+            grupo.appendChild(raya);
+        });
+    });
+    const paisesG = paises[0].closest(".mapa-formas") || paises[0].parentNode;
+    paisesG.parentNode.insertBefore(grupo, paisesG.nextSibling);
+}
+
+// El borde de lo pintado (1 en la rejilla): lazos de [x, y] en casillas.
+function contornosDeRejilla(rejilla, ancho, alto) {
+    const vecinos = new Map();
+    const unir = (a, b) => {
+        (vecinos.get(a) || vecinos.set(a, []).get(a)).push(b);
+        (vecinos.get(b) || vecinos.set(b, []).get(b)).push(a);
+    };
+    const ancho2 = 2 * ancho + 4;
+    const llave = (x, y) => y * ancho2 + x;
+    const en = (i, j) => rejilla[j * ancho + i];
+    for (let j = 0; j < alto - 1; j++) {
+        for (let i = 0; i < ancho - 1; i++) {
+            const caso = en(i, j) * 8 + en(i + 1, j) * 4 + en(i + 1, j + 1) * 2 + en(i, j + 1);
+            if (caso === 0 || caso === 15) {
+                continue;
+            }
+            const T = llave(2 * i + 2, 2 * j + 1);
+            const R = llave(2 * i + 3, 2 * j + 2);
+            const B = llave(2 * i + 2, 2 * j + 3);
+            const L = llave(2 * i + 1, 2 * j + 2);
+            switch (caso) {
+            case 1: case 14: unir(L, B); break;
+            case 2: case 13: unir(B, R); break;
+            case 3: case 12: unir(L, R); break;
+            case 4: case 11: unir(T, R); break;
+            case 6: case 9: unir(T, B); break;
+            case 7: case 8: unir(T, L); break;
+            case 5: unir(T, R); unir(L, B); break;
+            case 10: unir(T, L); unir(B, R); break;
+            default: break;
+            }
+        }
+    }
+    const vistos = new Set();
+    const lazos = [];
+    vecinos.forEach((_, inicio) => {
+        if (vistos.has(inicio)) {
+            return;
+        }
+        const lazo = [];
+        let antes = -1;
+        let ahora = inicio;
+        while (ahora !== undefined && !vistos.has(ahora)) {
+            vistos.add(ahora);
+            lazo.push([(ahora % ancho2) / 2, Math.floor(ahora / ancho2) / 2]);
+            const [a, b] = vecinos.get(ahora);
+            const siguiente = a !== antes && !vistos.has(a) ? a : b !== antes && !vistos.has(b) ? b : undefined;
+            antes = ahora;
+            ahora = siguiente;
+        }
+        if (lazo.length >= 3) {
+            lazos.push(lazo);
+        }
+    });
+    return lazos;
+}
+
+// Douglas-Peucker en un lazo cerrado (partido por el punto más lejano del
+// primero).
+function simplificarLazo(puntos, tolerancia) {
+    const tramo = (lista) => {
+        if (lista.length < 3) {
+            return lista;
+        }
+        const [ax, ay] = lista[0];
+        const [bx, by] = lista[lista.length - 1];
+        const largo = Math.hypot(bx - ax, by - ay) || 1;
+        let lejos = -1;
+        let cual = 0;
+        for (let k = 1; k < lista.length - 1; k++) {
+            const [px, py] = lista[k];
+            const dist = Math.abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / largo;
+            if (dist > lejos) {
+                lejos = dist;
+                cual = k;
+            }
+        }
+        if (lejos <= tolerancia) {
+            return [lista[0], lista[lista.length - 1]];
+        }
+        return tramo(lista.slice(0, cual + 1)).slice(0, -1).concat(tramo(lista.slice(cual)));
+    };
+    let lejos = 0;
+    let cual = 0;
+    puntos.forEach((p, k) => {
+        const dist = Math.hypot(p[0] - puntos[0][0], p[1] - puntos[0][1]);
+        if (dist > lejos) {
+            lejos = dist;
+            cual = k;
+        }
+    });
+    const ida = tramo(puntos.slice(0, cual + 1));
+    const vuelta = tramo(puntos.slice(cual).concat([puntos[0]]));
+    return ida.slice(0, -1).concat(vuelta.slice(0, -1));
 }
 
 // LA DIPLOMACIA: quién es amigo y quién enemigo del país de debajo del
@@ -1112,6 +1302,35 @@ function panelesQuietos(mando) {
     return mando.caja.classList.contains("es-estrecha") || mando.caja.classList.contains("es-atracada");
 }
 
+// EL ALTO DEL MAPA, A LA MEDIDA DE LA VENTANA (desde el 26-12-2026): en
+// una pantalla ancha (es-atracada), el mapa llega justo hasta abajo de la
+// ventana (con la página arriba del todo), así que el mapa entero, el zoom
+// y la tira de modos se ven sin desplazar la página. Nunca menos de 320 px.
+// Devuelve si ha cambiado (y entonces hay que rehacer el mapa).
+function ajustarAltoDelMapa(mando) {
+    const lienzo = mando.lienzo;
+    const antes = lienzo.style.getPropertyValue("--mapa-alto");
+    let ahora = "";
+    if (mando.caja.classList.contains("es-atracada")) {
+        const pagina = mando.caja.closest(".mundo-page");
+        const desde = pagina ? pagina.getBoundingClientRect().top - pagina.scrollTop : -window.scrollY;
+        const arriba = lienzo.getBoundingClientRect().top - desde;
+        const ventana = pagina ? pagina.clientHeight : window.innerHeight;
+        // Abajo: el margen de la página y el borde de la caja.
+        const abajo = pagina ? parseFloat(getComputedStyle(pagina).paddingBottom) || 0 : 0;
+        ahora = Math.max(320, Math.round(ventana - arriba - abajo - 4)) + "px";
+    }
+    if (ahora === antes) {
+        return false;
+    }
+    if (ahora) {
+        lienzo.style.setProperty("--mapa-alto", ahora);
+    } else {
+        lienzo.style.removeProperty("--mapa-alto");
+    }
+    return true;
+}
+
 function alturaDelMenuDeMapa(mando) {
     const menu = mando.caja.querySelector("[data-mapa-mandos]");
     if (!menu) {
@@ -1128,6 +1347,9 @@ function alturaDelMenuDeMapa(mando) {
         // mapa y los paneles en una columna a su lado (es-atracada); nada
         // flota encima del dibujo.
         mando.caja.classList.toggle("es-atracada", !estrecha && !mando.aPantalla);
+        if (ajustarAltoDelMapa(mando)) {
+            requestAnimationFrame(() => rehacerMapa(mando));
+        }
         // El zoom: estrecha, encima del mapa (debajo, la barra de escala,
         // que va al fondo de la caja, se le montaría); si no, después del
         // mapa, flotando abajo a la derecha.
@@ -1410,6 +1632,69 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
     return poner;
 }
 
+// EL MAPA A TODA LA PANTALLA (las páginas de mapa: main.es-mapa-entero).
+// Las migas, el título con sus datos y la barra de herramientas (buscador,
+// capas, leyenda, medir) se pliegan en un desplegable: un botón redondo en
+// la esquina del mapa los enseña y los esconde. Plegado, el título sigue
+// ahí para el lector de pantalla (visually-hidden: no tiene nada que se
+// pueda pulsar); las migas y la barra, escondidas de verdad. Se recuerda
+// cómo se dejó.
+function prepararDesplegableDeMapa(mando, arriba) {
+    const principal = document.getElementById("main-content");
+    const pagina = mando.caja.closest(".mundo-mapa-page");
+    const cabecera = pagina ? pagina.querySelector(".mundo-cabecera") : null;
+    if (!principal || !principal.classList.contains("es-mapa-entero") || !cabecera) {
+        return;
+    }
+    const titulo = cabecera.querySelector(".mundo-titulo");
+    const resto = Array.from(cabecera.children).filter((e) => e !== titulo);
+    cabecera.id = cabecera.id || "mapa-cabecera";
+    arriba.id = arriba.id || "mapa-ui-arriba";
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "mapa-redondo mapa-desplegar";
+    boton.setAttribute("aria-controls", cabecera.id + " " + arriba.id);
+    boton.innerHTML = '<span class="mapa-icono" aria-hidden="true">ⓘ</span>'
+        + '<span class="visually-hidden">Título, navegación y herramientas del mapa</span>';
+    const poner = (abierto, guardar) => {
+        resto.forEach((e) => { e.hidden = !abierto; });
+        arriba.hidden = !abierto;
+        cabecera.classList.toggle("esta-plegada", !abierto);
+        if (titulo) {
+            titulo.classList.toggle("visually-hidden", !abierto);
+        }
+        boton.setAttribute("aria-expanded", String(abierto));
+        boton.title = abierto ? "Esconder el título y las herramientas" : "Ver el título y las herramientas";
+        mando.caja.classList.toggle("con-desplegable-abierto", abierto);
+        if (guardar) {
+            try {
+                localStorage.setItem("mapa-desplegado", abierto ? "1" : "0");
+            } catch (error) {
+                // Sin almacenamiento: no se recuerda, sin más.
+            }
+            window.dispatchEvent(new Event("resize"));
+        }
+    };
+    boton.addEventListener("click", () => {
+        poner(arriba.hidden, true);
+        if (!arriba.hidden) {
+            const campo = arriba.querySelector("input");
+            if (campo) {
+                campo.focus();
+            }
+        }
+    });
+    mando.caja.insertBefore(boton, mando.lienzo);
+    mando.desplegable = { abrir: () => poner(true, true), estaAbierto: () => !arriba.hidden };
+    let abierto = false;
+    try {
+        abierto = localStorage.getItem("mapa-desplegado") === "1";
+    } catch (error) {
+        abierto = false;
+    }
+    poner(abierto, false);
+}
+
 function prepararInterfazDeMapa(mando) {
     const menu = mando.caja.querySelector("[data-mapa-mandos]");
     if (!menu) {
@@ -1432,6 +1717,7 @@ function prepararInterfazDeMapa(mando) {
     mando.caja.insertBefore(arriba, mando.lienzo);
     mando.buscador = buscador;
     mando.pastillas = pastillas;
+    prepararDesplegableDeMapa(mando, arriba);
 
     // ABAJO A LA DERECHA: el zoom, con los botones de siempre (los mismos
     // elementos: ya llevan lo suyo), redondos y en columna.

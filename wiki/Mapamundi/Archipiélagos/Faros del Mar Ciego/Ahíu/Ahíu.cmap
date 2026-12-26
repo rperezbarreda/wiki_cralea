@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Ahíu",
   "page": "Ahíu",
-  "width": 1165,
-  "height": 1053,
+  "width": 986,
+  "height": 1533,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 920.5,
-    "y": 786.8,
-    "w": 36.4,
-    "h": 32.9
+    "x": 1399.28,
+    "y": 1056.06,
+    "w": 30.8,
+    "h": 47.9
   }
 }

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Última lágrima",
+  "page": "Última lágrima",
+  "width": 1219,
+  "height": 1733,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "ultima-lagrima_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 2609.7,
+    "y": 1108.5,
+    "w": 50.8,
+    "h": 72.2
+  }
+}

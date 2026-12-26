@@ -6,40 +6,40 @@
     },
     "cambios": [
         {
-            "titulo": "Columna Calcinada",
-            "url": "/wiki/lugares/azarasia/union_de_las_cumbres_calcinadas/columna_calcinada.html",
+            "titulo": "Flemasse",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/flemasse.html",
             "fecha": "2026-12-26"
         },
         {
-            "titulo": "Mata Adormecida",
-            "url": "/wiki/lugares/azarasia/reino_de_oritania/mata_adormecida.html",
-            "fecha": "2026-12-25"
+            "titulo": "Vauperrin",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/vauperrin.html",
+            "fecha": "2026-12-26"
         },
         {
-            "titulo": "Dominio de Drul",
-            "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/dominio_de_drul/dominio_de_drul.html",
-            "fecha": "2026-12-25"
+            "titulo": "Bréval",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/breval.html",
+            "fecha": "2026-12-26"
         },
         {
-            "titulo": "Isla de Serevla",
-            "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/isla_de_serevla/isla_de_serevla.html",
-            "fecha": "2026-12-25"
+            "titulo": "Clairmurmulle",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/clairmurmulle.html",
+            "fecha": "2026-12-26"
         },
         {
-            "titulo": "Horda de Rul",
-            "url": "/wiki/mapamundi/partaria/horda_de_rul/horda_de_rul.html",
-            "fecha": "2026-12-25"
+            "titulo": "Durnèges",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/durneges.html",
+            "fecha": "2026-12-26"
         },
         {
-            "titulo": "Tribu Tuzno",
-            "url": "/wiki/mapamundi/partaria/tribu_tuzno/tribu_tuzno.html",
-            "fecha": "2026-12-25"
+            "titulo": "Fergreneux",
+            "url": "/wiki/lugares/azarasia/condado_de_burcrelle/fergreneux.html",
+            "fecha": "2026-12-26"
         }
     ],
     "progreso": {
-        "paginas": 359,
-        "escritas": 249,
-        "campos": 3393,
-        "decididos": 1319
+        "paginas": 378,
+        "escritas": 255,
+        "campos": 3697,
+        "decididos": 1376
     }
 }

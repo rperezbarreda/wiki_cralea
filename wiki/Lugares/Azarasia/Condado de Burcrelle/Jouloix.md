@@ -5,7 +5,7 @@ infobox: Ciudad
 tags: [Lugares, Ciudades]
 image:
 tipo: Ciudad
-ubicación: "[[Condado de Burcrelle]]"
+ubicación: "[[Clairmurmulle]], [[Condado de Burcrelle]]"
 gobernante:
 forma de gobierno:
 población:

@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Nahuatzal",
   "page": "Nahuatzal",
-  "width": 1130,
-  "height": 1091,
+  "width": 1101,
+  "height": 1434,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 552.1,
-    "y": 495.7,
-    "w": 35.3,
-    "h": 34.1
+    "x": 1026.12,
+    "y": 760.26,
+    "w": 34.4,
+    "h": 44.8
   }
 }

@@ -72,7 +72,7 @@ abres el mapa allí y lo guardas, puede perderlo):
                                         (la bandera o el blasón), como un
                                         pin grande
     shapes[].kind: "vecino" | "provincia" | "lago" | "mar" | "bahia" | "estrecho" | "bosque" |
-                   "montana" | "desierto" | "pantano" | "valle"
+                   "montana" | "desierto" | "pantano" | "valle" | "hielo"
                                         qué clase de zona es: cada una
                                         lleva su trama (olas, árboles,
                                         montes, rayado…) encima de su color
@@ -86,6 +86,9 @@ abres el mapa allí y lo guardas, puede perderlo):
                                         "abajo-derecha"…), o donde se
                                         quiera: {"x": 812, "y": 240} (su
                                         centro; desde el 25-12-2026)
+    shapes[].holes: [[{x, y}…], …]       lo que se le quita a una zona por
+                                        dentro (una isla en medio): huecos
+                                        (desde el 26-12-2026)
     labels[].replacesName: "Golfo de X" el nombre automático al que
                                         sustituye ese texto (lo pone el
                                         editor al «colocarlo a mano»):
@@ -291,7 +294,7 @@ RAYAS_QUE_NO_PASAN = ("frontera",)
 # Las zonas que sí pasan: las de la naturaleza. Los países vecinos, las
 # provincias y las regiones sin clase son divisiones políticas (el
 # mapamundi tiene las suyas).
-ZONAS_QUE_PASAN = ("lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle")
+ZONAS_QUE_PASAN = ("lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle", "hielo")
 # Con tantos sitios, los pines del mapamundi, más pequeños (en píxeles de
 # pantalla; los demás mapas, PIN_EN_PANTALLA de mundo-mapa.js: 15). Sus
 # nombres no encogen con ellos: se leen igual.
@@ -806,7 +809,8 @@ TAMANOS_DE_EMBLEMA = {"pequeno": 0.8, "mediano": 1.2, "grande": 1.7}
 TIPOS_DE_ZONA = {"vecino": ("país vecino", "#9a8fb0"), "provincia": ("provincia o comarca", "#f5ce6c"),
                  "lago": ("lago", "#3f8fd2"), "mar": ("mar", "#2f6fb0"), "bahia": ("bahía o golfo", "#3a7fc2"), "estrecho": ("estrecho o canal", "#3577b8"), "bosque": ("bosque", "#2e7d32"),
                  "montana": ("montaña", "#8d6e63"), "desierto": ("desierto", "#e0c27a"),
-                 "pantano": ("pantano o ciénaga", "#6b7d3a"), "valle": ("valle o llanura", "#9ccc65")}
+                 "pantano": ("pantano o ciénaga", "#6b7d3a"), "valle": ("valle o llanura", "#9ccc65"),
+                 "hielo": ("hielo o glaciar", "#cfe6ee")}
 # Dónde va la rosa de los vientos.
 RINCONES_DE_ROSA = ("arriba-izquierda", "arriba-derecha", "abajo-izquierda", "abajo-derecha")
 # Las rayas por las que se viaja (las que forman la red de caminos para
@@ -820,7 +824,7 @@ LO_RAPIDA = {"camino": 0, "ruta": 1, "maritima": 2, "sendero": 3}
 # ("travelFactor" en el .cmap, «Viajar por aquí» en el editor); si no, el
 # de su clase. Los mismos números que DIFICULTAD_DE_ZONA en mapas.js.
 CAMPO_ABIERTO = 2
-DIFICULTAD_DE_ZONA = {"bosque": 3, "montana": 4, "pantano": 4, "desierto": 3, "valle": 2, "lago": -1, "mar": -1, "bahia": -1, "estrecho": -1}
+DIFICULTAD_DE_ZONA = {"bosque": 3, "montana": 4, "pantano": 4, "desierto": 3, "valle": 2, "hielo": 6, "lago": -1, "mar": -1, "bahia": -1, "estrecho": -1}
 
 
 def _rosa_valida(valor):
@@ -1394,6 +1398,13 @@ def _trama(tipo, s, ident):
         def hierba(x, y):
             return "M%s %s l%s %s l%s %s" % (c(x - s * 0.07), c(y - s * 0.1), c(s * 0.07), c(s * 0.1), c(s * 0.07), c(-s * 0.1))
         dentro = '<path d="%s %s"%s></path>' % (hierba(s * 0.3, s * 0.3), hierba(s * 0.8, s * 0.75), oscura)
+    elif tipo == "hielo":
+        # Grietas quebradas (desde el 26-12-2026).
+        def grieta(x, y):
+            return ("M%s %s l%s %s l%s %s l%s %s" % (c(x - s * 0.16), c(y), c(s * 0.1), c(-s * 0.06), c(s * 0.08), c(s * 0.08),
+                                                   c(s * 0.14), c(-s * 0.05)))
+        dentro = ('<path d="%s %s" stroke="#1d4a5c" stroke-opacity="0.5" fill="none" stroke-width="%s"'
+                  ' stroke-linecap="round" stroke-linejoin="round"></path>' % (grieta(s * 0.3, s * 0.3), grieta(s * 0.75, s * 0.78), c(g)))
     else:
         return ""
     return ('<pattern id="%s" patternUnits="userSpaceOnUse" width="%s" height="%s">%s</pattern>'
@@ -1427,7 +1438,7 @@ def _muestra_de_zona(tipo, color, n):
 # el editor (nombresNaturales en mapas.js).
 
 # Las zonas que llevan nombre escrito (un país vecino, no: ya se ve el suyo).
-ZONAS_CON_NOMBRE = ("provincia", "lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle")
+ZONAS_CON_NOMBRE = ("provincia", "lago", "mar", "bahia", "estrecho", "bosque", "montana", "desierto", "pantano", "valle", "hielo")
 # Ancho medio de una letra, en tamaños de letra (mayúsculas de las zonas y
 # la cursiva de los ríos).
 ANCHO_DE_MAYUSCULA = 0.74
@@ -1951,6 +1962,20 @@ def _formas(crudo):
         for f in salen:
             if f is not mayor:
                 f["sin_nombre"] = True
+    # Los huecos ("holes", desde el 26-12-2026: lo que se le quita por
+    # dentro, como una isla en medio de un estrecho), cada uno en el trozo
+    # que lo tiene dentro.
+    huecos = crudo.get("holes")
+    for hueco in huecos if isinstance(huecos, list) else []:
+        suyo = _forma(dict(crudo, points=hueco))
+        if not suyo:
+            continue
+        p = suyo["puntos"]
+        centro = (sum(x for x, _ in p) / len(p), sum(y for _, y in p) / len(p))
+        for f in salen:
+            if _dentro(p[0], f["puntos"]) or _dentro(centro, f["puntos"]):
+                f.setdefault("huecos", []).append(p)
+                break
     return salen
 
 
@@ -2340,7 +2365,8 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                              ancho, alto, opacidad))
         trozos.append("</g>")
         capas.append({"id": capa["id"], "nombre": capa["nombre"],
-                      "visible": capa["visible"], "imagen": capa["imagen"]})
+                      "visible": capa["visible"], "imagen": capa["imagen"],
+                      "url": url, "peque": peque if url else ""})
 
     # ---- LAS FORMAS ----
     # El dibujo primero y lo que se puede pulsar después, porque en SVG
@@ -2396,6 +2422,10 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         puntos_antes += len(antes)
         puntos_despues += len(despues)
         coordenadas = _trazo(despues)
+        if forma.get("huecos"):
+            # Los huecos van en el mismo camino, y se vacían con evenodd
+            # (el atributo va pegado al "d").
+            coordenadas += "".join(_trazo(simplificar(h, detalle)) for h in forma["huecos"]) + '" fill-rule="evenodd'
         tipo_zona = forma["tipo"]
         color = forma["color"] or (TIPOS_DE_ZONA[tipo_zona][1] if tipo_zona else "")
         # La trama de su clase de zona, encima del color (sin ratón: no

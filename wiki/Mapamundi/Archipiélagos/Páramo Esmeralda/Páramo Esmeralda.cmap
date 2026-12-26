@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa del Páramo Esmeralda",
+  "page": "Páramo Esmeralda",
+  "width": 1690,
+  "height": 1754,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "paramo-esmeralda_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 2492.6,
+    "y": 1119.9,
+    "w": 48.3,
+    "h": 50.1
+  }
+}

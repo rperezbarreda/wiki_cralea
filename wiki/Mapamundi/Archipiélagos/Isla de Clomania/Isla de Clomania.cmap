@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de la Isla de Clomania",
+  "page": "Isla de Clomania",
+  "width": 900,
+  "height": 1745,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "isla-de-clomania_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 250.9,
+    "y": 415.3,
+    "w": 36.0,
+    "h": 69.8
+  }
+}

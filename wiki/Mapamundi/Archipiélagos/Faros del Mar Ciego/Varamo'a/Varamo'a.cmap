@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Varamo'a",
   "page": "Varamo'a",
-  "width": 1462,
-  "height": 886,
+  "width": 1459,
+  "height": 1312,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 980.4,
-    "y": 838.6,
-    "w": 45.7,
-    "h": 27.7
+    "x": 1463.53,
+    "y": 1103.08,
+    "w": 45.6,
+    "h": 41.0
   }
 }

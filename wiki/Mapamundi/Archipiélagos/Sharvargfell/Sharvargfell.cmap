@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Sharvargfell",
+  "page": "Sharvargfell",
+  "width": 1689,
+  "height": 862,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "sharvargfell_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 2650.0,
+    "y": 661.8,
+    "w": 129.9,
+    "h": 66.3
+  }
+}

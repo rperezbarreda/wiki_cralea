@@ -2,8 +2,8 @@
   "version": "1.0",
   "title": "Mapa de Tzintara",
   "page": "Tzintara",
-  "width": 886,
-  "height": 851,
+  "width": 790,
+  "height": 1149,
   "layers": [
     {
       "id": "base",
@@ -19,9 +19,9 @@
   "lines": [],
   "world": {
     "map": "Mapamundi de Cralëa.cmap",
-    "x": 570.6,
-    "y": 470.2,
-    "w": 27.7,
-    "h": 26.6
+    "x": 1045.4,
+    "y": 735.11,
+    "w": 24.7,
+    "h": 35.9
   }
 }

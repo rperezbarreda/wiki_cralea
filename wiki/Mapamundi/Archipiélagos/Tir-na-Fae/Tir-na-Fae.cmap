@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "title": "Mapa de Tir-na-Fae",
+  "page": "Tir-na-Fae",
+  "width": 1216,
+  "height": 1720,
+  "layers": [
+    {
+      "id": "base",
+      "name": "Mapa",
+      "image": "tir-na-fae_mapa.webp",
+      "opacity": 1,
+      "zIndex": 0,
+      "visible": true
+    }
+  ],
+  "pins": [],
+  "shapes": [],
+  "lines": [],
+  "world": {
+    "map": "Mapamundi de Cralëa.cmap",
+    "x": 224.9,
+    "y": 542.3,
+    "w": 30.4,
+    "h": 43.0
+  }
+}
