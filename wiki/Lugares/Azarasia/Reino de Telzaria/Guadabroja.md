@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Pueblo
-ubicación: "[[Reino de Telzaria]]"
+ubicación: "[[Qamaría]], [[Reino de Telzaria]]"
 gobernante:
 forma de gobierno:
 población:

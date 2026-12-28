@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Puerto
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Valle Espada]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Fortaleza
-ubicación: "[[Marquesado de Setra]]"
+ubicación: "[[Merovena]], [[Marquesado de Setra]]"
 gobernante:
 forma de gobierno:
 población:

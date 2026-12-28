@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Fortaleza
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Terrafilosa]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

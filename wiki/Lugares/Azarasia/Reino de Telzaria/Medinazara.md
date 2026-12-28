@@ -5,7 +5,7 @@ infobox: "Capital"
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Reino de Telzaria]]"
+ubicación: "[[Qamaría]], [[Reino de Telzaria]]"
 gobernante:
 forma de gobierno:
 población:

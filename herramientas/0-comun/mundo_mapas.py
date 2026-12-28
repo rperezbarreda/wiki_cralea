@@ -2007,6 +2007,9 @@ def _forma(crudo):
         "viaje": _dificultad(crudo.get("travelFactor")),
         # Su nombre escrito no sale (lo ha quitado el editor).
         "sin_nombre": crudo.get("hideName") is True,
+        # La capital del país, si también lo es de esta provincia («capital»
+        # con su nombre, desde el 26-12-2026).
+        "capital": str(crudo.get("capital") or "").strip(),
     }
 
 
@@ -2485,7 +2488,10 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
         capital_de = ""
         if tipo_zona == "provincia":
             capital_de = next(("capital: " + (p.get("etiqueta") or p.get("pagina")) for p in mapa.get("pines") or []
-                               if p.get("tipo") == "capital-provincial" and not p.get("vecino") and (p.get("etiqueta") or p.get("pagina"))
+                               if not p.get("vecino") and (p.get("etiqueta") or p.get("pagina"))
+                               and (p.get("tipo") == "capital-provincial"
+                                    or (p.get("tipo") == "capital" and forma.get("capital")
+                                        and forma.get("capital") in (p.get("etiqueta"), p.get("pagina"))))
                                and _dentro((p["x"], p["y"]), antes)), "")
         datos = _datos_del_globo(nombre, " · ".join(x for x in (que_zona, capital_de, _nota(elegido["destino"], url)) if x), "")
         # Su clase de zona, para el desplegable de «zonas» de los mandos
@@ -2679,6 +2685,17 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
     base = max(ancho, alto)
     letreros = []
     curvas = 0
+    # Cada texto, político (el nombre de un país, una provincia o un sitio)
+    # o de la tierra (un monte, un bosque, un mar, un río): los modos
+    # político y de provincias de la web esconden los de la tierra
+    # (es-geografico). Lo dice lo que sustituye o, si no sustituye nada, el
+    # propio texto.
+    politicos = {_sin_tildes(n).lower() for f in (mapa.get("formas") or []) if f["tipo"] in ("", "vecino", "provincia")
+                 for n in (f["etiqueta"], f["pagina"]) if n}
+    politicos |= {_sin_tildes(n).lower() for p in (mapa.get("pines") or []) for n in (p.get("etiqueta"), p.get("pagina")) if n}
+    def de_que(tx):
+        clave = _sin_tildes(" ".join((tx.get("sustituye") or tx["texto"]).split())).lower()
+        return " es-politico" if clave in politicos else " es-geografico"
     for tx in mapa.get("textos") or []:
         tam = tx["pixeles"] or base / TAMANOS_DE_TEXTO[tx["tamano"]]
         giro = (' transform="rotate(%s %s %s)"' % (_cifra(tx["giro"]), _cifra(tx["x"]), _cifra(tx["y"]))
@@ -2700,7 +2717,7 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
                 letreros.append('<text class="mapa-texto es-letra-%s%s" font-size="%s" stroke-width="%s"'
                                 ' dominant-baseline="central"%s%s><textPath href="#%s" startOffset="50%%"'
                                 ' text-anchor="middle">%s</textPath></text>'
-                                % (tx["letra"], "" if tx["cursiva"] else " es-recta", _cifra(tam), _cifra(tam * 0.16),
+                                % (tx["letra"], ("" if tx["cursiva"] else " es-recta") + de_que(tx), _cifra(tam), _cifra(tam * 0.16),
                                    (' dy="%s"' % _cifra(_corrimiento(k, len(lineas)) * tam)) if len(lineas) > 1 else "",
                                    color, ident, html.escape(linea)))
             continue
@@ -2712,7 +2729,7 @@ def pintar(mapa, pagina_a, mapa_a, imagen_a, detalle=None, avisar=None, region_d
             contenido = html.escape(tx["texto"])
         letreros.append('<text class="mapa-texto es-letra-%s%s" x="%s" y="%s" font-size="%s" stroke-width="%s"'
                         ' text-anchor="middle" dominant-baseline="central"%s%s>%s</text>'
-                        % (tx["letra"], "" if tx["cursiva"] else " es-recta", _cifra(tx["x"]), _cifra(tx["y"]), _cifra(tam), _cifra(tam * 0.16),
+                        % (tx["letra"], ("" if tx["cursiva"] else " es-recta") + de_que(tx), _cifra(tx["x"]), _cifra(tx["y"]), _cifra(tam), _cifra(tam * 0.16),
                            giro, color, contenido))
     if letreros:
         trozos.append('<g class="mapa-textos">%s</g>' % "".join(letreros))

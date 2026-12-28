@@ -1,11 +1,11 @@
 ---
-title: "Miegobro"
+title: "Miélago"
 subtitle: ""
 infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Pueblo
-ubicación: "[[Reino de Zaustilla]]"
+ubicación: "[[Valdepliego]], [[Reino de Zaustilla]]"
 gobernante:
 forma de gobierno:
 población:

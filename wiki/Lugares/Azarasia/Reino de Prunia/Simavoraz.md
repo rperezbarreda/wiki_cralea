@@ -5,7 +5,7 @@ infobox: "Mazmorra o ruina"
 tags: [Lugares, Mazmorras y ruinas]
 image:
 tipo: Ruina
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Valle Espada]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

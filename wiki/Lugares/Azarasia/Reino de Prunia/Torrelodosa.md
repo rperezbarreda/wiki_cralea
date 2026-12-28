@@ -5,7 +5,7 @@ infobox: "Capital"
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Terrafilosa]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

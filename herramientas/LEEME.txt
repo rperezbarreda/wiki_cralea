@@ -1163,6 +1163,40 @@
           al lado que ven esas costas. Y en todo el mapamundi se quitó la
           raya negra de la costa: la costa empieza justo por dentro y la
           tapan los anillos (los lagos sí la conservan).
+        · MÁS DE LOS MAPAS DE LA WEB (26-12-2026, por la tarde).
+          - Diplomacia: los países sin nada entre ellos en las fichas,
+            «neutrales» (--mapa-dato-neutral), con su fila en la leyenda.
+          - Los modos político y de provincias esconden los nombres de la
+            tierra (montes, bosques, mares, ríos): los textos escritos a
+            mano llevan es-geografico o es-politico (mundo_mapas.py: es
+            político si lo que sustituye, o el propio texto, es el nombre
+            de un país, una provincia o un sitio del mapa).
+          - La tira de modos: buscar y ruta, dos botones al principio
+            (ponerBuscarYRutaEnLaTira: el buscador sale en una cajita
+            encima de la tira); «todo» y «solo la imagen», los últimos.
+          - La leyenda de los modos con datos, arriba a la derecha del
+            mapa, se mueve por su cabeza y se pliega (hacerLeyendaMovible);
+            la leyenda del mapa (pastilla «leyenda») es un panel libre: flota
+            arriba a la derecha también en pantalla ancha, sin quitarle
+            sitio al mapa, se mueve y se pliega (es-libre en
+            hacerPanelDeMapa).
+          - Las migas, siempre a la vista, fuera del desplegable.
+        · LOS MODOS DEL MAPA DENTRO DE UN PAÍS (26-12-2026). El mapa de un
+          país lleva su ficha en el <svg> (data-mapa-pais, la pone
+          con_fichas_en_el_mapa con el «page» del mapa). Con ella: el modo
+          de región se llama «provincias» y pinta cada provincia de un
+          color, con su nombre; no salen los de gobierno, religión y
+          pueblos (es un solo país); y la diplomacia enseña de salida las
+          relaciones del país (sus provincias son «el país»), sin pasar el
+          ratón (pasarlo por un vecino enseña las suyas). En todos los
+          mapas: el político lleva los ríos, y en el de siempre no salen
+          los nombres de las provincias (data-mapa-modo en el <svg>).
+          La capital del país también puede ser la de su provincia: la
+          provincia lo apunta en «capital» (su nombre) y la web la pone
+          como su capital.
+          Comprobación nueva, 4-comprobar/provincias-completas.py: avisa si
+          las provincias de un mapa no cubren todo su país, se pisan o se
+          salen de él (lo mismo, en la revisión de la app).
         · EL MAPA A TODA LA PANTALLA Y TRECE REINOS NUEVOS (26-12-2026).
           Las páginas de mapa (plantilla mundo-mapa.html: main con
           es-mapa-entero) van sin marco ni márgenes, de lado a lado; las

@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Torre
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Cuentolumbre]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

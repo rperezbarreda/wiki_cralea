@@ -5,7 +5,7 @@ infobox: "Capital"
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Orden de Clodia]]"
+ubicación: "[[Campos de Valor]], [[Orden de Clodia]]"
 gobernante:
 forma de gobierno:
 población:

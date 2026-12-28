@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Pueblo
-ubicación: "[[Reino de Neclaverna]]"
+ubicación: "[[Ardeluna]], [[Reino de Neclaverna]]"
 gobernante:
 forma de gobierno:
 población:

@@ -5,7 +5,7 @@ infobox: "Capital"
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Reino de Neclaverna]]"
+ubicación: "[[Brumassà]], [[Reino de Neclaverna]]"
 gobernante:
 forma de gobierno:
 población:

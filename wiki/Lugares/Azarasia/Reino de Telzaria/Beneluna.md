@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Puerto
-ubicación: "[[Reino de Telzaria]]"
+ubicación: "[[Zoravena]], [[Reino de Telzaria]]"
 gobernante:
 forma de gobierno:
 población:

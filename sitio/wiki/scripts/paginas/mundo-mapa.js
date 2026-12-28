@@ -366,7 +366,9 @@ function prepararVistasDeMapa(mando) {
             tipos(["capital", "capital-provincial", "ciudad"]);
             poner(una("[data-mapa-provincias]"), true);
             poner(una("[data-mapa-tramas]"), false);
-            rayas(false, false, false);
+            // Con los ríos (desde el 26-12-2026): ayudan a ver por dónde van
+            // las fronteras.
+            rayas(false, true, false);
             zonas((clase) => !ZONAS_NATURALES_DE_MAPA.includes(clase) || clase === "lago" || clase === "mar" || clase === "bahia" || clase === "estrecho");
             nombres(true, false, true);
         },
@@ -412,6 +414,23 @@ function prepararVistasDeMapa(mando) {
             zonas((clase) => clase === "otra" || clase === "vecino");
         };
     });
+    // DENTRO DE UN PAÍS (su mapa lleva su ficha: data-mapa-pais), el de
+    // región es el de sus provincias: cada una de su color y con su nombre;
+    // y en la diplomacia, sus provincias son «el país».
+    const dePais = mando.dibujo.hasAttribute("data-mapa-pais");
+    if (dePais) {
+        VISTAS.region = () => {
+            VISTAS.politico();
+            poner(una("[data-mapa-provincias]"), true);
+            zonas((clase) => clase === "otra" || clase === "vecino" || clase === "provincia");
+            nombres(true, true, true);
+        };
+        VISTAS.diplomacia = () => {
+            VISTAS.politico();
+            poner(una("[data-mapa-provincias]"), true);
+            zonas((clase) => clase === "otra" || clase === "vecino" || clase === "provincia");
+        };
+    }
     // LOS MODOS DEL MAPA (como en los juegos de estrategia, Europa
     // Universalis y compañía): una tira de botones cuadrados con su dibujo
     // y su nombre, abajo, en el centro del mapa. El del modo que se ve,
@@ -421,17 +440,31 @@ function prepararVistasDeMapa(mando) {
     // DATOS: cada país del color de lo que dice su página (región,
     // gobierno, religión, pueblos) y la diplomacia (ver ponerDatosDeMapa).
     const conFichas = !!mando.dibujo.querySelector("[data-mapa-ficha]");
+    // (Dentro de un país, el gobierno, la religión y los pueblos no dicen
+    // nada: es uno solo. Quedan la región, que son sus provincias, y la
+    // diplomacia.)
+    // (Mostrar todo y solo la imagen, los últimos, tras los de datos.)
     const NOMBRES_DE_VISTA = [["siempre", "de siempre", "◎"], ["politico", "político", "⚑"], ["fisico", "físico", "⛰"],
-        ["rutas", "rutas", "⇢"], ["todo", "todo", "▦"], ["imagen", "solo la imagen", "▢"]]
-        .concat(conFichas ? MODOS_CON_DATOS_DE_MAPA.map(([valor, texto, icono]) => [valor, texto, icono, true]) : []);
+        ["rutas", "rutas", "⇢"]]
+        .concat(conFichas ? MODOS_CON_DATOS_DE_MAPA.filter(([valor]) => !dePais || valor === "region" || valor === "diplomacia")
+            .map(([valor, texto, icono]) => [valor, dePais && valor === "region" ? "provincias" : texto, icono, true]) : [])
+        .concat([["todo", "todo", "▦", "final"], ["imagen", "solo la imagen", "▢", "final"]]);
     const fila = document.createElement("div");
     fila.className = "mapa-modos";
     fila.setAttribute("role", "group");
     fila.setAttribute("aria-label", "Modos del mapa");
     let antes = false;
+    let antesFinal = false;
     const botonesDeVista = NOMBRES_DE_VISTA.map(([valor, texto, icono, deDatos]) => {
-        // Una raya entre los modos de siempre y los de datos.
-        if (deDatos && !antes) {
+        // Una raya entre los modos de siempre y los de datos, y otra antes
+        // de los dos últimos.
+        if (deDatos === "final" && !antesFinal) {
+            antesFinal = true;
+            const raya = document.createElement("span");
+            raya.className = "mapa-modos-raya";
+            raya.setAttribute("aria-hidden", "true");
+            fila.appendChild(raya);
+        } else if (deDatos === true && !antes) {
             antes = true;
             const raya = document.createElement("span");
             raya.className = "mapa-modos-raya";
@@ -464,6 +497,9 @@ function prepararVistasDeMapa(mando) {
     estado.setAttribute("role", "status");
     fila.insertBefore(estado, fila.firstChild);
     const marcarVista = (cual) => {
+        // (El modo, en el <svg>: mundo-mapa.css esconde con él los nombres
+        // de las provincias en el de siempre.)
+        mando.dibujo.setAttribute("data-mapa-modo", cual);
         botonesDeVista.forEach((b) => b.setAttribute("aria-pressed", b.value === cual ? "true" : "false"));
         const suyo = NOMBRES_DE_VISTA.find(([v]) => v === cual);
         estado.textContent = cual === "personalizada" ? "a tu manera" : suyo ? suyo[1] : "";
@@ -471,6 +507,7 @@ function prepararVistasDeMapa(mando) {
     marcarVista("siempre");
     caja.insertBefore(fila, mando.lienzo.nextSibling);
     mando.tiraDeModos = fila;
+    ponerBuscarYRutaEnLaTira(mando, fila);
     // LAS CASILLAS, POR PESTAÑAS: político, físico, rutas y sitios.
     const pestanas = repartirCapasEnPestanas(cuerpo);
 
@@ -529,6 +566,166 @@ function prepararVistasDeMapa(mando) {
 // Los colores, en mundo-mapa.css (--mapa-dato-1…, --mapa-dato-yo…): la
 // clase con-datos en el <svg> y data-mapa-dato en cada país.
 
+// EL BUSCADOR Y LA RUTA, EN LA TIRA DE ABAJO (desde el 26-12-2026): dos
+// botones al principio de la tira de modos. El de buscar abre el buscador
+// en una cajita encima de la tira (Escape o el botón otra vez la cierran);
+// el de la ruta es el de siempre (abre su panel).
+function ponerBuscarYRutaEnLaTira(mando, fila) {
+    const estado = fila.querySelector(".mapa-modos-estado");
+    const antesDe = estado ? estado.nextSibling : fila.firstChild;
+    const hacer = (icono, texto) => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "mapa-modo es-herramienta";
+        boton.title = texto;
+        boton.innerHTML = '<span class="mapa-modo-icono" aria-hidden="true">' + icono + '</span><span class="mapa-modo-nombre">' + texto + "</span>";
+        return boton;
+    };
+    let puestos = 0;
+    if (mando.buscador) {
+        const flota = document.createElement("div");
+        flota.className = "mapa-buscar-flota";
+        flota.id = "mapa-buscar-flota";
+        flota.hidden = true;
+        flota.appendChild(mando.buscador);
+        mando.caja.insertBefore(flota, fila);
+        const boton = hacer("⌕", "buscar");
+        boton.setAttribute("aria-controls", flota.id);
+        boton.setAttribute("aria-expanded", "false");
+        const poner = (abierto) => {
+            flota.hidden = !abierto;
+            boton.setAttribute("aria-expanded", String(abierto));
+            if (abierto) {
+                const campo = flota.querySelector("input");
+                if (campo) {
+                    campo.focus();
+                }
+            }
+        };
+        boton.addEventListener("click", () => poner(flota.hidden));
+        flota.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") {
+                poner(false);
+                boton.focus();
+            }
+        });
+        mando.abrirBuscador = () => poner(true);
+        fila.insertBefore(boton, antesDe);
+        puestos += 1;
+    }
+    const deRuta = mando.caja.querySelector("[data-mapa-ruta-boton]");
+    if (deRuta) {
+        deRuta.className = "mapa-modo es-herramienta";
+        deRuta.innerHTML = '<span class="mapa-modo-icono" aria-hidden="true">⇄</span><span class="mapa-modo-nombre">ruta</span>';
+        deRuta.setAttribute("aria-label", "Ruta entre dos puntos");
+        deRuta.title = "Ruta entre dos puntos";
+        fila.insertBefore(deRuta, antesDe);
+        puestos += 1;
+    }
+    if (puestos) {
+        const raya = document.createElement("span");
+        raya.className = "mapa-modos-raya";
+        raya.setAttribute("aria-hidden", "true");
+        fila.insertBefore(raya, antesDe);
+    }
+}
+
+// LA LEYENDA DE LOS MODOS CON DATOS: un recuadro arriba a la derecha del
+// mapa, que se mueve arrastrándolo por su título y se pliega con su botón
+// (desde el 26-12-2026). Dónde se dejó (en cada mapa) y si estaba plegada
+// se recuerdan mientras dure la visita (sessionStorage).
+function hacerLeyendaMovible(mando, caja) {
+    const cabeza = document.createElement("div");
+    cabeza.className = "mapa-datos-cabeza";
+    const plegar = document.createElement("button");
+    plegar.type = "button";
+    plegar.className = "mapa-datos-plegar";
+    const cuerpo = document.createElement("div");
+    cuerpo.className = "mapa-datos-cuerpo";
+    cuerpo.id = "mapa-datos-cuerpo";
+    plegar.setAttribute("aria-controls", cuerpo.id);
+    const asa = document.createElement("span");
+    asa.className = "mapa-datos-asa";
+    asa.setAttribute("aria-hidden", "true");
+    asa.textContent = "⠿";
+    cabeza.appendChild(asa);
+    cabeza.appendChild(plegar);
+    caja.appendChild(cabeza);
+    caja.appendChild(cuerpo);
+    const guardar = (clave, valor) => {
+        try {
+            sessionStorage.setItem("mapa-leyenda-" + clave, valor);
+        } catch (error) {
+            // Sin almacenamiento: no se recuerda.
+        }
+    };
+    const leer = (clave) => {
+        try {
+            return sessionStorage.getItem("mapa-leyenda-" + clave);
+        } catch (error) {
+            return null;
+        }
+    };
+    const ponerPlegada = (si) => {
+        cuerpo.hidden = si;
+        plegar.setAttribute("aria-expanded", String(!si));
+        plegar.textContent = si ? "▸" : "▾";
+        plegar.title = si ? "Desplegar la leyenda" : "Plegar la leyenda";
+        plegar.setAttribute("aria-label", plegar.title);
+        guardar("plegada", si ? "1" : "0");
+    };
+    plegar.addEventListener("click", () => ponerPlegada(!cuerpo.hidden));
+    ponerPlegada(leer("plegada") === "1");
+    // Arrastrar: por la cabeza (no por el botón). Se queda dentro del mapa.
+    const ponerSitio = (x, y) => {
+        const marco = mando.lienzo.getBoundingClientRect();
+        const suyo = caja.getBoundingClientRect();
+        const izq = Math.max(0, Math.min(marco.width - suyo.width, x));
+        const arr = Math.max(0, Math.min(marco.height - suyo.height, y));
+        caja.style.left = izq + "px";
+        caja.style.top = arr + "px";
+        caja.style.right = "auto";
+        caja.classList.add("esta-movida");
+        return [izq, arr];
+    };
+    let inicio = null;
+    cabeza.addEventListener("pointerdown", (evento) => {
+        if (evento.target.closest("button") || evento.button !== 0) {
+            return;
+        }
+        const suyo = caja.getBoundingClientRect();
+        const marco = mando.lienzo.getBoundingClientRect();
+        inicio = [evento.clientX - (suyo.left - marco.left), evento.clientY - (suyo.top - marco.top)];
+        cabeza.setPointerCapture(evento.pointerId);
+        evento.preventDefault();
+    });
+    cabeza.addEventListener("pointermove", (evento) => {
+        if (inicio) {
+            ponerSitio(evento.clientX - inicio[0], evento.clientY - inicio[1]);
+        }
+    });
+    const soltar = () => {
+        if (inicio) {
+            inicio = null;
+            guardar("sitio:" + location.pathname, JSON.stringify([parseFloat(caja.style.left) || 0, parseFloat(caja.style.top) || 0]));
+        }
+    };
+    cabeza.addEventListener("pointerup", soltar);
+    cabeza.addEventListener("pointercancel", soltar);
+    mando.recolocarLeyenda = () => {
+        let sitio = null;
+        try {
+            sitio = JSON.parse(leer("sitio:" + location.pathname) || "null");
+        } catch (error) {
+            sitio = null;
+        }
+        if (Array.isArray(sitio)) {
+            ponerSitio(sitio[0], sitio[1]);
+        }
+    };
+    return cuerpo;
+}
+
 function fichaDeMapa(el) {
     if (!el || !el.hasAttribute || !el.hasAttribute("data-mapa-ficha")) {
         return null;
@@ -547,10 +744,13 @@ function leyendaDeDatosDeMapa(mando) {
     if (!mando.leyendaDeDatos) {
         const caja = document.createElement("div");
         caja.className = "mapa-datos-leyenda";
-        caja.setAttribute("role", "status");
+        caja.setAttribute("role", "region");
+        caja.setAttribute("aria-label", "Leyenda del modo");
         caja.hidden = true;
-        mando.tiraDeModos.appendChild(caja);
-        mando.leyendaDeDatos = caja;
+        mando.caja.insertBefore(caja, mando.lienzo.nextSibling);
+        mando.leyendaCaja = caja;
+        mando.leyendaDeDatos = hacerLeyendaMovible(mando, caja);
+        mando.leyendaDeDatos.setAttribute("role", "status");
     }
     return mando.leyendaDeDatos;
 }
@@ -572,15 +772,23 @@ function ponerDatosDeMapa(mando, modo) {
     }
     const leyenda = leyendaDeDatosDeMapa(mando);
     leyenda.textContent = "";
-    leyenda.hidden = !esDeDatos;
+    mando.leyendaCaja.hidden = !esDeDatos;
     if (!esDeDatos) {
         return;
     }
-    const nombre = MODOS_CON_DATOS_DE_MAPA.find(([m]) => m === modo)[1];
-    const titulo = document.createElement("p");
-    titulo.className = "mapa-datos-titulo";
+    if (mando.recolocarLeyenda) {
+        requestAnimationFrame(mando.recolocarLeyenda);
+    }
+    const nombre = modo === "region" && dibujo.hasAttribute("data-mapa-pais") ? "provincias"
+        : MODOS_CON_DATOS_DE_MAPA.find(([m]) => m === modo)[1];
+    const cabeza = mando.leyendaCaja.querySelector(".mapa-datos-cabeza");
+    let titulo = cabeza.querySelector(".mapa-datos-titulo");
+    if (!titulo) {
+        titulo = document.createElement("p");
+        titulo.className = "mapa-datos-titulo";
+        cabeza.insertBefore(titulo, cabeza.querySelector(".mapa-datos-plegar"));
+    }
     titulo.textContent = nombre;
-    leyenda.appendChild(titulo);
     const fila = (dato, texto, cuantos) => {
         const linea = document.createElement("p");
         linea.className = "mapa-datos-fila";
@@ -603,17 +811,28 @@ function ponerDatosDeMapa(mando, modo) {
         ayuda.textContent = "Pasa el ratón por un país.";
         leyenda.appendChild(ayuda);
         mando.ayudaDeDiplomacia = ayuda;
+        // Dentro de un país, las suyas de salida, sin pasar el ratón.
+        if (mando.marcarDiplomacia) {
+            mando.marcarDiplomacia(null);
+        }
         fila("yo", "el país", 0);
         fila("aliado", "aliados", 0);
         fila("enemigo", "enemigos", 0);
         fila("union", "unión personal", 0);
         fila("vasallo", "sus vasallos", 0);
         fila("senor", "su señor", 0);
+        fila("neutral", "neutrales (sin nada en su ficha)", 0);
         return;
     }
     // Los valores, de más a menos repetido (un país que sale dos veces,
-    // como en un mapa y en su página, cuenta una).
-    const valorDe = (p) => (fichaDeMapa(p)[modo] || "").trim();
+    // como en un mapa y en su página, cuenta una). Dentro de un país, en el
+    // de región, cada provincia es su propio valor (cada una de un color) y
+    // los vecinos, sin pintar.
+    const dePais = modo === "region" && dibujo.hasAttribute("data-mapa-pais");
+    const esProvincia = (p) => p.classList.contains("es-zona-provincia");
+    const valorDe = dePais
+        ? (p) => (esProvincia(p) ? (fichaDeMapa(p).pagina || p.getAttribute("data-mapa-nombre") || "").trim() : "")
+        : (p) => (fichaDeMapa(p)[modo] || "").trim();
     const cuenta = new Map();
     const vistos = new Set();
     paises.forEach((p) => {
@@ -629,6 +848,10 @@ function ponerDatosDeMapa(mando, modo) {
     let sinDato = 0;
     paises.forEach((p) => {
         const v = valorDe(p);
+        if (dePais && !esProvincia(p)) {
+            p.setAttribute("data-mapa-dato", "nada");
+            return;
+        }
         const dato = v ? color.get(v) : "sin";
         if (!v) {
             sinDato += 1;
@@ -638,7 +861,7 @@ function ponerDatosDeMapa(mando, modo) {
             p.style.setProperty("--mapa-dato", "var(--mapa-dato-" + dato + ")");
         }
     });
-    if (modo === "region") {
+    if (modo === "region" && !dePais) {
         pintarBordesDeRegion(mando, paises, valorDe, color);
     }
     orden.slice(0, COLORES_DE_DATOS_DE_MAPA).forEach((v) => fila(color.get(v), v, cuenta.get(v)));
@@ -843,7 +1066,16 @@ function prepararDiplomaciaDeMapa(mando, paises) {
         return;
     }
     mando.diplomaciaLista = true;
-    const nombreDe = (p) => fichaDeMapa(p).pagina || p.getAttribute("data-mapa-nombre") || "";
+    // Dentro de un país (data-mapa-pais), sus provincias son él.
+    let propia = null;
+    try {
+        propia = JSON.parse(mando.dibujo.getAttribute("data-mapa-pais") || "null");
+    } catch (error) {
+        propia = null;
+    }
+    const nombrePropio = propia ? propia.pagina || "" : "";
+    const nombreDe = (p) => (nombrePropio && p.classList.contains("es-zona-provincia") ? nombrePropio
+        : fichaDeMapa(p).pagina || p.getAttribute("data-mapa-nombre") || "");
     const relaciones = new Map();
     const anadir = (a, b, tipo) => {
         if (!relaciones.has(a)) {
@@ -851,9 +1083,11 @@ function prepararDiplomaciaDeMapa(mando, paises) {
         }
         relaciones.get(a).set(b, tipo);
     };
-    paises.forEach((p) => {
-        const ficha = fichaDeMapa(p);
-        const yo = nombreDe(p);
+    const conFicha = paises.map((p) => [nombreDe(p), fichaDeMapa(p)]).filter(([, f]) => f);
+    if (propia) {
+        conFicha.push([nombrePropio, propia]);
+    }
+    conFicha.forEach(([yo, ficha]) => {
         (ficha.aliados || []).forEach((otro) => {
             anadir(yo, otro, "aliado");
             anadir(otro, yo, "aliado");
@@ -881,11 +1115,14 @@ function prepararDiplomaciaDeMapa(mando, paises) {
         if (mando.modoDeDatos !== "diplomacia") {
             return;
         }
-        const yo = pais ? nombreDe(pais) : "";
+        const yo = pais ? nombreDe(pais) : nombrePropio;
         const suyas = relaciones.get(yo) || new Map();
         paises.forEach((p) => {
             const otro = nombreDe(p);
-            p.setAttribute("data-mapa-dato", !pais ? "nada" : otro === yo ? "yo" : suyas.get(otro) || "nada");
+            // (Los países con los que no tiene nada en su ficha, ni ellos
+            // con él: neutrales. Lo que no es un país, sin pintar.)
+            const esPais = !p.classList.contains("es-zona-provincia") || nombreDe(p) === nombrePropio;
+            p.setAttribute("data-mapa-dato", !yo ? "nada" : otro === yo ? "yo" : suyas.get(otro) || (esPais ? "neutral" : "nada"));
         });
         if (mando.ayudaDeDiplomacia) {
             const cuantos = (tipo) => [...suyas].filter(([, t]) => t === tipo).length;
@@ -894,10 +1131,12 @@ function prepararDiplomaciaDeMapa(mando, paises) {
                 ["senor", "señor", "señores"]]
                 .map(([tipo, uno, varios]) => [cuantos(tipo), uno, varios]).filter(([n]) => n)
                 .map(([n, uno, varios]) => n + " " + (n === 1 ? uno : varios));
-            mando.ayudaDeDiplomacia.textContent = !pais ? "Pasa el ratón por un país."
-                : yo + ": " + (partes.length ? partes.join(", ") + "." : "sin relaciones en su ficha.");
+            mando.ayudaDeDiplomacia.textContent = !yo ? "Pasa el ratón por un país."
+                : yo + ": " + (partes.length ? partes.join(", ") + "." : "sin relaciones en su ficha.")
+                + (!pais && nombrePropio ? " Pasa el ratón por un vecino para ver las suyas." : "");
         }
     };
+    mando.marcarDiplomacia = marcar;
     const debajo = (evento) => (evento.target && evento.target.closest ? evento.target.closest(".mapa-forma[data-mapa-ficha]") : null);
     mando.dibujo.addEventListener("mouseover", (evento) => {
         const p = debajo(evento);
@@ -1298,7 +1537,12 @@ function ponerZoomDeMapa(mando, quiere, anclaX, anclaY) {
 // lo del mapa, menos un hueco abajo para la barra de escala.)
 // ¿Van los paneles en su sitio (encima del mapa o en la columna de al
 // lado) en vez de flotar? Entonces ni se colocan ni se arrastran.
-function panelesQuietos(mando) {
+function panelesQuietos(mando, panel) {
+    // (Un panel libre, como la leyenda, flota encima del mapa también en
+    // pantalla ancha: solo en la estrecha se queda en su sitio.)
+    if (panel && panel.classList.contains("es-libre")) {
+        return mando.caja.classList.contains("es-estrecha");
+    }
     return mando.caja.classList.contains("es-estrecha") || mando.caja.classList.contains("es-atracada");
 }
 
@@ -1363,7 +1607,7 @@ function alturaDelMenuDeMapa(mando) {
             if (panel.style.maxHeight) {
                 panel.style.maxHeight = "";
             }
-            if (!panelesQuietos(mando) && panel.colocarEnElMapa) {
+            if (!panelesQuietos(mando, panel) && panel.colocarEnElMapa) {
                 panel.colocarEnElMapa();
             }
         });
@@ -1475,6 +1719,14 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
     cerrar.textContent = "×";
     cabeza.appendChild(asa);
     cabeza.appendChild(nombre);
+    // Un panel libre (la leyenda) se pliega a su cabecera, además.
+    let plegar = null;
+    if (panel.classList.contains("es-libre")) {
+        plegar = document.createElement("button");
+        plegar.type = "button";
+        plegar.className = "mapa-panel-plegar";
+        cabeza.appendChild(plegar);
+    }
     cabeza.appendChild(cerrar);
     // Lo de dentro, en su propia caja que se desplaza: así la cabecera (para
     // moverlo y cerrarlo) se queda siempre a la vista.
@@ -1487,6 +1739,20 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
     // Lo que tuviera ya de título (la leyenda, la ruta), fuera: lo dice la
     // cabecera.
     cuerpo.querySelectorAll(":scope > .mapa-sitios-titulo").forEach((h) => h.remove());
+    if (plegar) {
+        cuerpo.id = cuerpo.id || "mapa-panel-cuerpo-" + clave;
+        plegar.setAttribute("aria-controls", cuerpo.id);
+        const ponerPlegado = (si) => {
+            cuerpo.hidden = si;
+            panel.classList.toggle("esta-plegado", si);
+            plegar.textContent = si ? "▸" : "▾";
+            plegar.setAttribute("aria-expanded", String(!si));
+            plegar.setAttribute("aria-label", (si ? "Desplegar «" : "Plegar «") + titulo + "»");
+            plegar.title = si ? "Desplegar" : "Plegar";
+        };
+        plegar.addEventListener("click", () => ponerPlegado(!cuerpo.hidden));
+        ponerPlegado(false);
+    }
 
     // DÓNDE ESTÁ: lo recordado o, si no, el sitio de salida (debajo del
     // buscador, a la izquierda; la leyenda, a la derecha). En px desde la
@@ -1507,7 +1773,7 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
         return { x: nx, y: ny };
     };
     panel.colocarEnElMapa = () => {
-        if (panelesQuietos(mando)) {
+        if (panelesQuietos(mando, panel)) {
             // Encima del mapa, en su sitio: ni posición ni tope de alto.
             panel.style.left = "";
             panel.style.top = "";
@@ -1531,7 +1797,7 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
     // flechas desde el asa (Mayús: más deprisa).
     let arrastre = null;
     cabeza.addEventListener("pointerdown", (evento) => {
-        if (evento.button !== 0 || evento.target.closest(".mapa-panel-cerrar") || panelesQuietos(mando)) {
+        if (evento.button !== 0 || evento.target.closest(".mapa-panel-cerrar, .mapa-panel-plegar") || panelesQuietos(mando, panel)) {
             return;
         }
         arrastre = { id: evento.pointerId, x: evento.clientX, y: evento.clientY,
@@ -1563,7 +1829,7 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
     cabeza.addEventListener("pointercancel", soltar);
     asa.addEventListener("keydown", (evento) => {
         const flechas = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-        if (!flechas[evento.key] || panelesQuietos(mando)) {
+        if (!flechas[evento.key] || panelesQuietos(mando, panel)) {
             return;
         }
         evento.preventDefault();
@@ -1578,7 +1844,7 @@ function hacerPanelDeMapa(mando, panel, clave, titulo, pastilla, alCambiar) {
         panel.hidden = !abierto;
         // La columna de los paneles (es-atracada), solo con alguno abierto;
         // el mapa cambia de ancho: se rehace.
-        const conPanel = [...mando.caja.querySelectorAll(".mapa-panel")].some((x) => !x.hidden);
+        const conPanel = [...mando.caja.querySelectorAll(".mapa-panel:not(.es-libre)")].some((x) => !x.hidden);
         if (mando.caja.classList.contains("con-panel") !== conPanel) {
             mando.caja.classList.toggle("con-panel", conPanel);
             if (mando.caja.classList.contains("es-atracada")) {
@@ -1647,7 +1913,8 @@ function prepararDesplegableDeMapa(mando, arriba) {
         return;
     }
     const titulo = cabecera.querySelector(".mundo-titulo");
-    const resto = Array.from(cabecera.children).filter((e) => e !== titulo);
+    // (Las migas, siempre a la vista, fuera del desplegable.)
+    const resto = Array.from(cabecera.children).filter((e) => e !== titulo && !e.classList.contains("mundo-migas"));
     cabecera.id = cabecera.id || "mapa-cabecera";
     arriba.id = arriba.id || "mapa-ui-arriba";
     const boton = document.createElement("button");
@@ -2876,6 +3143,9 @@ function prepararLeyendaDeMapa(mando) {
         // Un panel como los demás: se abre con su pastilla y se mueve.
         // Antes del mapa (en una pantalla estrecha va encima de él).
         mando.caja.insertBefore(panel, mando.lienzo);
+        // Libre: flota arriba a la derecha del mapa también en pantalla
+        // ancha (sin quitarle sitio), se mueve y se pliega.
+        panel.classList.add("es-libre");
         hacerPanelDeMapa(mando, panel, "leyenda", "Leyenda", boton);
         return;
     }

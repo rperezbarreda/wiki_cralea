@@ -39,7 +39,7 @@
       "x": 798.3,
       "y": 927.2,
       "label": "Landemois",
-      "kind": "ciudad",
+      "kind": "puerto",
       "targetPage": "Landemois"
     },
     {
@@ -55,7 +55,7 @@
       "x": 1239.2,
       "y": 285.5,
       "label": "Clovignon",
-      "kind": "capital-provincial",
+      "kind": "ciudad",
       "targetPage": "Clovignon"
     },
     {
@@ -71,14 +71,14 @@
       "x": 704.6,
       "y": 769.5,
       "label": "Jouloix",
-      "kind": "capital-provincial",
+      "kind": "ciudad",
       "targetPage": "Jouloix"
     },
     {
       "id": "1339eeb984f4cec7",
       "x": 829.9,
       "y": 719.7,
-      "kind": "ciudad",
+      "kind": "puerto",
       "label": "Aubrignet",
       "targetPage": "Aubrignet"
     },
@@ -103,7 +103,7 @@
       "x": 1113.9,
       "y": 380.1,
       "label": "Martenègre",
-      "kind": "pueblo",
+      "kind": "capital-provincial",
       "targetPage": "Martenègre"
     },
     {
@@ -166,7 +166,7 @@
       "id": "463a38fb07f9a6ae",
       "x": 1069.2,
       "y": 227.9,
-      "kind": "pueblo",
+      "kind": "ciudad",
       "label": "Fergreneux",
       "targetPage": "Fergreneux"
     },
@@ -2124,7 +2124,8 @@
       "color": "#b01111",
       "layerId": "base",
       "label": "Clairmurmulle",
-      "targetPage": "Clairmurmulle"
+      "targetPage": "Clairmurmulle",
+      "capital": "Ségrange"
     },
     {
       "id": "85b323ca802c16d3",
@@ -5547,25 +5548,25 @@
       "color": "#d6ecff",
       "points": [
         {
-          "x": 1160.2,
-          "y": 500.8
+          "x": 1144.1,
+          "y": 519.2
         },
         {
-          "x": 1293.6,
-          "y": 738.9
+          "x": 1277.5,
+          "y": 757.3
         },
         {
-          "x": 1377.7,
-          "y": 891.5
+          "x": 1361.6,
+          "y": 909.9
         },
         {
-          "x": 1446.3,
-          "y": 1016.2
+          "x": 1408.3,
+          "y": 1034.6
         }
       ],
       "letterSpacing": 8,
-      "x": 1304.2,
-      "y": 758,
+      "x": 1288.1,
+      "y": 776.4,
       "replacesName": "Mar de Flemas"
     },
     {
@@ -5663,6 +5664,128 @@
       "x": 1117.9,
       "y": 135.1,
       "replacesName": "Río Teleré"
+    },
+    {
+      "label": "SAINT-RÉVAL",
+      "font": "antigua",
+      "fontSize": 18,
+      "color": "#f4ecd8",
+      "points": [
+        {
+          "x": 636.5,
+          "y": 823.6
+        },
+        {
+          "x": 798.4,
+          "y": 813.1
+        }
+      ],
+      "italic": false,
+      "x": 717.5,
+      "y": 818.4,
+      "replacesName": "Saint-Réval"
+    },
+    {
+      "label": "BRÉVAL",
+      "font": "antigua",
+      "fontSize": 31,
+      "color": "#f4ecd8",
+      "points": [
+        {
+          "x": 295.8,
+          "y": 894.9
+        },
+        {
+          "x": 458.6,
+          "y": 795.5
+        }
+      ],
+      "italic": false,
+      "x": 377.2,
+      "y": 845.2,
+      "replacesName": "Bréval"
+    },
+    {
+      "label": "CLAIRMURMULLE",
+      "font": "antigua",
+      "fontSize": 15,
+      "color": "#f4ecd8",
+      "points": [
+        {
+          "x": 715.7,
+          "y": 735.2
+        },
+        {
+          "x": 860.2,
+          "y": 614.2
+        }
+      ],
+      "italic": false,
+      "x": 788,
+      "y": 674.7,
+      "replacesName": "Clairmurmulle"
+    },
+    {
+      "label": "FLEMASSE",
+      "font": "antigua",
+      "fontSize": 23,
+      "color": "#f4ecd8",
+      "points": [
+        {
+          "x": 991,
+          "y": 498.7
+        },
+        {
+          "x": 1119.3,
+          "y": 331.8
+        }
+      ],
+      "italic": false,
+      "letterSpacing": 8.9,
+      "x": 1055.2,
+      "y": 415.3,
+      "replacesName": "Flemasse"
+    },
+    {
+      "label": "VAUPERRIN",
+      "font": "antigua",
+      "fontSize": 26,
+      "color": "#f4ecd8",
+      "points": [
+        {
+          "x": 882.6,
+          "y": 384.3
+        },
+        {
+          "x": 1046.9,
+          "y": 271.5
+        }
+      ],
+      "italic": false,
+      "x": 964.8,
+      "y": 327.9,
+      "replacesName": "Vauperrin",
+      "letterSpacing": 3
+    },
+    {
+      "label": "BRUMECÔTE",
+      "font": "antigua",
+      "fontSize": 20,
+      "color": "#f4ecd8",
+      "points": [
+        {
+          "x": 519.6,
+          "y": 622.2
+        },
+        {
+          "x": 658.9,
+          "y": 538.1
+        }
+      ],
+      "italic": false,
+      "x": 589.3,
+      "y": 580.2,
+      "replacesName": "Brumecôte"
     }
   ],
   "compass": {

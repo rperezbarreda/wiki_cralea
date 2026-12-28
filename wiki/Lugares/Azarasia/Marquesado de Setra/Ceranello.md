@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Ciudad
-ubicación: "[[Marquesado de Setra]]"
+ubicación: "[[Vesperia]], [[Marquesado de Setra]]"
 gobernante:
 forma de gobierno:
 población:

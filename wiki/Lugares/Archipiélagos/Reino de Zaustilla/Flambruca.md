@@ -5,7 +5,7 @@ infobox: "Capital"
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Reino de Zaustilla]]"
+ubicación: "[[Peñadraca]], [[Reino de Zaustilla]]"
 gobernante:
 forma de gobierno:
 población:

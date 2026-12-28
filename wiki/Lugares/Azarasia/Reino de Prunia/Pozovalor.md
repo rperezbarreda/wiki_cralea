@@ -5,7 +5,7 @@ infobox: "Templo"
 tags: [Lugares, Templos y santuarios]
 image:
 tipo: Templo
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Valle Espada]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

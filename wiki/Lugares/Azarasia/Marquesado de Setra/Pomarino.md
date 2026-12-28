@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Puerto
-ubicación: "[[Marquesado de Setra]]"
+ubicación: "[[Serenza]], [[Marquesado de Setra]]"
 gobernante:
 forma de gobierno:
 población:

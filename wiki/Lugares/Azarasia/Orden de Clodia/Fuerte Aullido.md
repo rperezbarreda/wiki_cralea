@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Fortaleza
-ubicación: "[[Orden de Clodia]]"
+ubicación: "[[Campos de Valor]], [[Orden de Clodia]]"
 gobernante:
 forma de gobierno:
 población:

@@ -1,11 +1,11 @@
 ---
-title: "Cuelgacuervos"
+title: "Alvarena"
 subtitle: ""
-infobox: "Asentamiento"
-tags: [Lugares, Asentamientos]
+infobox: "Provincia"
+tags: [Lugares, Provincias]
 image:
-tipo: Puerto
-ubicación: "[[Reino de Prunia]]"
+tipo: Provincia
+ubicación: "[[Reino de Telzaria]]"
 gobernante:
 forma de gobierno:
 población:
@@ -16,6 +16,7 @@ comercio:
 habitantes:
 peligros:
 estado:
+capital: "[[Alzaira]]"
 layout:
   - type: header
     text: Gobierno
@@ -30,7 +31,7 @@ layout:
 
 <!-- LA ENTRADILLA: qué es, dónde está y por qué se le conoce. Es lo que
 sale en la portada de la wiki y en el buscador. -->
-**Cuelgacuervos** es
+**Alvarena** es
 
 ## Descripción
 <!-- Cómo es: lo que se ve, se oye y se huele al llegar; cómo se llega. -->

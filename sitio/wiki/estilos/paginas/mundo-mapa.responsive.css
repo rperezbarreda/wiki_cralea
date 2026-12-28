@@ -63,7 +63,8 @@
         width: auto;
     }
 
-    main.es-mapa-entero .mundo-cabecera:not(.esta-plegada) {
+    main.es-mapa-entero .mundo-cabecera:not(.esta-plegada),
+    main.es-mapa-entero .mundo-cabecera.esta-plegada {
         padding: 12px 12px 8px;
     }
 }

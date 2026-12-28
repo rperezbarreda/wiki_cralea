@@ -938,7 +938,7 @@ def _subregion_por_carpeta(ficha, paginas):
     return (suya.get("titulo") if suya else "") or carpeta
 
 
-def con_fichas_en_el_mapa(svg, paginas, mapa_por_pagina=None):
+def con_fichas_en_el_mapa(svg, paginas, mapa_por_pagina=None, propia=""):
     fichas = {}
     for ficha in paginas.values():
         datos = ficha.get("datos") or {}
@@ -981,7 +981,16 @@ def con_fichas_en_el_mapa(svg, paginas, mapa_por_pagina=None):
             return m.group(0)
         return m.group(0) + ' data-mapa-ficha="%s"' % html.escape(json.dumps(suya, ensure_ascii=False), quote=True)
 
-    return re.sub(r'<a class="mapa-forma([^"]*)" href="([^"]+)"', poner, svg)
+    svg = re.sub(r'<a class="mapa-forma([^"]*)" href="([^"]+)"', poner, svg)
+    # El mapa de un país lleva en el <svg> la ficha de ese país
+    # (data-mapa-pais): la diplomacia la enseña sin pasar el ratón y la web
+    # sabe que está dentro de un país.
+    ficha = paginas.get((propia or "").strip().lower())
+    suya = fichas.get(ficha.get("url")) if ficha else None
+    if suya:
+        svg = svg.replace('<svg class="mapa-svg"', '<svg class="mapa-svg" data-mapa-pais="%s"'
+                          % html.escape(json.dumps(suya, ensure_ascii=False), quote=True), 1)
+    return svg
 
 
 _LEIDOS_PARA_PAIS = {}
@@ -1173,7 +1182,7 @@ def convertir_mapas(mapas, paginas, imagenes, avisos_por_pagina, detalle):
         mapa["titulo"] = leido["titulo"] or mapa["nombre"]
         mapa["ancho"], mapa["alto"] = leido["ancho"], leido["alto"]
         mapa["svg"] = con_imagen_maxima(con_fichas_en_el_mapa(con_banderas_en_el_mapa(hecho["svg"], paginas, mapa_por_pagina),
-                                                                paginas, mapa_por_pagina))
+                                                                paginas, mapa_por_pagina, leido.get("pagina", "")))
         mapa["sitios"] = hecho["sitios"]
         mapa["capas"] = hecho["capas"]
         # La leyenda (los tipos de sitio y de raya que hay), encima de la

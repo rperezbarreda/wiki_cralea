@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Ciudad
-ubicación: "[[Reino de Zaustilla]]"
+ubicación: "[[Cendoblo]], [[Reino de Zaustilla]]"
 gobernante:
 forma de gobierno:
 población:

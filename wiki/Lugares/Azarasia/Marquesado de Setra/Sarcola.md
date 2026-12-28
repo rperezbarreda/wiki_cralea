@@ -5,7 +5,7 @@ infobox: "Capital"
 tags: [Lugares, Capitales]
 image:
 tipo: Capital
-ubicación: "[[Marquesado de Setra]]"
+ubicación: "[[Castoria]], [[Marquesado de Setra]]"
 gobernante:
 forma de gobierno:
 población:

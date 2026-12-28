@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Puerto
-ubicación: "[[Reino de Neclaverna]]"
+ubicación: "[[Brumassà]], [[Reino de Neclaverna]]"
 gobernante:
 forma de gobierno:
 población:

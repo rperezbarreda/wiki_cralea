@@ -662,6 +662,7 @@ html:not(.js) .mapa-ayuda {
     --mapa-dato-union: #2bb3c0;
     --mapa-dato-vasallo: #9b6bd6;
     --mapa-dato-senor: #e07b2e;
+    --mapa-dato-neutral: #c9b48a;
 }
 .mapa-svg.con-datos .mapa-forma[data-mapa-dato] path:not(.mapa-trama) {
     fill: var(--mapa-dato, var(--mapa-dato-otros));
@@ -714,6 +715,10 @@ html:not(.js) .mapa-ayuda {
 .mapa-svg.con-datos .mapa-forma[data-mapa-dato="senor"] path:not(.mapa-trama) {
     fill: var(--mapa-dato-senor);
 }
+.mapa-svg.con-datos .mapa-forma[data-mapa-dato="neutral"] path:not(.mapa-trama) {
+    fill: var(--mapa-dato-neutral);
+    fill-opacity: 0.7;
+}
 .mapa-modos-raya {
     width: 2px;
     margin: 4px 2px;
@@ -721,8 +726,9 @@ html:not(.js) .mapa-ayuda {
 }
 .mapa-datos-leyenda {
     position: absolute;
-    bottom: calc(100% + 10px);
-    left: 0;
+    top: 78px;
+    right: 14px;
+    z-index: 6;
     min-width: 12rem;
     max-width: 20rem;
     max-height: 18rem;
@@ -736,6 +742,44 @@ html:not(.js) .mapa-ayuda {
     font-size: 0.875rem;
 }
 .mapa-datos-leyenda[hidden] {
+    display: none;
+}
+.mapa-caja.es-atracada > .mapa-datos-leyenda {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+.mapa-datos-cabeza {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -2px 0 2px;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+.mapa-datos-asa {
+    color: var(--mapa-ui-borde);
+}
+.mapa-datos-cabeza .mapa-datos-titulo {
+    flex: 1 1 auto;
+    margin: 0;
+}
+.mapa-datos-plegar {
+    flex: 0 0 auto;
+    min-width: 28px;
+    min-height: 28px;
+    border: 1px solid var(--mapa-ui-borde);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    font: inherit;
+}
+.mapa-datos-plegar:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+.mapa-datos-cuerpo[hidden] {
     display: none;
 }
 .mapa-datos-titulo {
@@ -776,6 +820,9 @@ html:not(.js) .mapa-ayuda {
 }
 .mapa-datos-muestra[data-mapa-dato="union"] {
     background: var(--mapa-dato-union);
+}
+.mapa-datos-muestra[data-mapa-dato="neutral"] {
+    background: var(--mapa-dato-neutral);
 }
 .mapa-datos-muestra[data-mapa-dato="vasallo"] {
     background: var(--mapa-dato-vasallo);
@@ -1956,6 +2003,9 @@ main.es-mapa-entero .mundo-mapa-page {
 main.es-mapa-entero .mundo-cabecera:not(.esta-plegada) {
     padding: 16px 16px 12px 72px;
 }
+main.es-mapa-entero .mundo-cabecera.esta-plegada {
+    padding: 8px 16px 6px 72px;
+}
 main.es-mapa-entero .mapa-caja {
     border: 0;
 }
@@ -1994,4 +2044,74 @@ main.es-mapa-entero .mapa-ayuda {
 }
 .mapa-caja.es-estrecha.con-desplegable-abierto > .mapa-desplegar {
     order: -1;
+}
+.mapa-svg[data-mapa-modo="siempre"] .mapa-nombre-natural.es-zona-provincia {
+    display: none;
+}
+.mapa-svg[data-mapa-modo="region"][data-mapa-pais] .mapa-nombre-natural:not(.es-zona-provincia) {
+    display: none;
+}
+.mapa-buscar-flota {
+    position: absolute;
+    bottom: 96px;
+    left: 50%;
+    z-index: 7;
+    width: min(28rem, calc(100% - 24px));
+    padding: 8px;
+    border: 2px solid var(--yellow);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
+    transform: translateX(-50%);
+}
+.mapa-buscar-flota[hidden] {
+    display: none;
+}
+.mapa-caja.es-atracada > .mapa-buscar-flota {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+.mapa-caja.es-estrecha > .mapa-buscar-flota {
+    position: static;
+    width: auto;
+    margin: 8px;
+    transform: none;
+}
+.mapa-svg[data-mapa-modo="politico"] .mapa-texto.es-geografico,
+.mapa-svg[data-mapa-modo="region"][data-mapa-pais] .mapa-texto.es-geografico {
+    display: none;
+}
+html.js .mapa-caja.con-interfaz.es-atracada > .mapa-panel.es-libre {
+    position: absolute;
+    grid-column: auto;
+    grid-row: auto;
+    z-index: 8;
+    width: min(18rem, calc(100% - 20px));
+    margin: 0;
+}
+.mapa-caja.es-atracada .mapa-panel.es-libre .mapa-panel-cabeza {
+    cursor: move;
+}
+.mapa-caja.es-atracada .mapa-panel.es-libre .mapa-panel-asa {
+    display: inline-block;
+}
+.mapa-panel-plegar {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--white);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.mapa-panel-plegar:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: -3px;
+}
+html.js .mapa-caja.con-interfaz > .mapa-panel .mapa-panel-cuerpo[hidden] {
+    display: none;
 }

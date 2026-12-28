@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Ciudad
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Campodorado]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Ciudad
-ubicación: "[[Reino de Telzaria]]"
+ubicación: "[[Alvarena]], [[Reino de Telzaria]]"
 gobernante:
 forma de gobierno:
 población:

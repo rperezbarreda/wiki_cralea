@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Pueblo
-ubicación: "[[Reino de Zaustilla]]"
+ubicación: "[[Peñadraca]], [[Reino de Zaustilla]]"
 gobernante:
 forma de gobierno:
 población:

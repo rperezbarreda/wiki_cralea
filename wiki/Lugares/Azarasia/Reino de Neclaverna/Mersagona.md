@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Ciudad
-ubicación: "[[Reino de Neclaverna]]"
+ubicación: "[[Castelroux]], [[Reino de Neclaverna]]"
 gobernante:
 forma de gobierno:
 población:

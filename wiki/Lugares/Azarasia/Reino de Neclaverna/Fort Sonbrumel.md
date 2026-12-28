@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Fortaleza
-ubicación: "[[Reino de Neclaverna]]"
+ubicación: "[[Castelroux]], [[Reino de Neclaverna]]"
 gobernante:
 forma de gobierno:
 población:

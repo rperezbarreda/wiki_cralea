@@ -1,10 +1,10 @@
 ---
-title: "Brajalud"
+title: "Valdepliego"
 subtitle: ""
-infobox: "Asentamiento"
-tags: [Lugares, Asentamientos]
+infobox: "Provincia"
+tags: [Lugares, Provincias]
 image:
-tipo: Puerto
+tipo: Provincia
 ubicación: "[[Reino de Zaustilla]]"
 gobernante:
 forma de gobierno:
@@ -16,6 +16,7 @@ comercio:
 habitantes:
 peligros:
 estado:
+capital: "[[Castrayuno]]"
 layout:
   - type: header
     text: Gobierno
@@ -30,7 +31,7 @@ layout:
 
 <!-- LA ENTRADILLA: qué es, dónde está y por qué se le conoce. Es lo que
 sale en la portada de la wiki y en el buscador. -->
-**Brajalud** es
+**Valdepliego** es
 
 ## Descripción
 <!-- Cómo es: lo que se ve, se oye y se huele al llegar; cómo se llega. -->

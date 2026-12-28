@@ -5,7 +5,7 @@ infobox: "Asentamiento"
 tags: [Lugares, Asentamientos]
 image:
 tipo: Pueblo
-ubicación: "[[Reino de Prunia]]"
+ubicación: "[[Terrafilosa]], [[Reino de Prunia]]"
 gobernante:
 forma de gobierno:
 población:

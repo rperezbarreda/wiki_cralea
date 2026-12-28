@@ -5,7 +5,7 @@ infobox: "Fortaleza"
 tags: [Lugares, Fortalezas]
 image:
 tipo: Fortaleza
-ubicación: "[[Reino de Telzaria]]"
+ubicación: "[[Zayhara]], [[Reino de Telzaria]]"
 gobernante:
 forma de gobierno:
 población:
