@@ -49,8 +49,9 @@
     /* El globo que sale al pasar por encima de un sitio se coloca contra
        esta caja (ver .mapa-globo). */
     position: relative;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--surface);
+    border-radius: var(--radio);
 }
 
 .mapa-mandos {
@@ -59,7 +60,7 @@
     align-items: center;
     gap: 8px 20px;
     padding: 10px 12px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
 }
 
 /* EL MENÚ A LA IZQUIERDA DEL MAPA, en pantallas anchas: los mandos (zoom,
@@ -290,13 +291,14 @@ html:not(.js) .mapa-ayuda {
     min-width: 44px;
     min-height: 44px;
     padding: 0 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .mapa-boton-ancho {
@@ -478,7 +480,7 @@ html:not(.js) .mapa-ayuda {
     position: fixed;
     z-index: 30;
     padding: 8px 12px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     background: var(--surface);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
@@ -701,7 +703,7 @@ html:not(.js) .mapa-ayuda {
    el botón «leyenda» (mundo-mapa.js le pone el top y el alto). */
 .mapa-caja > .mapa-leyenda {
     padding: 12px 14px 0;
-    border-top: 2px solid var(--yellow);
+    border-top: var(--grosor) solid var(--yellow);
 }
 
 .mapa-caja > .mapa-leyenda.es-flotante {
@@ -711,9 +713,10 @@ html:not(.js) .mapa-ayuda {
     width: min(22rem, calc(100% - 20px));
     padding: 12px 16px 4px;
     overflow-y: auto;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--surface);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    border-radius: var(--radio);
 }
 
 .mapa-leyenda.es-flotante ul {
@@ -744,8 +747,9 @@ html:not(.js) .mapa-ayuda {
     box-sizing: border-box;
     width: 100%;
     padding: 8px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--white);
+    border-radius: var(--radio);
 }
 
 .mapa-ruta[hidden] {
@@ -808,11 +812,12 @@ html:not(.js) .mapa-ayuda {
     width: 100%;
     min-height: 44px;
     padding: 0 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font: inherit;
     font-weight: 400;
+    border-radius: var(--radio);
 }
 
 .mapa-ruta-campo input:focus-visible {
@@ -839,7 +844,7 @@ html:not(.js) .mapa-ayuda {
     align-items: stretch;
     gap: 4px;
     padding: 5px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 6px;
     background: var(--surface);
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
@@ -1055,7 +1060,7 @@ html:not(.js) .mapa-ayuda {
     max-height: 18rem;
     overflow-y: auto;
     padding: 8px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 6px;
     background: var(--surface);
     color: var(--white);
@@ -1856,7 +1861,7 @@ path.mapa-ruta-campo {
     z-index: 7;
     max-width: min(20rem, 70%);
     padding: 6px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     /* Opaco del todo y no var(--surface): esto se pone encima de la imagen
        del mapa, que puede ser de cualquier color. */
     background: var(--purple);
@@ -1866,6 +1871,7 @@ path.mapa-ruta-campo {
     /* Que no se coma el ratón: si el globo recibiera el puntero, al
        moverse debajo de él se taparía a sí mismo y parpadearía. */
     pointer-events: none;
+    border-radius: var(--radio);
 }
 
 /* La trampa de siempre: [hidden] lo esconde con un display: none del
@@ -1952,7 +1958,7 @@ path.mapa-ruta-campo {
 .mapa-sitios-titulo {
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;
@@ -2693,7 +2699,7 @@ button.mapa-sitio > img {
    esquinas en rombo; la cabecera de los paneles, oscura y con su raya de
    oro. Con los colores de cada tema. */
 html.js .mapa-caja.con-interfaz > .mapa-panel {
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 6px;
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
 }
@@ -2726,7 +2732,7 @@ html.js .mapa-caja.con-interfaz > .mapa-panel::after {
 
 .con-interfaz .mapa-panel-cabeza {
     padding-left: 12px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     background: var(--purple);
 }
 
@@ -2854,7 +2860,7 @@ main.es-mapa-entero .mapa-ayuda {
     z-index: 7;
     width: min(28rem, calc(100% - 24px));
     padding: 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 6px;
     background: var(--surface);
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--mapa-ui-borde), var(--mapa-ui-sombra);
